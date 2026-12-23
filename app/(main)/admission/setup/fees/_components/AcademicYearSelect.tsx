@@ -8,11 +8,13 @@ export default function AcademicYearSelect({
   defaultValue,
   defaultLabel,
   isInvalid,
+  isActiveOnly = false,
 }: {
   campusId: string;
   defaultValue?: string;
   defaultLabel: string;
   isInvalid: boolean;
+  isActiveOnly?: boolean;
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const { data, error } = useQuery({
@@ -28,10 +30,9 @@ export default function AcademicYearSelect({
       name="academic_year"
       defaultValue={defaultValue}
       defaultLabel={defaultLabel}
-      options={data?.map((year) => ({
-        value: String(year.id),
-        label: year.name,
-      }))}
+      options={data
+        ?.filter((year) => year.is_active || !isActiveOnly)
+        .map((year) => ({ value: String(year.id), label: year.name }))}
       emptyMessage={
         campusId
           ? (error?.message ??

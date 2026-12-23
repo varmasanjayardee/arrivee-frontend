@@ -5,9 +5,24 @@ import type {
   AcademicYearFilters,
   AcademicYearInput,
   AcademicYearType,
+  AnalyticsType,
+  ApplicationFilters,
+  ApplicationType,
+  BrandingType,
+  BrandInput,
   CampusInput,
   CampusType,
+  ChildInput,
   CurrentUserResponse,
+  DailyReportType,
+  DeskPaymentInput,
+  EmailDetailType,
+  EmailFilters,
+  EmailInput,
+  EmailTemplateType,
+  EmailType,
+  FamilyCardsType,
+  FamilyType,
   FeeOptionsType,
   FeePlanFilters,
   FeePlanInput,
@@ -16,21 +31,45 @@ import type {
   GradeFilters,
   GradeInput,
   GradeType,
+  JourneyStageType,
+  LeadCallInput,
+  LeadDropInput,
+  LeadFamilyType,
+  LeadFilters,
+  LeadInput,
+  LeadLaterInput,
+  LeadOptionsType,
+  LeadReportType,
+  LeadSettingsInput,
+  LeadSettingsType,
+  LeadSummaryType,
   LoginType,
+  NavCountsType,
+  NoteInput,
+  OverviewType,
+  Paged,
   PaymentInput,
   PaymentType,
   PreferencesType,
   ProfileInput,
   ProfileType,
+  SchoolBrandInput,
+  SchoolBrandType,
+  SchoolInput,
+  SetupCodeInput,
+  SetupCodeResponse,
   SignedUpload,
   StaffFilters,
   StaffInput,
   StaffType,
+  StepInput,
   UploadKind,
+  VisitAction,
   VisitSlotBulkInput,
   VisitSlotFilters,
   VisitSlotInput,
   VisitSlotType,
+  VisitType,
 } from "./types";
 
 // ---------- Auth API ----------
@@ -38,8 +77,26 @@ import type {
 export const loginMutationFn = async (data: LoginType) => {
   const response = await API.post<{ mfa_required?: boolean }>("/login/", data);
   if (response.data.mfa_required) {
-    throw new Error("Two-step sign-in isn't supported here yet.");
+    throw new Error(
+      "This account uses two-step sign-in, which Arrivee doesn't support yet. Contact support.",
+    );
   }
+};
+
+export const sendSetupCodeMutationFn = async (email: string) => {
+  await API.post("/arrivee/setup/send-code/", { email });
+};
+
+export const verifySetupCodeMutationFn = async (data: SetupCodeInput) => {
+  const response = await API.post<SetupCodeResponse>(
+    "/arrivee/setup/verify-code/",
+    data,
+  );
+  return response.data;
+};
+
+export const createSchoolMutationFn = async (data: SchoolInput) => {
+  await API.post("/arrivee/setup/school/", data);
 };
 
 export const logoutMutationFn = async () => {
@@ -210,6 +267,29 @@ export const deleteVisitSlotMutationFn = async (id: number) => {
   await API.delete(`/arrivee/visit-slots/${id}/`);
 };
 
+// ---------- Branding API ----------
+
+export const brandingQueryFn = async () => {
+  const response = await API.get<BrandingType>("/arrivee/branding/");
+  return response.data;
+};
+
+export const updateSchoolBrandMutationFn = async (data: SchoolBrandInput) => {
+  const response = await API.patch<SchoolBrandType>("/arrivee/branding/", data);
+  return response.data;
+};
+
+export const updateCampusBrandMutationFn = async (
+  campusId: number,
+  data: BrandInput,
+) => {
+  await API.patch(`/arrivee/branding/campuses/${campusId}/`, data);
+};
+
+export const resetCampusBrandMutationFn = async (campusId: number) => {
+  await API.delete(`/arrivee/branding/campuses/${campusId}/`);
+};
+
 // ---------- Finance API ----------
 
 export const feePlansQueryFn = async (filters: FeePlanFilters) => {
@@ -255,6 +335,316 @@ export const updatePaymentMutationFn = async (
     data,
   );
   return response.data;
+};
+
+// ---------- Overview API ----------
+
+export const navCountsQueryFn = async (campus: string) => {
+  const response = await API.get<NavCountsType>("/arrivee/admissions/counts/", {
+    params: { campus_id: campus || undefined },
+  });
+  return response.data;
+};
+
+export const overviewQueryFn = async (campus: string) => {
+  const response = await API.get<OverviewType>(
+    "/arrivee/admissions/overview/",
+    { params: { campus_id: campus || undefined } },
+  );
+  return response.data;
+};
+
+export const dailyReportQueryFn = async (campus: string) => {
+  const response = await API.get<DailyReportType>(
+    "/arrivee/admissions/daily-report/",
+    { params: { campus_id: campus || undefined } },
+  );
+  return response.data;
+};
+
+// ---------- Lead API ----------
+
+export const leadsQueryFn = async (
+  filters: LeadFilters,
+  page: number,
+  pageSize: number,
+) => {
+  const response = await API.get<Paged<LeadFamilyType>>(
+    "/arrivee/admissions/families/",
+    { params: { ...filters, page, page_size: pageSize } },
+  );
+  return response.data;
+};
+
+export const leadSummaryQueryFn = async (campus: string) => {
+  const response = await API.get<LeadSummaryType>(
+    "/arrivee/admissions/families/summary/",
+    { params: { campus: campus || undefined } },
+  );
+  return response.data;
+};
+
+export const leadOptionsQueryFn = async () => {
+  const response = await API.get<LeadOptionsType>(
+    "/arrivee/admissions/families/lead-options/",
+  );
+  return response.data;
+};
+
+export const createLeadMutationFn = async (data: LeadInput) => {
+  const response = await API.post<{ id: number }>(
+    "/arrivee/admissions/families/",
+    data,
+  );
+  return response.data.id;
+};
+
+export const updateLeadMutationFn = async (id: number, data: LeadInput) => {
+  await API.patch(`/arrivee/admissions/families/${id}/`, data);
+  return id;
+};
+
+export const deleteLeadMutationFn = async (id: number) => {
+  await API.delete(`/arrivee/admissions/families/${id}/`);
+};
+
+export const createChildMutationFn = async (
+  familyId: number,
+  data: ChildInput,
+) => {
+  const response = await API.post<{ id: number }>(
+    `/arrivee/admissions/families/${familyId}/children/`,
+    data,
+  );
+  return response.data.id;
+};
+
+export const callLeadMutationFn = async (id: number, data: LeadCallInput) => {
+  await API.post(`/arrivee/admissions/families/${id}/call/`, data);
+};
+
+export const postponeLeadMutationFn = async (
+  id: number,
+  data: LeadLaterInput,
+) => {
+  await API.post(`/arrivee/admissions/families/${id}/later/`, data);
+};
+
+export const dropLeadMutationFn = async (id: number, data: LeadDropInput) => {
+  await API.post(`/arrivee/admissions/families/${id}/drop/`, data);
+};
+
+export const reopenLeadMutationFn = async (id: number) => {
+  await API.post(`/arrivee/admissions/families/${id}/reopen/`);
+};
+
+export const takeLeadMutationFn = async (id: number) => {
+  await API.post(`/arrivee/admissions/families/${id}/take/`);
+};
+
+export const assignLeadsMutationFn = async (
+  ids: number[],
+  counsellor: number | null,
+) => {
+  const response = await API.post<{ moved: number; skipped: string[] }>(
+    "/arrivee/admissions/families/assign/",
+    { ids, counsellor },
+  );
+  return response.data;
+};
+
+export const leadReportQueryFn = async (campus: string) => {
+  const response = await API.get<LeadReportType>(
+    "/arrivee/admissions/families/report/",
+    { params: { campus: campus || undefined } },
+  );
+  return response.data;
+};
+
+export const leadSettingsQueryFn = async () => {
+  const response = await API.get<LeadSettingsType>(
+    "/arrivee/admissions/families/lead-settings/",
+  );
+  return response.data;
+};
+
+export const updateLeadSettingsMutationFn = async (data: LeadSettingsInput) => {
+  await API.patch("/arrivee/admissions/families/lead-settings/", data);
+};
+
+// ---------- Family API ----------
+
+export const familyCardsQueryFn = async (
+  filters: { campus?: string; q?: string },
+  page: number,
+  pageSize: number,
+) => {
+  const response = await API.get<FamilyCardsType>(
+    "/arrivee/admissions/families/profiles/",
+    { params: { ...filters, page, page_size: pageSize } },
+  );
+  return response.data;
+};
+
+export const familyQueryFn = async (id: number) => {
+  const response = await API.get<FamilyType>(
+    `/arrivee/admissions/families/${id}/`,
+  );
+  return response.data;
+};
+
+export const createNoteMutationFn = async (
+  familyId: number,
+  data: NoteInput,
+) => {
+  await API.post(`/arrivee/admissions/families/${familyId}/notes/`, data);
+};
+
+export const deleteNoteMutationFn = async (
+  familyId: number,
+  noteId: number,
+) => {
+  await API.delete(
+    `/arrivee/admissions/families/${familyId}/notes/${noteId}/`,
+  );
+};
+
+// ---------- Application API ----------
+
+export const applicationsQueryFn = async (
+  filters: ApplicationFilters,
+  page: number,
+  pageSize: number,
+) => {
+  const response = await API.get<Paged<ApplicationType>>(
+    "/arrivee/applications/",
+    { params: { ...filters, page, page_size: pageSize } },
+  );
+  return response.data;
+};
+
+export const journeyStagesQueryFn = async (campus: string) => {
+  const response = await API.get<JourneyStageType[]>(
+    "/arrivee/applications/stages/",
+    { params: { campus: campus || undefined } },
+  );
+  return response.data;
+};
+
+export const deleteApplicationMutationFn = async (id: number) => {
+  await API.delete(`/arrivee/applications/${id}/`);
+};
+
+export const updateApplicationMutationFn = async (
+  id: number,
+  data: { status: string },
+) => {
+  await API.patch(`/arrivee/applications/${id}/`, data);
+};
+
+export const saveStepMutationFn = async (
+  id: number,
+  stepId: string,
+  data: StepInput,
+) => {
+  await API.post(`/arrivee/applications/${id}/steps/${stepId}/`, data);
+};
+
+export const reviewDocumentMutationFn = async (
+  id: number,
+  documentId: number,
+  decision: "approve" | "reupload",
+  note: string,
+) => {
+  await API.post(
+    `/arrivee/applications/${id}/documents/${documentId}/${decision}/`,
+    { note },
+  );
+};
+
+export const reviewPaymentMutationFn = async (
+  id: number,
+  paymentId: number,
+  decision: "approve" | "reject",
+  note: string,
+) => {
+  await API.post(
+    `/arrivee/applications/${id}/payments/${paymentId}/${decision}/`,
+    { note },
+  );
+};
+
+export const createDeskPaymentMutationFn = async (
+  id: number,
+  data: DeskPaymentInput,
+) => {
+  await API.post(`/arrivee/applications/${id}/desk-payment/`, data);
+};
+
+// ---------- Analytics API ----------
+
+export const analyticsQueryFn = async (campus: string) => {
+  const response = await API.get<AnalyticsType>(
+    "/arrivee/admissions/analytics/",
+    { params: { campus_id: campus || undefined } },
+  );
+  return response.data;
+};
+
+// ---------- Email API ----------
+
+export const emailsQueryFn = async (
+  filters: EmailFilters,
+  page: number,
+  pageSize: number,
+) => {
+  const response = await API.get<Paged<EmailType>>("/arrivee/emails/", {
+    params: { ...filters, page, page_size: pageSize },
+  });
+  return response.data;
+};
+
+export const familyEmailsQueryFn = async (family: number) => {
+  const response = await API.get<EmailType[]>("/arrivee/emails/", {
+    params: { family },
+  });
+  return response.data;
+};
+
+export const emailQueryFn = async (id: number) => {
+  const response = await API.get<EmailDetailType>(`/arrivee/emails/${id}/`);
+  return response.data;
+};
+
+export const emailTemplatesQueryFn = async () => {
+  const response = await API.get<{ templates: EmailTemplateType[] }>(
+    "/arrivee/email-setup/",
+  );
+  return response.data.templates;
+};
+
+export const sendEmailMutationFn = async (data: EmailInput) => {
+  await API.post("/arrivee/emails/", data);
+};
+
+export const resendEmailMutationFn = async (id: number) => {
+  await API.post(`/arrivee/emails/${id}/resend/`);
+};
+
+// ---------- Visit API ----------
+
+export const visitsQueryFn = async (date: string, campus: string) => {
+  const response = await API.get<VisitType[]>("/arrivee/visits/", {
+    params: { date, campus: campus || undefined, purpose: "admission" },
+  });
+  return response.data;
+};
+
+export const visitActionMutationFn = async (
+  id: number,
+  action: VisitAction,
+) => {
+  await API.post(`/arrivee/visits/${id}/${action}/`);
 };
 
 // ---------- Preferences API ----------

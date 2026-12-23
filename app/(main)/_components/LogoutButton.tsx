@@ -1,20 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { logoutMutationFn } from "@/lib/api";
+import { useLogout } from "@/hooks/use-logout";
 
 export default function LogoutButton() {
-  const router = useRouter();
-  const queryClient = useQueryClient();
-  const { mutate, isPending, error } = useMutation({
-    mutationFn: logoutMutationFn,
-    onSuccess: () => {
-      queryClient.clear();
-      router.replace("/login");
-    },
-  });
+  const { mutate, isPending, error } = useLogout();
 
   return (
     <>

@@ -14,13 +14,11 @@ import {
 } from "@/lib/api";
 import type { StaffInput, StaffKind, StaffType } from "@/lib/types";
 import GateSelect from "./GateSelect";
+import { mobileNumber, requiredEmail, text } from "./schema";
 import { COUNSELLOR_TYPES } from "./staff";
 
 type StaffValues = Omit<StaffInput, "kind" | "photo_key">;
 type FieldErrors = Partial<Record<keyof StaffValues, string[]>>;
-
-const text = (max: number) =>
-  z.string().trim().max(max, `Use ${max} characters or fewer`);
 
 const baseSchema = z.object({
   honorific: z.string(),
@@ -28,14 +26,8 @@ const baseSchema = z.object({
   middle_name: text(100),
   last_name: text(100),
   gender: z.string(),
-  phone_number: z
-    .string()
-    .transform((value) => value.replace(/[\s-]/g, ""))
-    .pipe(z.string().regex(/^\+?\d{10,13}$/, "Enter a 10-digit mobile number")),
-  email: z
-    .string()
-    .trim()
-    .pipe(z.email("Enter an email address, like name@school.org")),
+  phone_number: mobileNumber,
+  email: requiredEmail,
   campus: z.string().min(1, "Choose a campus").transform(Number),
   employee_id: text(100),
   joining_date: z.string().transform((value) => value || null),

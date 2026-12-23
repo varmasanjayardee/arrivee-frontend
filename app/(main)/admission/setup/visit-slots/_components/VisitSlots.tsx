@@ -4,10 +4,10 @@ import { useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import CampusSelect from "@/app/(main)/_components/CampusSelect";
 import DataTable from "@/app/(main)/_components/DataTable";
+import DeleteSelected from "@/app/(main)/_components/DeleteSelected";
 import ListPage from "@/app/(main)/_components/ListPage";
 import { useDebounce } from "@/hooks/use-debounce";
-import { visitSlotsQueryFn } from "@/lib/api";
-import DeleteSelectedSlots from "./DeleteSelectedSlots";
+import { deleteVisitSlotMutationFn, visitSlotsQueryFn } from "@/lib/api";
 import VisitSlotSheet from "./VisitSlotSheet";
 import { columns } from "./columns";
 
@@ -36,7 +36,15 @@ export default function VisitSlots() {
             columns={columns}
             searchLabel="Search by campus or gate"
             apiSearch={{ value: search, onChange: setSearch }}
-            selectionActions={(slots) => <DeleteSelectedSlots slots={slots} />}
+            selectionActions={(slots) => (
+              <DeleteSelected
+                ids={slots.map((slot) => slot.id)}
+                noun="slot"
+                description="This can't be undone. Slots that families have booked are kept."
+                queryKey={["visit-slots"]}
+                mutationFn={deleteVisitSlotMutationFn}
+              />
+            )}
             filters={
               <CampusSelect
                 id="campus-filter"

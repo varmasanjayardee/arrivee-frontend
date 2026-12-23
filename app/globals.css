@@ -38,6 +38,8 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
   --color-highlight: var(--highlight);
   --color-highlight-soft: var(--highlight-soft);
   --text-base: 0.9375rem;
@@ -87,6 +89,8 @@
   --accent: #ecf0f6;
   --accent-foreground: #0f1b33;
   --destructive: #c22f1e;
+  --success: color-mix(in oklab, var(--arv-green-700) 80%, black);
+  --warning: color-mix(in oklab, var(--arv-orange-700) 80%, black);
   --border: #e3e8f0;
   --input: #d6dde9;
   --ring: var(--accent-base);
@@ -134,6 +138,8 @@
   --accent: #1b2540;
   --accent-foreground: #eef2f8;
   --destructive: oklch(0.704 0.191 22.216);
+  --success: color-mix(in oklab, var(--arv-green) 70%, white);
+  --warning: color-mix(in oklab, var(--arv-orange) 60%, white);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: var(--highlight);
@@ -381,5 +387,21 @@
 @keyframes arv-in {
   from {
     opacity: 0;
+  }
+}
+
+@media print {
+  [data-slot="sidebar"],
+  [data-slot="sidebar-inset"] > header {
+    display: none;
+  }
+  .dark {
+    --background: white;
+    --card: white;
+    --foreground: black;
+    --card-foreground: black;
+    --muted-foreground: #555;
+    --border: #ddd;
+    --highlight: black;
   }
 }

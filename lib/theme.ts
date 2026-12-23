@@ -38,4 +38,4 @@ export function followLook(look: Look) {
   return () => media.removeEventListener("change", apply);
 }
 
-export const lookScript = `try{var look=JSON.parse(localStorage.getItem("${LOOK_STORAGE_KEY}"));if(look&&location.pathname!=="/login")(${applyLook.toString()})(look)}catch(e){}`;
+export const lookScript = `try{var look=JSON.parse(localStorage.getItem("${LOOK_STORAGE_KEY}"));if(look&&!["/login","/arrivee-setup"].includes(location.pathname))(${applyLook.toString()})(look)}catch(e){}`;

@@ -27,7 +27,7 @@ export default function Profile() {
   });
 
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <SettingsHeading
         title="Profile"
         description="Your personal and contact details."

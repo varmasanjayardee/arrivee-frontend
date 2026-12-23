@@ -1,14 +1,6 @@
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Pencil, Plus } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import SheetButton from "./SheetButton";
 
 export default function FormSheet({
   label,
@@ -21,37 +13,32 @@ export default function FormSheet({
   description: string;
   children: (close: () => void) => ReactNode;
 }) {
-  const [isOpen, setIsOpen] = useState(false);
-
+  if (editName) {
+    return (
+      <SheetButton
+        title={`Edit ${label}`}
+        description={description}
+        label={<Pencil />}
+        aria-label={`Edit ${editName}`}
+        variant="ghost"
+        size="icon"
+      >
+        {children}
+      </SheetButton>
+    );
+  }
   return (
-    <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      {editName ? (
-        <SheetTrigger
-          render={
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={`Edit ${editName}`}
-            />
-          }
-        >
-          <Pencil />
-        </SheetTrigger>
-      ) : (
-        <SheetTrigger render={<Button />}>
+    <SheetButton
+      title={`Add ${label}`}
+      description={description}
+      label={
+        <>
           <Plus />
           Add {label}
-        </SheetTrigger>
-      )}
-      <SheetContent className="data-[side=right]:w-full data-[side=right]:sm:max-w-lg">
-        <SheetHeader>
-          <SheetTitle>
-            {editName ? "Edit" : "Add"} {label}
-          </SheetTitle>
-          <SheetDescription>{description}</SheetDescription>
-        </SheetHeader>
-        {children(() => setIsOpen(false))}
-      </SheetContent>
-    </Sheet>
+        </>
+      }
+    >
+      {children}
+    </SheetButton>
   );
 }

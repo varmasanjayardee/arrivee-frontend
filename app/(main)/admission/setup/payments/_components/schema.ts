@@ -1,8 +1,6 @@
 import { z } from "zod";
 import type { PaymentType } from "@/lib/types";
-
-const text = (max: number) =>
-  z.string().trim().max(max, `Use ${max} characters or fewer`);
+import { optionalEmail, optionalUrl, text } from "../../_components/schema";
 
 export const getPaymentSchema = (payment: PaymentType, hasKey: boolean) =>
   z
@@ -35,29 +33,8 @@ export const getPaymentSchema = (payment: PaymentType, hasKey: boolean) =>
       invoice_title: text(100).min(1, "Enter a title, like Fee receipt"),
       invoice_receipt_prefix: text(50),
       invoice_contact_number: text(50),
-      invoice_email: z
-        .string()
-        .trim()
-        .pipe(
-          z.union([
-            z.literal(""),
-            z.email("Enter an email address, like fees@school.org"),
-          ]),
-        ),
-      invoice_website: z
-        .string()
-        .trim()
-        .pipe(
-          z.union([
-            z.literal(""),
-            z
-              .url({
-                protocol: /^https?$/,
-                error: "Enter a full link that starts with https://",
-              })
-              .max(200, "Use a link of 200 characters or fewer"),
-          ]),
-        ),
+      invoice_email: optionalEmail,
+      invoice_website: optionalUrl,
       invoice_fee_policy: z.string().trim(),
       invoice_footer_note: z.string().trim(),
       invoice_signature_label: text(100),

@@ -13,9 +13,6 @@ import {
   type ColumnDef,
 } from "@tanstack/react-table";
 import type { ReactNode } from "react";
-import { Search } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Table,
   TableBody,
@@ -24,6 +21,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import Pager from "./Pager";
+import SearchInput from "./SearchInput";
+
+export const PAGE_SIZE = 10;
 
 const features = tableFeatures({
   columnFilteringFeature,
@@ -46,6 +47,8 @@ export default function DataTable<TData extends { id: number }>({
   searchLabel,
   filters,
   apiSearch,
+  apiPages,
+  emptyMessage = "No results found.",
   selectionActions,
 }: {
   data: TData[];
@@ -53,6 +56,12 @@ export default function DataTable<TData extends { id: number }>({
   searchLabel: string;
   filters?: ReactNode;
   apiSearch?: { value: string; onChange: (value: string) => void };
+  apiPages?: {
+    pageIndex: number;
+    count: number;
+    onChange: (pageIndex: number) => void;
+  };
+  emptyMessage?: string;
   selectionActions?: (selected: TData[]) => ReactNode;
 }) {
   const table = useTable({
@@ -61,10 +70,18 @@ export default function DataTable<TData extends { id: number }>({
     columns,
     getRowId: (row) => String(row.id),
     globalFilterFn: "includesString",
-    initialState: { pagination: { pageIndex: 0, pageSize: 10 } },
+    initialState: { pagination: { pageIndex: 0, pageSize: PAGE_SIZE } },
+    ...(apiPages && {
+      manualPagination: true,
+      rowCount: apiPages.count,
+      state: {
+        pagination: { pageIndex: apiPages.pageIndex, pageSize: PAGE_SIZE },
+      },
+    }),
   });
   const { rows } = table.getRowModel();
-  const total = table.getFilteredRowModel().rows.length;
+  const total = apiPages?.count ?? table.getFilteredRowModel().rows.length;
+  const { pageIndex } = table.state.pagination;
   const selected = table.getSelectedRowModel().rows.map((row) => row.original);
   const search = apiSearch ?? {
     value: table.state.globalFilter ?? "",
@@ -74,17 +91,7 @@ export default function DataTable<TData extends { id: number }>({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
-        <div className="relative w-full max-w-xs">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            type="search"
-            aria-label={searchLabel}
-            placeholder={searchLabel}
-            className="pl-9"
-            value={search.value}
-            onChange={(event) => search.onChange(event.target.value)}
-          />
-        </div>
+        <SearchInput label={searchLabel} {...search} />
         {filters}
         {selected.length > 0 && selectionActions?.(selected)}
         <p role="status" className="ml-auto text-sm text-muted-foreground">
@@ -142,40 +149,18 @@ export default function DataTable<TData extends { id: number }>({
                   colSpan={columns.length + (selectionActions ? 1 : 0)}
                   className="h-24 text-center text-muted-foreground"
                 >
-                  No results found.
+                  {emptyMessage}
                 </TableCell>
               </TableRow>
             )}
           </TableBody>
         </Table>
       </div>
-      {table.getPageCount() > 1 && (
-        <nav
-          aria-label="Pages"
-          className="flex items-center justify-end gap-2 text-sm"
-        >
-          <span className="mr-2 text-muted-foreground">
-            Page {table.state.pagination.pageIndex + 1} of{" "}
-            {table.getPageCount()}
-          </span>
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={!table.getCanPreviousPage()}
-            onClick={() => table.previousPage()}
-          >
-            Previous
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={!table.getCanNextPage()}
-            onClick={() => table.nextPage()}
-          >
-            Next
-          </Button>
-        </nav>
-      )}
+      <Pager
+        pageIndex={pageIndex}
+        pageCount={table.getPageCount()}
+        onChange={apiPages?.onChange ?? table.setPageIndex}
+      />
     </div>
   );
 }

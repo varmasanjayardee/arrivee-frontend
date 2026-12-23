@@ -4,9 +4,11 @@ import Header from "./Header";
 
 export default function DashboardLayout({
   nav,
+  header,
   children,
 }: {
   nav: NavGroup[];
+  header?: React.ReactNode;
   children: React.ReactNode;
 }) {
   // RoleGuard renders this only after sign-in loads in the browser, so document exists.
@@ -24,8 +26,8 @@ export default function DashboardLayout({
     >
       <AppSidebar nav={nav} />
       <SidebarInset>
-        <Header />
-        <div className="flex-1 p-6">{children}</div>
+        <Header>{header}</Header>
+        <div className="mx-auto w-full max-w-350 flex-1 p-6">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   );

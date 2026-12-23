@@ -25,12 +25,19 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { useAuthContext } from "@/context/auth-provider";
+import { useCampusHref } from "@/hooks/use-campus";
 import { cn } from "@/lib/utils";
 import UserAvatar from "./UserAvatar";
 
 export type NavGroup = {
   title: string;
-  items: { title: string; url: string; icon: LucideIcon; step?: number }[];
+  items: {
+    title: string;
+    url: string;
+    icon: LucideIcon;
+    step?: number;
+    count?: number;
+  }[];
 };
 
 function getActiveUrl(nav: NavGroup[], pathname: string) {
@@ -54,6 +61,7 @@ function filterNav(nav: NavGroup[], search: string) {
 
 export default function AppSidebar({ nav }: { nav: NavGroup[] }) {
   const pathname = usePathname();
+  const getHref = useCampusHref();
   const activeUrl = getActiveUrl(nav, pathname);
   const { data } = useAuthContext();
   const { state, isMobile, setOpenMobile, toggleSidebar } = useSidebar();
@@ -198,7 +206,7 @@ export default function AppSidebar({ nav }: { nav: NavGroup[] }) {
                         className="h-10 gap-3 rounded-full px-3 font-semibold group-data-[collapsible=icon]:h-10! group-data-[collapsible=icon]:w-full! group-data-[collapsible=icon]:justify-center data-active:bg-sidebar-primary data-active:font-semibold data-active:text-sidebar-primary-foreground data-active:hover:bg-sidebar-primary data-active:hover:text-sidebar-primary-foreground"
                         render={
                           <Link
-                            href={item.url}
+                            href={getHref(item.url)}
                             aria-current={
                               item.url === activeUrl ? "page" : undefined
                             }
@@ -219,6 +227,11 @@ export default function AppSidebar({ nav }: { nav: NavGroup[] }) {
                         <span className={isFolded ? "sr-only" : ""}>
                           {item.title}
                         </span>
+                        {!isFolded && item.count !== undefined && (
+                          <span className="ml-auto text-xs tabular-nums opacity-70">
+                            {item.count}
+                          </span>
+                        )}
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   ))}

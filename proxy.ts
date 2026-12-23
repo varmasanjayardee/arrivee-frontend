@@ -1,11 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+const AUTH_PATHS = ["/login", "/arrivee-setup"];
+
 export function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
-  const isLoginPage = pathname === "/login";
+  const isAuthPage = AUTH_PATHS.includes(pathname);
 
   // The backend rejected this session, so drop its cookies to avoid a redirect loop.
-  if (isLoginPage && searchParams.has("expired")) {
+  if (pathname === "/login" && searchParams.has("expired")) {
     const response = NextResponse.next();
     response.cookies.delete("access_token");
     response.cookies.delete("refresh_token");
@@ -14,10 +16,10 @@ export function proxy(request: NextRequest) {
 
   const isLoggedIn = request.cookies.has("access_token");
 
-  if (!isLoggedIn && !isLoginPage) {
+  if (!isLoggedIn && !isAuthPage) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
-  if (isLoggedIn && (isLoginPage || pathname === "/")) {
+  if (isLoggedIn && (isAuthPage || pathname === "/")) {
     return NextResponse.redirect(new URL("/home", request.url));
   }
   return NextResponse.next();
@@ -27,6 +29,7 @@ export const config = {
   matcher: [
     "/",
     "/login",
+    "/arrivee-setup",
     "/home/:path*",
     "/admission/:path*",
     "/gate/:path*",

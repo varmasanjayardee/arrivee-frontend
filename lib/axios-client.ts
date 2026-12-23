@@ -47,7 +47,11 @@ API.interceptors.response.use(
     ) {
       window.location.replace("/login?expired=1");
     }
-    return Promise.reject(new Error(getMessage(error.response.data)));
+    return Promise.reject(
+      new Error(getMessage(error.response.data), {
+        cause: error.response.data,
+      }),
+    );
   },
 );
 

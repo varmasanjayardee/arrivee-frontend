@@ -22,6 +22,7 @@ import {
   UserPlus,
   Users,
 } from "lucide-react";
+import type { NavCountsType } from "@/lib/types";
 import type { NavGroup } from "../_components/AppSidebar";
 
 const sharedNav: NavGroup[] = [
@@ -150,3 +151,21 @@ export const adminNav: NavGroup[] = [
     ],
   },
 ];
+
+const COUNT_KEYS: Record<string, keyof NavCountsType> = {
+  "/admission/leads": "leads",
+  "/admission/applications": "applications",
+  "/admission/visits": "visits",
+  "/admission/joining": "joining",
+};
+
+export function getNavWithCounts(nav: NavGroup[], counts?: NavCountsType) {
+  if (!counts) return nav;
+  return nav.map((group) => ({
+    ...group,
+    items: group.items.map((item) => ({
+      ...item,
+      count: counts[COUNT_KEYS[item.url]],
+    })),
+  }));
+}

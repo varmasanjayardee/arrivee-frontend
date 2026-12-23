@@ -10,8 +10,12 @@ import {
 } from "lucide-react";
 import UserAvatar from "@/app/(main)/_components/UserAvatar";
 import { useAuthContext } from "@/context/auth-provider";
-import ChangePasswordDialog from "./ChangePasswordDialog";
-import SettingsRow, { rowClassName } from "./SettingsRow";
+import AboutDialog from "./AboutDialog";
+import SecurityDialog from "./SecurityDialog";
+import SettingsRow, { ROW_CLASS } from "./SettingsRow";
+
+const LIST_CLASS = "divide-y overflow-hidden rounded-2xl border bg-card";
+const LINK_CLASS = `${ROW_CLASS} hover:bg-muted`;
 
 export default function Settings() {
   const { data } = useAuthContext();
@@ -19,85 +23,59 @@ export default function Settings() {
 
   const { user, school, campus } = data;
   const name = user.name || user.email;
+  const details = [user.role, campus?.name, school?.name].filter(Boolean);
 
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-6">
-      <h1 className="text-2xl font-semibold">Settings</h1>
-      <Link
-        href="/settings/profile"
-        className="flex items-center gap-5 rounded-xl border bg-card p-6 transition-colors hover:border-highlight"
-      >
+    <div className="flex flex-col gap-6">
+      <h1 className="sr-only">Settings</h1>
+      <section className="flex flex-col items-center pt-8 pb-3 text-center">
         <UserAvatar
           name={name}
           photoUrl={user.photo_url}
-          className="size-20 text-2xl"
+          className="size-28 border-6 border-background text-3xl outline-6 outline-highlight"
         />
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-xl font-bold">{name}</span>
-          <span className="block truncate text-muted-foreground">
-            {[user.role, campus?.name].filter(Boolean).join(", ")}
-          </span>
-          {user.name && (
-            <span className="block truncate text-sm text-muted-foreground">
-              {user.email}
-            </span>
-          )}
-          {school && (
-            <span className="mt-3 inline-block max-w-full truncate rounded-full bg-highlight-soft px-3 py-1 text-sm font-semibold text-highlight">
-              {school.name}
-            </span>
-          )}
-        </span>
-        <ChevronRight className="size-5 shrink-0 text-muted-foreground" />
-      </Link>
-      <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-semibold">Account</h2>
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card">
-          <li className={rowClassName}>
-            <SettingsRow
-              icon={Bell}
-              title="Notifications"
-              description="Arrivals, receipts and decisions. Coming soon."
-              isComingSoon
-            />
-          </li>
-          <li>
-            <Link
-              href="/settings/profile"
-              className={`${rowClassName} hover:bg-muted`}
-            >
-              <SettingsRow
-                icon={UserRound}
-                title="Profile"
-                description="Your personal and contact details."
-              />
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/settings/preferences"
-              className={`${rowClassName} hover:bg-muted`}
-            >
-              <SettingsRow
-                icon={SlidersHorizontal}
-                title="Preferences"
-                description="Light or dark, and your accent colour."
-              />
-            </Link>
-          </li>
-          <li>
-            <ChangePasswordDialog />
-          </li>
-          <li className={rowClassName}>
-            <SettingsRow
-              icon={CircleHelp}
-              title="Support"
-              description="Help with Arrivee. Coming soon."
-              isComingSoon
-            />
-          </li>
-        </ul>
+        <Link
+          href="/settings/profile"
+          className="mt-6 flex max-w-full items-center gap-2 rounded-full border bg-card px-6 py-2 text-sm font-semibold shadow-sm transition-colors hover:bg-muted"
+        >
+          <span className="truncate">{name}</span>
+          <ChevronRight className="size-5 shrink-0" />
+        </Link>
+        {user.name && (
+          <p className="mt-2 max-w-full truncate text-lg text-muted-foreground">
+            {user.email}
+          </p>
+        )}
+        <p className="mt-1 text-sm text-muted-foreground first-letter:uppercase">
+          {details.join(" · ")}
+        </p>
       </section>
+      <ul className={LIST_CLASS}>
+        <li>
+          <AboutDialog />
+        </li>
+        <li>
+          <Link href="/settings/profile" className={LINK_CLASS}>
+            <SettingsRow icon={UserRound} title="Profile" />
+          </Link>
+        </li>
+      </ul>
+      <ul className={LIST_CLASS}>
+        <li>
+          <SecurityDialog />
+        </li>
+        <li>
+          <Link href="/settings/preferences" className={LINK_CLASS}>
+            <SettingsRow icon={SlidersHorizontal} title="Preferences" />
+          </Link>
+        </li>
+        <li className={ROW_CLASS}>
+          <SettingsRow icon={Bell} title="Notifications" isComingSoon />
+        </li>
+        <li className={ROW_CLASS}>
+          <SettingsRow icon={CircleHelp} title="Support" isComingSoon />
+        </li>
+      </ul>
     </div>
   );
 }

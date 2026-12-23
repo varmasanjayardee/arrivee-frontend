@@ -5,6 +5,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import DataTable from "@/app/(main)/_components/DataTable";
 import ListPage from "@/app/(main)/_components/ListPage";
+import { TableSkeleton } from "@/app/(main)/_components/Skeletons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useCampus } from "@/hooks/use-campus";
@@ -37,6 +38,7 @@ export default function VisitDay() {
 
   return (
     <ListPage
+      skeleton={<TableSkeleton stats={4} />}
       title="Visit day"
       description="Families visiting the campus. Checking a family in completes their Visit day step."
       action={
@@ -54,7 +56,9 @@ export default function VisitDay() {
             aria-label="Day"
             className="w-40"
             value={day}
-            onChange={(event) => event.target.value && setDay(event.target.value)}
+            onChange={(event) =>
+              event.target.value && setDay(event.target.value)
+            }
           />
           <Button
             variant="outline"

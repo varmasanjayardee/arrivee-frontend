@@ -21,6 +21,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 import Pager from "./Pager";
 import SearchInput from "./SearchInput";
 
@@ -41,6 +42,10 @@ export type DataTableColumn<TData extends { id: number }> = ColumnDef<
   TData
 >;
 
+// The row buttons stay in view while a wide table scrolls.
+const getPinnedClass = (columnId: string) =>
+  columnId === "actions" && "sticky right-0 bg-card";
+
 export default function DataTable<TData extends { id: number }>({
   data,
   columns,
@@ -50,6 +55,7 @@ export default function DataTable<TData extends { id: number }>({
   apiPages,
   emptyMessage = "No results found.",
   selectionActions,
+  onRowClick,
 }: {
   data: TData[];
   columns: DataTableColumn<TData>[];
@@ -63,6 +69,7 @@ export default function DataTable<TData extends { id: number }>({
   };
   emptyMessage?: string;
   selectionActions?: (selected: TData[]) => ReactNode;
+  onRowClick?: (row: TData) => void;
 }) {
   const table = useTable({
     features,
@@ -115,7 +122,10 @@ export default function DataTable<TData extends { id: number }>({
                   </TableHead>
                 )}
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id} className="px-3">
+                  <TableHead
+                    key={header.id}
+                    className={cn("px-3", getPinnedClass(header.column.id))}
+                  >
                     <table.FlexRender header={header} />
                   </TableHead>
                 ))}
@@ -124,7 +134,23 @@ export default function DataTable<TData extends { id: number }>({
           </TableHeader>
           <TableBody>
             {rows.map((row) => (
-              <TableRow key={row.id}>
+              <TableRow
+                key={row.id}
+                className={onRowClick && "cursor-pointer"}
+                onClick={
+                  onRowClick &&
+                  ((event) => {
+                    const target = event.target as Element;
+                    // Clicks in a drawer opened from the row bubble up here too.
+                    if (
+                      event.currentTarget.contains(target) &&
+                      !target.closest("a, button, input")
+                    ) {
+                      onRowClick(row.original);
+                    }
+                  })
+                }
+              >
                 {selectionActions && (
                   <TableCell className="px-3">
                     <input
@@ -137,7 +163,10 @@ export default function DataTable<TData extends { id: number }>({
                   </TableCell>
                 )}
                 {row.getAllCells().map((cell) => (
-                  <TableCell key={cell.id} className="px-3">
+                  <TableCell
+                    key={cell.id}
+                    className={cn("px-3", getPinnedClass(cell.column.id))}
+                  >
                     <table.FlexRender cell={cell} />
                   </TableCell>
                 ))}

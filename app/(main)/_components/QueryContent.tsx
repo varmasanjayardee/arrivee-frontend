@@ -1,13 +1,15 @@
 import type { ReactNode } from "react";
 import type { UseQueryResult } from "@tanstack/react-query";
-import { ArriveePageLoader } from "@/components/loader";
 import { Button } from "@/components/ui/button";
+import { TableSkeleton } from "./Skeletons";
 
 export default function QueryContent<TData>({
   query: { data, error, isPlaceholderData, refetch },
+  skeleton = <TableSkeleton />,
   children,
 }: {
   query: UseQueryResult<TData>;
+  skeleton?: ReactNode;
   children: (data: TData) => ReactNode;
 }) {
   return (
@@ -20,7 +22,7 @@ export default function QueryContent<TData>({
           </Button>
         </div>
       )}
-      {!data && !error && <ArriveePageLoader isFullScreen={false} />}
+      {!data && !error && skeleton}
       {data && (
         <div
           aria-busy={isPlaceholderData}

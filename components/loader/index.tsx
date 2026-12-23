@@ -147,17 +147,11 @@ export function ArriveeSpinner({
   );
 }
 
-/** Fills the screen, or with isFullScreen={false} the page content. Appears after 150 ms, so quick loads do not flash. */
-export function ArriveePageLoader({
-  isFullScreen = true,
-}: {
-  isFullScreen?: boolean;
-}) {
+/** Fills the screen. Appears after 150 ms, so quick loads do not flash. */
+export function ArriveePageLoader() {
   return (
-    <div
-      className={`arv-page grid place-items-center ${isFullScreen ? "fixed inset-0 z-50 bg-background" : "min-h-[60svh]"}`}
-    >
-      <ArriveeLoader size={isFullScreen ? 96 : 72} />
+    <div className="arv-page fixed inset-0 z-50 grid place-items-center bg-background">
+      <ArriveeLoader size={96} />
     </div>
   );
 }

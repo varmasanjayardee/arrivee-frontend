@@ -28,6 +28,16 @@ export default function ChildFile({
 
   return (
     <>
+      {application.remark && (
+        <Section
+          title={`Remark: ${application.remark}`}
+          description="Only staff see it."
+        >
+          <p className="break-words whitespace-pre-wrap empty:hidden">
+            {application.remark_message}
+          </p>
+        </Section>
+      )}
       <Journey application={application} />
       <SegmentedControl
         label="Details"
@@ -82,9 +92,7 @@ export default function ChildFile({
       {tab === "emails" && (
         <FamilyEmails familyId={file.family.id} childId={application.id} />
       )}
-      {tab === "activity" && (
-        <Activity file={file} childId={application.id} />
-      )}
+      {tab === "activity" && <Activity file={file} childId={application.id} />}
     </>
   );
 }

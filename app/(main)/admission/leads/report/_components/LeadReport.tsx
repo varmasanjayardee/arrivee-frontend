@@ -3,6 +3,7 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import FormLoader from "@/app/(main)/_components/FormLoader";
 import ListPage from "@/app/(main)/_components/ListPage";
+import { CardsSkeleton } from "@/app/(main)/_components/Skeletons";
 import { useAuthContext } from "@/context/auth-provider";
 import { useCampus } from "@/hooks/use-campus";
 import { leadReportQueryFn, leadSettingsQueryFn } from "@/lib/api";
@@ -30,6 +31,7 @@ export default function LeadReport() {
 
   return (
     <ListPage
+      skeleton={<CardsSkeleton />}
       title="Lead report"
       description={
         isAdmin

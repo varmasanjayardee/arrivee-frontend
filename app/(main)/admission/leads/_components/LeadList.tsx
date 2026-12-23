@@ -3,6 +3,7 @@ import DataTable, { PAGE_SIZE } from "@/app/(main)/_components/DataTable";
 import DeleteSelected from "@/app/(main)/_components/DeleteSelected";
 import FormSheet from "@/app/(main)/_components/FormSheet";
 import ListPage from "@/app/(main)/_components/ListPage";
+import { TableSkeleton } from "@/app/(main)/_components/Skeletons";
 import OptionSelect from "@/app/(main)/_components/OptionSelect";
 import SegmentedControl from "@/app/(main)/_components/SegmentedControl";
 import { useAuthContext } from "@/context/auth-provider";
@@ -56,6 +57,7 @@ export default function LeadList({ campus }: { campus: string }) {
 
   return (
     <ListPage
+      skeleton={<TableSkeleton stats={4} />}
       title="Leads"
       description="Every family that has asked about admission, most points first. A lead becomes an application when a child is added."
       action={

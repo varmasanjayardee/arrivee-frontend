@@ -5,17 +5,23 @@ export default function SegmentedControl({
   options,
   value,
   onChange,
+  isWrapped,
 }: {
   label: string;
   options: { value: string; label: string; count?: number }[];
   value: string;
   onChange: (value: string) => void;
+  isWrapped?: boolean;
 }) {
   return (
     <div
       role="group"
       aria-label={label}
-      className="flex w-fit max-w-full min-w-0 gap-0.5 overflow-x-auto rounded-full bg-secondary p-0.5"
+      className={
+        isWrapped
+          ? "flex flex-wrap gap-2"
+          : "flex w-fit max-w-full min-w-0 gap-0.5 overflow-x-auto rounded-full bg-secondary p-0.5"
+      }
     >
       {options.map((option) => (
         <button
@@ -28,6 +34,7 @@ export default function SegmentedControl({
             option.value === value
               ? "bg-primary text-primary-foreground"
               : "text-muted-foreground hover:text-foreground",
+            isWrapped && option.value !== value && "bg-secondary",
           )}
         >
           {option.label}

@@ -30,8 +30,11 @@ export const formatClock = (value: string) =>
 export const formatDateTime = (value: string) =>
   `${formatDate(value, { day: "numeric", month: "short" })}, ${formatClock(value)}`;
 
+export const getDaysSince = (value: string) =>
+  Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / DAY));
+
 export function formatAge(value: string) {
-  const days = Math.floor((Date.now() - new Date(value).getTime()) / DAY);
+  const days = getDaysSince(value);
   if (days <= 0) return "Today";
   if (days === 1) return "Yesterday";
   return days < 30 ? `${days} days ago` : `${Math.floor(days / 30)} mo ago`;

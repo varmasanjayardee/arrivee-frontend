@@ -2,6 +2,7 @@
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import ListPage from "@/app/(main)/_components/ListPage";
+import { CardsSkeleton } from "@/app/(main)/_components/Skeletons";
 import { useAuthContext } from "@/context/auth-provider";
 import { useCampus } from "@/hooks/use-campus";
 import { overviewQueryFn } from "@/lib/api";
@@ -32,6 +33,7 @@ export default function Home() {
 
   return (
     <ListPage
+      skeleton={<CardsSkeleton />}
       title={name}
       description={
         data &&

@@ -1,8 +1,7 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { Pencil, Printer } from "lucide-react";
+import { Pencil, Printer, StickyNote } from "lucide-react";
 import DeleteButton from "@/app/(main)/_components/DeleteButton";
 import SheetButton from "@/app/(main)/_components/SheetButton";
 import UserAvatar from "@/app/(main)/_components/UserAvatar";
@@ -15,31 +14,12 @@ import type {
   LeadFamilyType,
 } from "@/lib/types";
 import ApplicationStatus from "../../../_components/ApplicationStatus";
-import { formatDate, joinText } from "../../../_components/format";
+import { joinText } from "../../../_components/format";
+import RemarkButton from "../../../applications/_components/RemarkButton";
 import LeadForm from "../../../leads/_components/LeadForm";
-import { CHANNELS, getFamilyName } from "../../../leads/_components/options";
+import { getFamilyName } from "../../../leads/_components/options";
+import FamilyDetails from "./FamilyDetails";
 import NoteButton from "./NoteButton";
-import { getFormDetails } from "./steps";
-
-function Detail({
-  label,
-  description,
-  children,
-}: {
-  label: string;
-  description?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="min-w-0">
-      <dt className="font-semibold capitalize">{label}</dt>
-      <dd className="break-words">
-        {children}
-        <span className="block text-muted-foreground">{description}</span>
-      </dd>
-    </div>
-  );
-}
 
 export default function FamilyHeader({
   file,
@@ -54,11 +34,6 @@ export default function FamilyHeader({
   const queryClient = useQueryClient();
   const getHref = useCampusHref();
   const name = getFamilyName(family);
-  const { guardians, home, submittedAt } = getFormDetails(child);
-  const siblings = file.applications.filter(({ id }) => id !== child?.id);
-  const channel =
-    CHANNELS.find(({ value }) => value === family.channel)?.label ??
-    family.channel;
 
   async function handleDeleted() {
     router.push(getHref("/admission/leads"));
@@ -105,6 +80,18 @@ export default function FamilyHeader({
             Download PDF
           </Button>
           <NoteButton file={file} childId={child?.id} />
+          {child && (
+            <RemarkButton
+              variant="outline"
+              application={child}
+              label={
+                <>
+                  <StickyNote />
+                  {child.remark ? "Edit the remark" : "Add a remark"}
+                </>
+              }
+            />
+          )}
           <SheetButton
             title="Edit the family"
             description={name}
@@ -129,36 +116,9 @@ export default function FamilyHeader({
           )}
         </div>
       </div>
-      <dl className="mt-5 grid gap-4 border-t pt-4 sm:grid-cols-2 lg:grid-cols-3">
-        {(guardians.length
-          ? guardians
-          : [{ ...family, name, relationship: "Parent" }]
-        ).map((guardian, index) => (
-          <Detail
-            key={index}
-            label={guardian.relationship || "Parent"}
-            description={
-              joinText(guardian.phone, guardian.email) || "No contact given"
-            }
-          >
-            {guardian.name}
-          </Detail>
-        ))}
-        <Detail label="Home">{home || "Not given yet"}</Detail>
-        <Detail
-          label="Lead"
-          description={submittedAt ? `Form sent ${formatDate(submittedAt)}` : ""}
-        >
-          {joinText(channel, formatDate(family.created_at))}
-        </Detail>
-        {siblings.length > 0 && (
-          <Detail label="Siblings">
-            {siblings
-              .map(({ child_name, reference }) => child_name || reference)
-              .join(", ")}
-          </Detail>
-        )}
-      </dl>
+      <div className="mt-5">
+        <FamilyDetails file={file} family={family} child={child} />
+      </div>
     </section>
   );
 }

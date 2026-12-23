@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import ListPage from "@/app/(main)/_components/ListPage";
+import { CardsSkeleton } from "@/app/(main)/_components/Skeletons";
 import { useAuthContext } from "@/context/auth-provider";
 import { brandingQueryFn, campusesQueryFn } from "@/lib/api";
 import CampusBrands from "./CampusBrands";
@@ -17,7 +18,11 @@ export default function Branding() {
   const schoolName = auth?.school?.name ?? "";
 
   return (
-    <ListPage title="Branding and portal" query={query}>
+    <ListPage
+      title="Branding and portal"
+      query={query}
+      skeleton={<CardsSkeleton />}
+    >
       {(branding) => (
         <div className="flex flex-col gap-6">
           <p className="max-w-prose text-sm text-muted-foreground">

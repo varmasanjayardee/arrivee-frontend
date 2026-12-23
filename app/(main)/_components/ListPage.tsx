@@ -7,12 +7,14 @@ export default function ListPage<TData>({
   description,
   action,
   query,
+  skeleton,
   children,
 }: {
   title: string;
   description?: string;
   action?: ReactNode;
   query: UseQueryResult<TData>;
+  skeleton?: ReactNode;
   children: (data: TData) => ReactNode;
 }) {
   return (
@@ -28,7 +30,9 @@ export default function ListPage<TData>({
         </div>
         {action}
       </div>
-      <QueryContent query={query}>{children}</QueryContent>
+      <QueryContent query={query} skeleton={skeleton}>
+        {children}
+      </QueryContent>
     </div>
   );
 }

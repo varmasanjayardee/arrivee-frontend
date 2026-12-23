@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Check, Monitor, Moon, Sun } from "lucide-react";
-import { ArriveePageLoader } from "@/components/loader";
+import { CardsSkeleton } from "@/app/(main)/_components/Skeletons";
 import { Button } from "@/components/ui/button";
 import { useAuthContext } from "@/context/auth-provider";
 import { usePreferences } from "@/hooks/use-preferences";
@@ -86,7 +86,7 @@ export default function Preferences() {
           </Button>
         </div>
       )}
-      {!saved && !error && <ArriveePageLoader isFullScreen={false} />}
+      {!saved && !error && <CardsSkeleton count={2} />}
       {current && (
         <div className="grid items-start gap-6 lg:grid-cols-12">
           <div className="flex flex-col gap-8 rounded-xl border bg-card p-6 lg:col-span-5">

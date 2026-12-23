@@ -5,6 +5,7 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { UserPlus } from "lucide-react";
 import QueryContent from "@/app/(main)/_components/QueryContent";
+import { FileSkeleton } from "@/app/(main)/_components/Skeletons";
 import SegmentedControl from "@/app/(main)/_components/SegmentedControl";
 import SheetButton from "@/app/(main)/_components/SheetButton";
 import { useCampusHref } from "@/hooks/use-campus";
@@ -32,7 +33,7 @@ export default function FamilyFile() {
     );
 
   return (
-    <QueryContent query={query}>
+    <QueryContent query={query} skeleton={<FileSkeleton />}>
       {(file) => {
         const { lead, applications } = file;
         const family = { ...file.family, lead, children: [] };

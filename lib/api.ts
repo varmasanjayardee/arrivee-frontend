@@ -16,6 +16,7 @@ import type {
   CurrentUserResponse,
   DailyReportType,
   DeskPaymentInput,
+  DownloadedFile,
   EmailDetailType,
   EmailFilters,
   EmailInput,
@@ -53,6 +54,7 @@ import type {
   PreferencesType,
   ProfileInput,
   ProfileType,
+  RemarkInput,
   SchoolBrandInput,
   SchoolBrandType,
   SchoolInput,
@@ -523,6 +525,25 @@ export const applicationsQueryFn = async (
   return response.data;
 };
 
+const downloadFile = async (
+  url: string,
+  params?: ApplicationFilters,
+): Promise<DownloadedFile> => {
+  const { data, headers } = await API.get<Blob>(url, {
+    params,
+    responseType: "blob",
+    timeout: 60000,
+  });
+  const name = /filename="(.+?)"/.exec(headers["content-disposition"])?.[1];
+  return { blob: data, name: name ?? "download" };
+};
+
+export const applicationPdfQueryFn = (id: number) =>
+  downloadFile(`/arrivee/applications/${id}/pdf/`);
+
+export const applicationsExportQueryFn = (filters: ApplicationFilters) =>
+  downloadFile("/arrivee/applications/export/", filters);
+
 export const journeyStagesQueryFn = async (campus: string) => {
   const response = await API.get<JourneyStageType[]>(
     "/arrivee/applications/stages/",
@@ -537,7 +558,7 @@ export const deleteApplicationMutationFn = async (id: number) => {
 
 export const updateApplicationMutationFn = async (
   id: number,
-  data: { status: string },
+  data: { status: string } | RemarkInput,
 ) => {
   await API.patch(`/arrivee/applications/${id}/`, data);
 };

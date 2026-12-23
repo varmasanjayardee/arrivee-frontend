@@ -63,7 +63,7 @@ export default function LeadActions({ family }: { family: LeadFamilyType }) {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-52">
           {isLocked && (
-            <p className="px-1.5 py-1 text-xs text-muted-foreground">
+            <p className="px-3 py-2 text-xs text-muted-foreground">
               This is {lead.counsellor_name}&apos;s lead. Ask your admin to
               reassign it.
             </p>

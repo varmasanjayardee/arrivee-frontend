@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import ListPage from "@/app/(main)/_components/ListPage";
+import { CardsSkeleton } from "@/app/(main)/_components/Skeletons";
 import { useCampus, useCampusHref } from "@/hooks/use-campus";
 import { analyticsQueryFn } from "@/lib/api";
 import ReportTable from "../../_components/ReportTable";
@@ -23,6 +24,7 @@ export default function Analytics() {
 
   return (
     <ListPage
+      skeleton={<CardsSkeleton />}
       title="Analytics"
       description="How far children have come, what they applied for, how families pay and how they found you."
       query={query}
@@ -48,18 +50,14 @@ export default function Analytics() {
             <BarList
               title="Step today"
               description="Children on each step. Click one to see them."
-              rows={steps.map(({ stage, step, label, here }, index) => ({
+              rows={steps.map(({ step, label, here }, index) => ({
                 label: `${index + 1}. ${label}`,
                 value: here,
                 share: "",
-                href: getHref("/admission/applications", { stage, step }),
+                href: getHref("/admission/applications", { step }),
               }))}
             />
-            <BarList
-              title="Class"
-              description="Children"
-              rows={data.classes}
-            />
+            <BarList title="Class" description="Children" rows={data.classes} />
             <BarList
               title="Programme"
               description="Children"

@@ -584,20 +584,33 @@ export type ApplicationType = {
   status: string;
   status_label: string;
   created_at: string;
+  step_since: string;
+  receipt_pending: boolean;
+  fee_paid: boolean;
+  visit_at: string | null;
+  last_activity: string;
+  risks: { level: "bad" | "warn"; text: string }[];
+  remark: string;
+  remark_message: string;
 };
+
+export type RemarkInput = { remark: string; remark_message: string };
+
+export type DownloadedFile = { blob: Blob; name: string };
 
 export type ApplicationFilters = {
   campus?: string;
-  stage?: string;
   step?: string;
+  grade?: string;
   status?: string;
   q?: string;
+  sort?: string;
 };
 
 export type JourneyStageType = {
   id: string;
   label: string;
-  steps: { id: string; title: string; n: number }[];
+  steps: { id: string; title: string; owner: string; n: number }[];
 };
 
 export type JourneyField = {
@@ -690,7 +703,13 @@ export type DeskPaymentInput = {
 
 export type ApplicationDetailType = Omit<
   ApplicationType,
-  `family${string}`
+  | `family${string}`
+  | "step_since"
+  | "receipt_pending"
+  | "fee_paid"
+  | "visit_at"
+  | "last_activity"
+  | "risks"
 > & {
   journey: { stages: { id: string }[]; steps: JourneyStep[] };
   steps: StepProgressType[];

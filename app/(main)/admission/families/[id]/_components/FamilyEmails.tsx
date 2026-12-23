@@ -1,12 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
-import { Send } from "lucide-react";
 import FormLoader from "@/app/(main)/_components/FormLoader";
-import SheetButton from "@/app/(main)/_components/SheetButton";
 import { familyEmailsQueryFn } from "@/lib/api";
 import EmailSheet from "../../../_components/EmailSheet";
 import EmailStatus, { getEmailTime } from "../../../_components/EmailStatus";
 import Section from "../../../_components/Section";
-import SendEmailForm from "./SendEmailForm";
+import SendEmailButton from "./SendEmailButton";
 
 export default function FamilyEmails({
   familyId,
@@ -28,27 +26,7 @@ export default function FamilyEmails({
   return (
     <Section
       title="Emails"
-      action={
-        <SheetButton
-          title="Send an email"
-          description="It goes now, filled in with this family's details."
-          variant="outline"
-          label={
-            <>
-              <Send />
-              Send an email
-            </>
-          }
-        >
-          {(close) => (
-            <SendEmailForm
-              familyId={familyId}
-              childId={childId}
-              onSaved={close}
-            />
-          )}
-        </SheetButton>
-      }
+      action={<SendEmailButton familyId={familyId} childId={childId} />}
     >
       <FormLoader query={query}>
         {(emails) => (

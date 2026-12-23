@@ -1,10 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useAuthContext } from "@/context/auth-provider";
-import { useCampus } from "@/hooks/use-campus";
-import { navCountsQueryFn } from "@/lib/api";
+import { useNavCounts } from "@/hooks/use-nav-counts";
 import DashboardLayout from "../_components/DashboardLayout";
 import RoleGuard from "../_components/RoleGuard";
 import CampusTabs from "./_components/CampusTabs";
@@ -19,14 +17,8 @@ const PATHS_WITHOUT_CAMPUS = [
 
 function AdmissionDashboard({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const campus = useCampus();
   const { data } = useAuthContext();
-  const { data: counts } = useQuery({
-    queryKey: ["admissions", "counts", campus],
-    queryFn: () => navCountsQueryFn(campus),
-    placeholderData: keepPreviousData,
-    staleTime: 60 * 1000,
-  });
+  const { data: counts } = useNavCounts();
   const nav = data?.user.desk === "admin" ? adminNav : counsellorNav;
   const hasCampus = !PATHS_WITHOUT_CAMPUS.some((path) =>
     pathname.startsWith(path),

@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { Printer } from "lucide-react";
 import QueryContent from "@/app/(main)/_components/QueryContent";
+import { FileSkeleton } from "@/app/(main)/_components/Skeletons";
 import { Button } from "@/components/ui/button";
 import { useAuthContext } from "@/context/auth-provider";
 import { familyQueryFn } from "@/lib/api";
@@ -35,7 +36,7 @@ export default function FamilyPrint() {
   }, [query.isSuccess]);
 
   return (
-    <QueryContent query={query}>
+    <QueryContent query={query} skeleton={<FileSkeleton />}>
       {({ family, lead, applications }) => (
         <article className="mx-auto flex max-w-3xl flex-col gap-8 text-sm">
           <Button

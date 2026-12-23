@@ -25,7 +25,7 @@ export default function DashboardLayout({
       }
     >
       <AppSidebar nav={nav} />
-      <SidebarInset>
+      <SidebarInset className="min-w-0">
         <Header>{header}</Header>
         <div className="mx-auto w-full max-w-350 flex-1 p-6">{children}</div>
       </SidebarInset>

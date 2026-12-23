@@ -1,5 +1,6 @@
 import { AuthProvider } from "@/context/auth-provider";
 import { ThemeProvider } from "@/context/theme-provider";
+import FirstLoad from "./_components/FirstLoad";
 
 export default function MainLayout({
   children,
@@ -8,6 +9,7 @@ export default function MainLayout({
 }) {
   return (
     <AuthProvider>
+      <FirstLoad />
       <ThemeProvider>{children}</ThemeProvider>
     </AuthProvider>
   );

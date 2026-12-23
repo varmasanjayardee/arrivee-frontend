@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import UserAvatar from "@/app/(main)/_components/UserAvatar";
-import { ArriveePageLoader } from "@/components/loader";
+import { CardsSkeleton } from "@/app/(main)/_components/Skeletons";
 import { Button } from "@/components/ui/button";
 import { profileQueryFn } from "@/lib/api";
 import SettingsHeading from "../../_components/SettingsHeading";
@@ -40,7 +40,7 @@ export default function Profile() {
           </Button>
         </div>
       )}
-      {!data && !error && <ArriveePageLoader isFullScreen={false} />}
+      {!data && !error && <CardsSkeleton count={2} />}
       {data && (
         <div className="grid items-start gap-6 lg:grid-cols-3">
           <div className="rounded-xl border bg-card lg:col-span-2">

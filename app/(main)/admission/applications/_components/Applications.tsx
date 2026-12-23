@@ -1,17 +1,17 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { useCampus } from "@/hooks/use-campus";
 import ApplicationList from "./ApplicationList";
 
 export default function Applications() {
-  const params = useSearchParams();
-  const stage = params.get("stage") ?? "";
-  const step = params.get("step") ?? "";
+  const campus = useCampus();
+  const step = useSearchParams().get("step") ?? "";
 
   return (
     <ApplicationList
-      key={`${stage}-${step}`}
-      initialStage={stage}
+      key={`${campus}-${step}`}
+      campus={campus}
       initialStep={step}
     />
   );

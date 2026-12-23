@@ -4,9 +4,21 @@ type ErrorBody = { detail?: unknown; error?: unknown };
 
 const FALLBACK_MESSAGE = "Something went wrong. Please try again.";
 
+function findMessage(value: unknown): string | undefined {
+  if (typeof value === "string") return value;
+  if (value && typeof value === "object") {
+    return Object.values(value).map(findMessage).find(Boolean);
+  }
+}
+
 function getMessage(body?: ErrorBody) {
-  const message = body?.detail ?? body?.error;
-  return typeof message === "string" ? message : FALLBACK_MESSAGE;
+  if (!body || typeof body !== "object") return FALLBACK_MESSAGE;
+  return (
+    findMessage(body.detail) ??
+    findMessage(body.error) ??
+    findMessage(body) ??
+    FALLBACK_MESSAGE
+  );
 }
 
 const API = axios.create({

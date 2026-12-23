@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { UserRound } from "lucide-react";
 import type { DataTableColumn } from "@/app/(main)/_components/DataTable";
-import type { StaffKind, StaffType } from "@/lib/api";
+import type { StaffKind, StaffType } from "@/lib/types";
 import StaffActions from "./StaffActions";
 import { COUNSELLOR_TYPES, getStaffName } from "./staff";
 

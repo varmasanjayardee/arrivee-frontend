@@ -1,6 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import DeleteButton from "@/app/(main)/_components/DeleteButton";
-import { deleteGradeMutationFn, type GradeType } from "@/lib/api";
+import { deleteGradeMutationFn } from "@/lib/api";
+import type { GradeType } from "@/lib/types";
 import GradeSheet from "./GradeSheet";
 
 export default function GradeActions({ grade }: { grade: GradeType }) {

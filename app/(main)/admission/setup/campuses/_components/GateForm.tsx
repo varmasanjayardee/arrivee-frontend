@@ -2,11 +2,8 @@ import { useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  createGateMutationFn,
-  updateGateMutationFn,
-  type GateType,
-} from "@/lib/api";
+import { createGateMutationFn, updateGateMutationFn } from "@/lib/api";
+import type { GateType } from "@/lib/types";
 
 export default function GateForm({
   campusId,

@@ -1,3 +1,5 @@
+import Payments from "./_components/Payments";
+
 export default function AdmissionSetupPaymentsPage() {
-  return <h1 className="text-2xl font-semibold">Payments</h1>;
+  return <Payments />;
 }

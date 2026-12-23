@@ -11,10 +11,8 @@ import {
   createStaffMutationFn,
   updateStaffMutationFn,
   uploadFileMutationFn,
-  type StaffInput,
-  type StaffKind,
-  type StaffType,
 } from "@/lib/api";
+import type { StaffInput, StaffKind, StaffType } from "@/lib/types";
 import GateSelect from "./GateSelect";
 import { COUNSELLOR_TYPES } from "./staff";
 

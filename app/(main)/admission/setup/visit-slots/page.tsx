@@ -1,3 +1,5 @@
+import VisitSlots from "./_components/VisitSlots";
+
 export default function AdmissionSetupVisitSlotsPage() {
-  return <h1 className="text-2xl font-semibold">Visit slots</h1>;
+  return <VisitSlots />;
 }

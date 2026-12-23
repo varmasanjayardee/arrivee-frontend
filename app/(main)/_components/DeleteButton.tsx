@@ -19,11 +19,13 @@ import { Button } from "@/components/ui/button";
 export default function DeleteButton({
   name,
   description,
+  showName = false,
   mutationFn,
   onDeleted,
 }: {
   name: string;
   description: string;
+  showName?: boolean;
   mutationFn: () => Promise<void>;
   onDeleted: () => Promise<void>;
 }) {
@@ -45,10 +47,15 @@ export default function DeleteButton({
     <AlertDialog open={isOpen} onOpenChange={handleOpenChange}>
       <AlertDialogTrigger
         render={
-          <Button variant="ghost" size="icon" aria-label={`Delete ${name}`} />
+          <Button
+            variant={showName ? "outline" : "ghost"}
+            size={showName ? "default" : "icon"}
+            aria-label={`Delete ${name}`}
+          />
         }
       >
         <Trash2 />
+        {showName && `Delete ${name}`}
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>

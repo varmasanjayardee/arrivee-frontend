@@ -1,24 +1,39 @@
 import axios from "axios";
 import API from "./axios-client";
-import type { Desk } from "./desk";
 import type { Theme } from "./theme";
+import type {
+  AcademicYearFilters,
+  AcademicYearInput,
+  AcademicYearType,
+  CampusInput,
+  CampusType,
+  CurrentUserResponse,
+  FeeOptionsType,
+  FeePlanFilters,
+  FeePlanInput,
+  FeePlanType,
+  GateType,
+  GradeFilters,
+  GradeInput,
+  GradeType,
+  LoginType,
+  PaymentInput,
+  PaymentType,
+  PreferencesType,
+  ProfileInput,
+  ProfileType,
+  SignedUpload,
+  StaffFilters,
+  StaffInput,
+  StaffType,
+  UploadKind,
+  VisitSlotBulkInput,
+  VisitSlotFilters,
+  VisitSlotInput,
+  VisitSlotType,
+} from "./types";
 
-export type LoginType = { email: string; password: string };
-
-export type UserType = {
-  id: number;
-  name: string;
-  email: string;
-  role: string;
-  desk: Desk | null;
-  photo_url: string | null;
-};
-
-export type CurrentUserResponse = {
-  user: UserType;
-  school: { id: number; name: string } | null;
-  campus: { id: number; name: string } | null;
-};
+// ---------- Auth API ----------
 
 export const loginMutationFn = async (data: LoginType) => {
   const response = await API.post<{ mfa_required?: boolean }>("/login/", data);
@@ -36,27 +51,7 @@ export const getCurrentUserQueryFn = async () => {
   return response.data;
 };
 
-export type CampusType = {
-  id: number;
-  name: string;
-  address: string;
-  latitude: string | null;
-  longitude: string | null;
-  vr_link: string | null;
-  logo: string;
-  photo: string;
-};
-
-export type CampusInput = Omit<CampusType, "id" | "logo" | "photo"> & {
-  logo_key?: string;
-  photo_key?: string;
-};
-
-export type GateType = { id: number; campus: number; name: string };
-
-type UploadKind = "campus_logo" | "campus_photo" | "staff_photo";
-
-type SignedUpload = { key: string; content_type: string; upload_url: string };
+// ---------- Upload API ----------
 
 export const uploadFileMutationFn = async (kind: UploadKind, file: File) => {
   const { data } = await API.post<SignedUpload>("/arrivee/uploads/sign/", {
@@ -75,6 +70,8 @@ export const uploadFileMutationFn = async (kind: UploadKind, file: File) => {
   return data.key;
 };
 
+// ---------- Campus API ----------
+
 export const campusesQueryFn = async () => {
   const response = await API.get<CampusType[]>("/arrivee/campuses/");
   return response.data;
@@ -91,6 +88,8 @@ export const updateCampusMutationFn = async (id: number, data: CampusInput) => {
 export const deleteCampusMutationFn = async (id: number) => {
   await API.delete(`/arrivee/campuses/${id}/`);
 };
+
+// ---------- Gate API ----------
 
 export const gatesQueryFn = async () => {
   const response = await API.get<GateType[]>("/arrivee/gates/");
@@ -109,25 +108,7 @@ export const deleteGateMutationFn = async (id: number) => {
   await API.delete(`/arrivee/gates/${id}/`);
 };
 
-export type AcademicYearType = {
-  id: number;
-  campus: number;
-  campus_name: string;
-  name: string;
-  from_date: string;
-  to_date: string;
-  is_active: boolean;
-  is_admission_closed: boolean;
-  is_admission_fee_accepted: boolean;
-};
-
-export type AcademicYearInput = Omit<AcademicYearType, "id" | "campus_name">;
-
-export type AcademicYearFilters = {
-  q?: string;
-  campus?: string;
-  status?: string;
-};
+// ---------- Academic year API ----------
 
 export const academicYearsQueryFn = async (filters: AcademicYearFilters) => {
   const response = await API.get<AcademicYearType[]>(
@@ -152,20 +133,7 @@ export const deleteAcademicYearMutationFn = async (id: number) => {
   await API.delete(`/arrivee/academic-years/${id}/`);
 };
 
-export type GradeType = {
-  id: number;
-  campus: number;
-  campus_name: string;
-  name: string;
-  label: string;
-  stage: string;
-  order: number;
-  is_active: boolean;
-};
-
-export type GradeInput = Omit<GradeType, "id" | "campus_name" | "order">;
-
-export type GradeFilters = { q?: string; campus?: string; stage?: string };
+// ---------- Grade API ----------
 
 export const gradesQueryFn = async (filters: GradeFilters) => {
   const response = await API.get<GradeType[]>("/arrivee/grades/", {
@@ -193,46 +161,7 @@ export const reorderGradesMutationFn = async (
   await API.post("/arrivee/grades/reorder/", { campus, grade_ids: gradeIds });
 };
 
-export type StaffKind = "counsellor" | "guard" | "reception" | "finance";
-
-export type StaffType = {
-  id: number;
-  kind: StaffKind;
-  email: string;
-  campus: number;
-  campus_name: string;
-  gate: number | null;
-  gate_name: string;
-  honorific: string;
-  first_name: string;
-  middle_name: string;
-  last_name: string;
-  phone_number: string;
-  employee_id: string;
-  staff_type: number | null;
-  photo: string;
-  gender: string;
-  joining_date: string | null;
-  languages: string[];
-};
-
-export type StaffInput = Omit<
-  StaffType,
-  | "id"
-  | "campus_name"
-  | "gate_name"
-  | "gate"
-  | "staff_type"
-  | "photo"
-  | "languages"
-> & {
-  gate?: number;
-  staff_type?: number;
-  languages?: string[];
-  photo_key?: string;
-};
-
-export type StaffFilters = { kind: StaffKind; q?: string; campus?: string };
+// ---------- Staff API ----------
 
 export const staffQueryFn = async (filters: StaffFilters) => {
   const response = await API.get<StaffType[]>("/arrivee/staff/", {
@@ -253,7 +182,82 @@ export const deleteStaffMutationFn = async (id: number) => {
   await API.delete(`/arrivee/staff/${id}/`);
 };
 
-export type PreferencesType = { theme: Theme; accent: string };
+// ---------- Visit slot API ----------
+
+export const visitSlotsQueryFn = async (filters: VisitSlotFilters) => {
+  const response = await API.get<VisitSlotType[]>("/arrivee/visit-slots/", {
+    params: filters,
+  });
+  return response.data;
+};
+
+export const createVisitSlotsMutationFn = async (data: VisitSlotBulkInput) => {
+  const response = await API.post<{
+    created: VisitSlotType[];
+    skipped: number;
+  }>("/arrivee/visit-slots/bulk/", data);
+  return { created: response.data.created.length, skipped: response.data.skipped };
+};
+
+export const updateVisitSlotMutationFn = async (
+  id: number,
+  data: VisitSlotInput,
+) => {
+  await API.patch(`/arrivee/visit-slots/${id}/`, data);
+};
+
+export const deleteVisitSlotMutationFn = async (id: number) => {
+  await API.delete(`/arrivee/visit-slots/${id}/`);
+};
+
+// ---------- Finance API ----------
+
+export const feePlansQueryFn = async (filters: FeePlanFilters) => {
+  const response = await API.get<FeePlanType[]>("/arrivee/fee-plans/", {
+    params: filters,
+  });
+  return response.data;
+};
+
+export const feeOptionsQueryFn = async () => {
+  const response = await API.get<FeeOptionsType>("/arrivee/fee-plans/options/");
+  return response.data;
+};
+
+export const createFeePlanMutationFn = async (data: FeePlanInput) => {
+  await API.post("/arrivee/fee-plans/", data);
+};
+
+export const updateFeePlanMutationFn = async (
+  id: number,
+  data: FeePlanInput,
+) => {
+  await API.patch(`/arrivee/fee-plans/${id}/`, data);
+};
+
+export const deleteFeePlanMutationFn = async (id: number) => {
+  await API.delete(`/arrivee/fee-plans/${id}/`);
+};
+
+export const paymentQueryFn = async (campusId: number) => {
+  const response = await API.get<PaymentType>(
+    `/arrivee/campuses/${campusId}/payment/`,
+  );
+  return response.data;
+};
+
+export const updatePaymentMutationFn = async (
+  campusId: number,
+  data: PaymentInput,
+) => {
+  const response = await API.patch<PaymentType>(
+    `/arrivee/campuses/${campusId}/payment/`,
+    data,
+  );
+  return response.data;
+};
+
+// ---------- Preferences API ----------
 
 export const preferencesQueryFn = async (): Promise<PreferencesType> => {
   const { data } = await API.get<{ theme: Theme | ""; accent: string }>(
@@ -266,41 +270,7 @@ export const updatePreferencesMutationFn = async (data: PreferencesType) => {
   await API.patch("/preferences/arrivee/", data);
 };
 
-type ProfileValues<TField extends string> = Record<TField, string | null>;
-
-export type ProfileType = {
-  name: string;
-  email: string;
-  role: string;
-  school: string | null;
-  campus: string | null;
-  photo_url: string | null;
-  work: ProfileValues<
-    | "employee_id"
-    | "designation"
-    | "department"
-    | "joining_date"
-    | "reporting_authority"
-  >;
-  personal: ProfileValues<
-    | "salutation"
-    | "gender"
-    | "date_of_birth"
-    | "blood_group"
-    | "marital_status"
-    | "nationality"
-  >;
-  contact: ProfileValues<
-    "mobile_no" | "phone_no" | "address" | "city" | "state" | "country"
-  >;
-  choices: Record<
-    "salutation" | "gender" | "blood_group" | "marital_status",
-    string[]
-  >;
-  editable: boolean;
-};
-
-export type ProfileInput = ProfileType["personal"] & ProfileType["contact"];
+// ---------- Profile API ----------
 
 export const profileQueryFn = async () => {
   const response = await API.get<ProfileType>("/arrivee/profile/");
@@ -311,6 +281,8 @@ export const updateProfileMutationFn = async (data: Partial<ProfileInput>) => {
   const response = await API.patch<ProfileType>("/arrivee/profile/", data);
   return response.data;
 };
+
+// ---------- Change password API ----------
 
 export const requestPasswordCodeMutationFn = async () => {
   const response = await API.post<{ email: string }>(

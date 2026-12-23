@@ -1,4 +1,4 @@
-import type { StaffKind, StaffType } from "@/lib/api";
+import type { StaffKind, StaffType } from "@/lib/types";
 
 export const STAFF_TEXT: Record<
   StaffKind,

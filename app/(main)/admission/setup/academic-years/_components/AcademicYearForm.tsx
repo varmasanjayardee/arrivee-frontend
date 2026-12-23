@@ -9,9 +9,8 @@ import { Input } from "@/components/ui/input";
 import {
   createAcademicYearMutationFn,
   updateAcademicYearMutationFn,
-  type AcademicYearInput,
-  type AcademicYearType,
 } from "@/lib/api";
+import type { AcademicYearInput, AcademicYearType } from "@/lib/types";
 
 const academicYearSchema = z
   .object({

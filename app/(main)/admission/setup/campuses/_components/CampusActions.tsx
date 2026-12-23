@@ -1,6 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import DeleteButton from "@/app/(main)/_components/DeleteButton";
-import { deleteCampusMutationFn, type CampusType } from "@/lib/api";
+import { deleteCampusMutationFn } from "@/lib/api";
+import type { CampusType } from "@/lib/types";
 import CampusSheet from "./CampusSheet";
 
 export default function CampusActions({

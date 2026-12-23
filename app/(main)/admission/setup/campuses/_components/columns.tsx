@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Building2, ExternalLink } from "lucide-react";
 import type { DataTableColumn } from "@/app/(main)/_components/DataTable";
-import type { CampusType } from "@/lib/api";
+import type { CampusType } from "@/lib/types";
 import CampusActions from "./CampusActions";
 
 function getMissingDetails(campus: CampusType) {

@@ -10,7 +10,7 @@ export default function ListPage<TData>({
   children,
 }: {
   title: string;
-  action: ReactNode;
+  action?: ReactNode;
   query: UseQueryResult<TData[]>;
   children: (data: TData[]) => ReactNode;
 }) {

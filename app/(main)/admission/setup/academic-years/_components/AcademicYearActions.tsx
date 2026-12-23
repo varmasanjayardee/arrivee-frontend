@@ -1,6 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import DeleteButton from "@/app/(main)/_components/DeleteButton";
-import { deleteAcademicYearMutationFn, type AcademicYearType } from "@/lib/api";
+import { deleteAcademicYearMutationFn } from "@/lib/api";
+import type { AcademicYearType } from "@/lib/types";
 import AcademicYearSheet from "./AcademicYearSheet";
 
 export default function AcademicYearActions({

@@ -1,5 +1,5 @@
 import FormSheet from "@/app/(main)/_components/FormSheet";
-import type { AcademicYearType } from "@/lib/api";
+import type { AcademicYearType } from "@/lib/types";
 import AcademicYearForm from "./AcademicYearForm";
 
 export default function AcademicYearSheet({

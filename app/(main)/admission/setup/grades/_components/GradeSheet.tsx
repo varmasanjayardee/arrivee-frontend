@@ -1,5 +1,5 @@
 import FormSheet from "@/app/(main)/_components/FormSheet";
-import type { GradeType } from "@/lib/api";
+import type { GradeType } from "@/lib/types";
 import GradeForm from "./GradeForm";
 
 export default function GradeSheet({ grade }: { grade?: GradeType }) {

@@ -7,6 +7,7 @@ import {
   filterFn_includesString,
   globalFilteringFeature,
   rowPaginationFeature,
+  rowSelectionFeature,
   tableFeatures,
   useTable,
   type ColumnDef,
@@ -31,6 +32,7 @@ const features = tableFeatures({
   filterFns: { includesString: filterFn_includesString },
   rowPaginationFeature,
   paginatedRowModel: createPaginatedRowModel(),
+  rowSelectionFeature,
 });
 
 export type DataTableColumn<TData extends { id: number }> = ColumnDef<
@@ -44,12 +46,14 @@ export default function DataTable<TData extends { id: number }>({
   searchLabel,
   filters,
   apiSearch,
+  selectionActions,
 }: {
   data: TData[];
   columns: DataTableColumn<TData>[];
   searchLabel: string;
   filters?: ReactNode;
   apiSearch?: { value: string; onChange: (value: string) => void };
+  selectionActions?: (selected: TData[]) => ReactNode;
 }) {
   const table = useTable({
     features,
@@ -61,6 +65,7 @@ export default function DataTable<TData extends { id: number }>({
   });
   const { rows } = table.getRowModel();
   const total = table.getFilteredRowModel().rows.length;
+  const selected = table.getSelectedRowModel().rows.map((row) => row.original);
   const search = apiSearch ?? {
     value: table.state.globalFilter ?? "",
     onChange: table.setGlobalFilter,
@@ -81,6 +86,7 @@ export default function DataTable<TData extends { id: number }>({
           />
         </div>
         {filters}
+        {selected.length > 0 && selectionActions?.(selected)}
         <p role="status" className="ml-auto text-sm text-muted-foreground">
           {total} {total === 1 ? "result" : "results"}
         </p>
@@ -90,6 +96,17 @@ export default function DataTable<TData extends { id: number }>({
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
+                {selectionActions && (
+                  <TableHead className="w-8 px-3">
+                    <input
+                      type="checkbox"
+                      aria-label="Select every row on this page"
+                      className="block size-4 accent-primary"
+                      checked={table.getIsAllPageRowsSelected()}
+                      onChange={table.getToggleAllPageRowsSelectedHandler()}
+                    />
+                  </TableHead>
+                )}
                 {headerGroup.headers.map((header) => (
                   <TableHead key={header.id} className="px-3">
                     <table.FlexRender header={header} />
@@ -101,6 +118,17 @@ export default function DataTable<TData extends { id: number }>({
           <TableBody>
             {rows.map((row) => (
               <TableRow key={row.id}>
+                {selectionActions && (
+                  <TableCell className="px-3">
+                    <input
+                      type="checkbox"
+                      aria-label="Select this row"
+                      className="block size-4 accent-primary"
+                      checked={row.getIsSelected()}
+                      onChange={row.getToggleSelectedHandler()}
+                    />
+                  </TableCell>
+                )}
                 {row.getAllCells().map((cell) => (
                   <TableCell key={cell.id} className="px-3">
                     <table.FlexRender cell={cell} />
@@ -111,7 +139,7 @@ export default function DataTable<TData extends { id: number }>({
             {rows.length === 0 && (
               <TableRow>
                 <TableCell
-                  colSpan={columns.length}
+                  colSpan={columns.length + (selectionActions ? 1 : 0)}
                   className="h-24 text-center text-muted-foreground"
                 >
                   No results found.

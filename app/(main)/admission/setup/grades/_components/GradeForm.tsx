@@ -7,12 +7,8 @@ import FormFooter from "@/app/(main)/_components/FormFooter";
 import OptionSelect from "@/app/(main)/_components/OptionSelect";
 import SwitchField from "@/app/(main)/_components/SwitchField";
 import { Input } from "@/components/ui/input";
-import {
-  createGradeMutationFn,
-  updateGradeMutationFn,
-  type GradeInput,
-  type GradeType,
-} from "@/lib/api";
+import { createGradeMutationFn, updateGradeMutationFn } from "@/lib/api";
+import type { GradeInput, GradeType } from "@/lib/types";
 import { STAGES } from "./stages";
 
 const gradeSchema = z.object({

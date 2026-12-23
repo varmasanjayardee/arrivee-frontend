@@ -1,3 +1,5 @@
+import FeePlans from "../../admission/setup/fees/_components/FeePlans";
+
 export default function FinanceFeePlansPage() {
-  return <h1 className="text-2xl font-semibold">Fee plans</h1>;
+  return <FeePlans />;
 }

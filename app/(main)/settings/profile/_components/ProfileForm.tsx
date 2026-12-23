@@ -6,11 +6,8 @@ import OptionSelect from "@/app/(main)/_components/OptionSelect";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  updateProfileMutationFn,
-  type ProfileInput,
-  type ProfileType,
-} from "@/lib/api";
+import { updateProfileMutationFn } from "@/lib/api";
+import type { ProfileInput, ProfileType } from "@/lib/types";
 
 type FieldName = keyof ProfileInput;
 type Field = { name: FieldName; label: string; type?: "date" | "tel" };

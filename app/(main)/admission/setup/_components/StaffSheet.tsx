@@ -1,5 +1,5 @@
 import FormSheet from "@/app/(main)/_components/FormSheet";
-import type { StaffKind, StaffType } from "@/lib/api";
+import type { StaffKind, StaffType } from "@/lib/types";
 import StaffForm from "./StaffForm";
 import { getStaffName, STAFF_TEXT } from "./staff";
 

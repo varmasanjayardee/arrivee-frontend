@@ -5,12 +5,14 @@ export default function SwitchField({
   name,
   label,
   description,
-  defaultChecked,
+  ...props
 }: {
   name: string;
   label: string;
   description: string;
-  defaultChecked: boolean;
+  defaultChecked?: boolean;
+  checked?: boolean;
+  onCheckedChange?: (checked: boolean) => void;
 }) {
   return (
     <div className="flex items-start justify-between gap-4">
@@ -18,7 +20,7 @@ export default function SwitchField({
         <Label htmlFor={name}>{label}</Label>
         <p className="mt-1 text-muted-foreground">{description}</p>
       </div>
-      <Switch id={name} name={name} defaultChecked={defaultChecked} />
+      <Switch id={name} name={name} {...props} />
     </div>
   );
 }

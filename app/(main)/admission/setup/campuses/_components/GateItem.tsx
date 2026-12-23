@@ -2,7 +2,8 @@ import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { deleteGateMutationFn, type GateType } from "@/lib/api";
+import { deleteGateMutationFn } from "@/lib/api";
+import type { GateType } from "@/lib/types";
 import DeleteButton from "@/app/(main)/_components/DeleteButton";
 import GateForm from "./GateForm";
 

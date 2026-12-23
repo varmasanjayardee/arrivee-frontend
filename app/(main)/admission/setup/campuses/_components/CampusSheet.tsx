@@ -1,5 +1,5 @@
 import FormSheet from "@/app/(main)/_components/FormSheet";
-import type { CampusType } from "@/lib/api";
+import type { CampusType } from "@/lib/types";
 import CampusForm from "./CampusForm";
 
 export default function CampusSheet({ campus }: { campus?: CampusType }) {

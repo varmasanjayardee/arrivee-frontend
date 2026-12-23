@@ -1,7 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { reorderGradesMutationFn, type GradeType } from "@/lib/api";
+import { reorderGradesMutationFn } from "@/lib/api";
+import type { GradeType } from "@/lib/types";
 
 export default function GradeOrder({
   grade,

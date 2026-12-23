@@ -1,6 +1,6 @@
 import type { DataTableColumn } from "@/app/(main)/_components/DataTable";
 import { Badge } from "@/components/ui/badge";
-import type { GradeType } from "@/lib/api";
+import type { GradeType } from "@/lib/types";
 import GradeActions from "./GradeActions";
 import GradeOrder from "./GradeOrder";
 import { STAGES } from "./stages";

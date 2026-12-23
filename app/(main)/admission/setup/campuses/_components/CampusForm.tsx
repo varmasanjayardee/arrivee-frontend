@@ -10,8 +10,8 @@ import {
   createCampusMutationFn,
   updateCampusMutationFn,
   uploadFileMutationFn,
-  type CampusType,
 } from "@/lib/api";
+import type { CampusType } from "@/lib/types";
 import CampusGates from "./CampusGates";
 
 const coordinate = (label: string, max: number) =>

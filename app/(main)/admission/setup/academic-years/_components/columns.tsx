@@ -1,6 +1,6 @@
 import type { DataTableColumn } from "@/app/(main)/_components/DataTable";
 import { Badge } from "@/components/ui/badge";
-import type { AcademicYearType } from "@/lib/api";
+import type { AcademicYearType } from "@/lib/types";
 import AcademicYearActions from "./AcademicYearActions";
 
 function formatDate(date: string) {

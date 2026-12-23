@@ -1,6 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import DeleteButton from "@/app/(main)/_components/DeleteButton";
-import { deleteStaffMutationFn, type StaffType } from "@/lib/api";
+import { deleteStaffMutationFn } from "@/lib/api";
+import type { StaffType } from "@/lib/types";
 import StaffSheet from "./StaffSheet";
 import { getStaffName } from "./staff";
 

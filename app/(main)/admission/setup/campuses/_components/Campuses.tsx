@@ -2,8 +2,8 @@
 
 import { useQuery } from "@tanstack/react-query";
 import DataTable from "@/app/(main)/_components/DataTable";
+import { ArriveePageLoader } from "@/components/loader";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { campusesQueryFn } from "@/lib/api";
 import CampusSheet from "./CampusSheet";
 import { columns } from "./columns";
@@ -28,7 +28,7 @@ export default function Campuses() {
           </Button>
         </div>
       ) : !data ? (
-        <Skeleton className="h-48 w-full" />
+        <ArriveePageLoader isFullScreen={false} />
       ) : data.length === 0 ? (
         <p className="text-muted-foreground">
           No campuses yet. Add your first campus.

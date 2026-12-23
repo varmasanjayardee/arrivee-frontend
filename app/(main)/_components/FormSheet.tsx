@@ -43,7 +43,7 @@ export default function FormSheet({
           Add {label}
         </SheetTrigger>
       )}
-      <SheetContent>
+      <SheetContent className="data-[side=right]:w-full data-[side=right]:sm:max-w-lg">
         <SheetHeader>
           <SheetTitle>
             {editName ? "Edit" : "Add"} {label}

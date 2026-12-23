@@ -7,8 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-arrivee-sans);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -39,6 +38,11 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-highlight: var(--highlight);
+  --color-highlight-soft: var(--highlight-soft);
+  --text-base: 0.9375rem;
+  --text-2xl: 1.875rem;
+  --text-2xl--line-height: 1.2;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -48,73 +52,226 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Arrivee brand colours. The -700 shades are readable as text and behind white text. */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --arv-navy: #0e2346;
+  --arv-deep: #070b28;
+  --arv-menu-end: #103a6e;
+  --arv-blue: #0e9fed;
+  --arv-blue-700: #0b7cb9;
+  --arv-sky: #3fbbfb;
+  --arv-teal: #21a3b8;
+  --arv-teal-700: #1a8293;
+  --arv-green: #2fae82;
+  --arv-green-700: #248463;
+  --arv-orange: #fd6c0c;
+  --arv-orange-700: #c55409;
+
+  --accent-base: var(--arv-navy);
+  --accent-strong: var(--arv-navy);
+  --highlight: var(--accent-strong);
+  --highlight-soft: color-mix(in oklab, var(--accent-base) 12%, white);
+
+  --background: #ffffff;
+  --foreground: #0f1b33;
+  --card: #ffffff;
+  --card-foreground: #0f1b33;
+  --popover: #ffffff;
+  --popover-foreground: #0f1b33;
+  --primary: var(--accent-strong);
+  --primary-foreground: #ffffff;
+  --secondary: #ecf0f6;
+  --secondary-foreground: #0f1b33;
+  --muted: #ecf0f6;
+  --muted-foreground: #56627a;
+  --accent: #ecf0f6;
+  --accent-foreground: #0f1b33;
+  --destructive: #c22f1e;
+  --border: #e3e8f0;
+  --input: #d6dde9;
+  --ring: var(--accent-base);
+  --chart-1: var(--arv-navy);
+  --chart-2: var(--arv-blue);
+  --chart-3: var(--arv-green);
+  --chart-4: var(--arv-teal);
+  --chart-5: var(--arv-orange);
+  --radius: 0.75rem;
+  --sidebar-top: var(--arv-deep);
+  --sidebar-middle: var(--arv-navy);
+  --sidebar-bottom: var(--arv-menu-end);
+  --sidebar-glow-left: var(--arv-green);
+  --sidebar-glow-right: var(--arv-orange);
+  --sidebar-glow-center: var(--arv-blue);
+  --sidebar-glow-strength: 50%;
+  --sidebar: var(--sidebar-top);
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: var(--sidebar-top);
+  --sidebar-accent: rgb(255 255 255 / 12%);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 12%);
+  --sidebar-ring: var(--arv-sky);
+  color-scheme: light;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --accent-base: var(--arv-sky);
+  --highlight: color-mix(in oklab, var(--accent-base) 60%, white);
+  --highlight-soft: color-mix(in oklab, var(--accent-base) 22%, transparent);
+
+  --background: #080c1a;
+  --foreground: #eef2f8;
+  --card: #121a2e;
+  --card-foreground: #eef2f8;
+  --popover: #121a2e;
+  --popover-foreground: #eef2f8;
+  --primary: var(--highlight);
+  --primary-foreground: #121a2e;
+  --secondary: #1b2540;
+  --secondary-foreground: #eef2f8;
+  --muted: #1b2540;
+  --muted-foreground: #a3adc2;
+  --accent: #1b2540;
+  --accent-foreground: #eef2f8;
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --ring: var(--highlight);
+  --chart-1: var(--arv-sky);
+  color-scheme: dark;
+}
+
+/* Each dashboard has its own colour. An accent saved in Preferences replaces it. */
+[data-desk="admin"]:not(.dark) {
+  --accent-base: var(--arv-navy);
+  --accent-strong: var(--arv-navy);
+}
+[data-desk="counsellor"] {
+  --accent-base: var(--arv-green);
+  --accent-strong: var(--arv-green-700);
+}
+[data-desk="reception"] {
+  --accent-base: var(--arv-teal);
+  --accent-strong: var(--arv-teal-700);
+}
+[data-desk="guard"] {
+  --accent-base: var(--arv-orange);
+  --accent-strong: var(--arv-orange-700);
+}
+[data-desk="finance"] {
+  --accent-base: var(--arv-blue);
+  --accent-strong: var(--arv-blue-700);
+}
+[data-accent="navy"][data-accent] {
+  --accent-base: var(--arv-navy);
+  --accent-strong: var(--arv-navy);
+}
+[data-accent="blue"][data-accent] {
+  --accent-base: var(--arv-blue);
+  --accent-strong: var(--arv-blue-700);
+}
+[data-accent="green"][data-accent] {
+  --accent-base: var(--arv-green);
+  --accent-strong: var(--arv-green-700);
+}
+[data-accent="teal"][data-accent] {
+  --accent-base: var(--arv-teal);
+  --accent-strong: var(--arv-teal-700);
+}
+[data-accent="orange"][data-accent] {
+  --accent-base: var(--arv-orange);
+  --accent-strong: var(--arv-orange-700);
+}
+[data-accent="black"][data-accent] {
+  --accent-base: black;
+  --accent-strong: black;
+}
+
+/* The side menu follows the chosen accent. "Arrivee" keeps the brand's navy blend. */
+[data-accent]:not([data-accent=""]) {
+  --sidebar-top: color-mix(in oklab, var(--accent-strong) 40%, black);
+  --sidebar-middle: color-mix(in oklab, var(--accent-strong) 62%, black);
+  --sidebar-bottom: color-mix(in oklab, var(--accent-strong) 85%, black);
+  --sidebar-glow-left: var(--accent-base);
+  --sidebar-glow-right: var(--accent-base);
+  --sidebar-glow-center: var(--accent-base);
+}
+[data-accent="black"][data-accent] {
+  --sidebar-middle: #161616;
+  --sidebar-bottom: #2b2b2b;
+}
+.dark[data-accent] {
+  --sidebar-top: color-mix(in oklab, var(--accent-strong) 12%, #080c1a);
+  --sidebar-middle: color-mix(in oklab, var(--accent-strong) 24%, #080c1a);
+  --sidebar-bottom: color-mix(in oklab, var(--accent-strong) 42%, #080c1a);
+  --sidebar-glow-strength: 22%;
+}
+/* Navy and black are too dark to show on a dark page. */
+.dark[data-accent="navy"][data-accent] {
+  --accent-base: var(--arv-sky);
+}
+.dark[data-accent="black"][data-accent] {
+  --accent-base: #a3adc2;
+}
+
+@utility bg-sidebar-blend {
+  background:
+    radial-gradient(
+      130% 30% at -12% 108%,
+      color-mix(
+        in oklab,
+        var(--sidebar-glow-left) var(--sidebar-glow-strength),
+        transparent
+      ),
+      transparent 72%
+    ),
+    radial-gradient(
+      110% 30% at 114% 112%,
+      color-mix(
+        in oklab,
+        var(--sidebar-glow-right) var(--sidebar-glow-strength),
+        transparent
+      ),
+      transparent 70%
+    ),
+    radial-gradient(
+      150% 38% at 60% 92%,
+      color-mix(
+        in oklab,
+        var(--sidebar-glow-center) calc(var(--sidebar-glow-strength) * 0.6),
+        transparent
+      ),
+      transparent 75%
+    ),
+    linear-gradient(
+      var(--sidebar-top),
+      var(--sidebar-middle) 46%,
+      var(--sidebar-bottom)
+    );
+}
+
+@utility bg-brand-blend {
+  background:
+    radial-gradient(
+      120% 62% at 50% -6%,
+      var(--arv-deep) 0%,
+      var(--arv-navy) 46%,
+      transparent 100%
+    ),
+    radial-gradient(
+      78% 52% at 104% 104%,
+      var(--arv-orange) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      64% 44% at -6% 106%,
+      var(--arv-green) 0%,
+      var(--arv-green) 36%,
+      transparent 100%
+    ),
+    radial-gradient(52% 30% at 96% 56%, var(--arv-sky) 0%, transparent 100%),
+    radial-gradient(40% 26% at 8% 70%, var(--arv-teal) 0%, transparent 100%),
+    var(--arv-blue);
 }
 
 @layer base {
@@ -126,5 +283,103 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+/* components/loader */
+.arv-run {
+  stroke-dasharray: 8 92;
+  animation: arv-run 1.5s cubic-bezier(0.45, 0.1, 0.55, 0.9) infinite;
+}
+@keyframes arv-run {
+  0% {
+    stroke-dasharray: 8 92;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 58 42;
+    stroke-dashoffset: -24;
+  }
+  100% {
+    stroke-dasharray: 8 92;
+    stroke-dashoffset: -100;
+  }
+}
+.arv-all {
+  animation: arv-all 2.4s linear infinite;
+}
+@keyframes arv-all {
+  0% {
+    opacity: 0;
+  }
+  5%,
+  86% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.arv-side {
+  stroke-dasharray: 100 200;
+  animation: arv-side 2.4s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+}
+@keyframes arv-side {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  45%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+.arv-a {
+  animation: arv-a 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+@keyframes arv-a {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  55%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.arv-spin {
+  transform-origin: 12px 12px;
+  animation: arv-spin 0.8s linear infinite;
+}
+@keyframes arv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arv-run,
+  .arv-side,
+  .arv-a {
+    animation: none;
+    stroke-dasharray: none;
+  }
+  .arv-all,
+  .arv-still,
+  .arv-spin {
+    animation: arv-pulse 2s ease-in-out infinite;
+  }
+  @keyframes arv-pulse {
+    50% {
+      opacity: 0.45;
+    }
+  }
+}
+.arv-page {
+  animation: arv-in 0.2s 0.15s both;
+}
+@keyframes arv-in {
+  from {
+    opacity: 0;
   }
 }

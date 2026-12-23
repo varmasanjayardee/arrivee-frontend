@@ -70,12 +70,12 @@ export default function DataTable<TData extends { id: number }>({
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative w-full max-w-xs">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="search"
             aria-label={searchLabel}
             placeholder={searchLabel}
-            className="pl-8"
+            className="pl-9"
             value={search.value}
             onChange={(event) => search.onChange(event.target.value)}
           />
@@ -85,7 +85,7 @@ export default function DataTable<TData extends { id: number }>({
           {total} {total === 1 ? "result" : "results"}
         </p>
       </div>
-      <div className="rounded-lg border">
+      <div className="overflow-hidden rounded-xl border bg-card">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (

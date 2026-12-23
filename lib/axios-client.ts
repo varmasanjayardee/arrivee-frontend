@@ -41,7 +41,10 @@ API.interceptors.response.use(
         new Error("Can't reach the server. Check your connection."),
       );
     }
-    if (error.response.status === 401 && window.location.pathname !== "/login") {
+    if (
+      error.response.status === 401 &&
+      window.location.pathname !== "/login"
+    ) {
       window.location.replace("/login?expired=1");
     }
     return Promise.reject(new Error(getMessage(error.response.data)));

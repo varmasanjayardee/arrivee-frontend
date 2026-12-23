@@ -29,24 +29,41 @@ const sharedNav: NavGroup[] = [
     title: "Overview",
     items: [
       { title: "Home", url: "/admission", icon: House },
-      { title: "Daily report", url: "/admission/daily-report", icon: ClipboardList },
+      {
+        title: "Daily report",
+        url: "/admission/daily-report",
+        icon: ClipboardList,
+      },
       { title: "Lead report", url: "/admission/leads/report", icon: Gauge },
     ],
   },
   {
-    title: "Journey steps",
+    title: "The journey, in order",
     items: [
-      { title: "Leads", url: "/admission/leads", icon: UserPlus },
-      { title: "Applications", url: "/admission/applications", icon: FileText },
-      { title: "Visit day", url: "/admission/visits", icon: CalendarDays },
-      { title: "Joining", url: "/admission/joining", icon: CircleCheck },
+      { title: "Leads", url: "/admission/leads", icon: UserPlus, step: 1 },
+      {
+        title: "Applications",
+        url: "/admission/applications",
+        icon: FileText,
+        step: 2,
+      },
+      {
+        title: "Visit day",
+        url: "/admission/visits",
+        icon: CalendarDays,
+        step: 3,
+      },
+      {
+        title: "Joining",
+        url: "/admission/joining",
+        icon: CircleCheck,
+        step: 4,
+      },
     ],
   },
   {
     title: "People",
-    items: [
-      { title: "Families", url: "/admission/families", icon: Users },
-    ],
+    items: [{ title: "Families", url: "/admission/families", icon: Users }],
   },
   {
     title: "Insight",
@@ -62,7 +79,11 @@ export const counsellorNav: NavGroup[] = [
   {
     title: "Set-up",
     items: [
-      { title: "Calendar and slots", url: "/admission/slots", icon: CalendarClock },
+      {
+        title: "Calendar and slots",
+        url: "/admission/slots",
+        icon: CalendarClock,
+      },
     ],
   },
 ];
@@ -72,23 +93,59 @@ export const adminNav: NavGroup[] = [
   {
     title: "Journey",
     items: [
-      { title: "Journey builder", url: "/admission/setup/journey", icon: Route },
+      {
+        title: "Journey builder",
+        url: "/admission/setup/journey",
+        icon: Route,
+      },
     ],
   },
   {
     title: "Your school",
     items: [
-      { title: "Campuses and gates", url: "/admission/setup/campuses", icon: Building2 },
-      { title: "Academic years", url: "/admission/setup/academic-years", icon: CalendarRange },
+      {
+        title: "Campuses and gates",
+        url: "/admission/setup/campuses",
+        icon: Building2,
+      },
+      {
+        title: "Academic years",
+        url: "/admission/setup/academic-years",
+        icon: CalendarRange,
+      },
       { title: "Grades", url: "/admission/setup/grades", icon: GraduationCap },
-      { title: "Counsellors", url: "/admission/setup/counsellors", icon: Headset },
-      { title: "Gate guards", url: "/admission/setup/gate-guards", icon: DoorOpen },
-      { title: "Reception", url: "/admission/setup/reception", icon: ConciergeBell },
-      { title: "Finance team", url: "/admission/setup/finance-team", icon: Coins },
-      { title: "Visit slots", url: "/admission/setup/visit-slots", icon: CalendarClock },
+      {
+        title: "Counsellors",
+        url: "/admission/setup/counsellors",
+        icon: Headset,
+      },
+      {
+        title: "Gate guards",
+        url: "/admission/setup/gate-guards",
+        icon: DoorOpen,
+      },
+      {
+        title: "Reception",
+        url: "/admission/setup/reception",
+        icon: ConciergeBell,
+      },
+      {
+        title: "Finance team",
+        url: "/admission/setup/finance-team",
+        icon: Coins,
+      },
+      {
+        title: "Visit slots",
+        url: "/admission/setup/visit-slots",
+        icon: CalendarClock,
+      },
       { title: "Payments", url: "/admission/setup/payments", icon: CreditCard },
       { title: "Fees", url: "/admission/setup/fees", icon: Receipt },
-      { title: "Branding and portal", url: "/admission/setup/branding", icon: Palette },
+      {
+        title: "Branding and portal",
+        url: "/admission/setup/branding",
+        icon: Palette,
+      },
       { title: "Emails", url: "/admission/setup/emails", icon: Mail },
     ],
   },

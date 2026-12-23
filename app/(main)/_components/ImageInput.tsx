@@ -86,7 +86,7 @@ export default function ImageInput({
           htmlFor={id}
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "cursor-pointer peer-focus-visible:border-ring peer-focus-visible:ring-3 peer-focus-visible:ring-ring/50",
+            "cursor-pointer peer-focus-visible:border-ring peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring",
           )}
         >
           {preview ? "Change image" : "Choose image"}

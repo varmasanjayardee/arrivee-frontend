@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
+import ArriveeLoader from "@/components/loader";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { gatesQueryFn } from "@/lib/api";
 import GateForm from "./GateForm";
 import GateItem from "./GateItem";
@@ -24,7 +24,7 @@ export default function CampusGates({ campusId }: { campusId: number }) {
           </Button>
         </div>
       ) : !gates ? (
-        <Skeleton className="mt-3 h-24 w-full" />
+        <ArriveeLoader size={48} className="mx-auto my-6" />
       ) : (
         <>
           <ul className="my-3 divide-y border-y">

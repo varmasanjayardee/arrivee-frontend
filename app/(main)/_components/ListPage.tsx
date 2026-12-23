@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { UseQueryResult } from "@tanstack/react-query";
+import { ArriveePageLoader } from "@/components/loader";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 
 export default function ListPage<TData>({
   title,
@@ -30,7 +30,7 @@ export default function ListPage<TData>({
           </Button>
         </div>
       )}
-      {!data && !error && <Skeleton className="h-48 w-full" />}
+      {!data && !error && <ArriveePageLoader isFullScreen={false} />}
       {data && (
         <div
           aria-busy={isPlaceholderData}

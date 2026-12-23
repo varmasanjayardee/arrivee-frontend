@@ -1,6 +1,7 @@
 import axios from "axios";
 import API from "./axios-client";
 import type { Desk } from "./desk";
+import type { Theme } from "./theme";
 
 export type LoginType = { email: string; password: string };
 
@@ -250,4 +251,86 @@ export const updateStaffMutationFn = async (id: number, data: StaffInput) => {
 
 export const deleteStaffMutationFn = async (id: number) => {
   await API.delete(`/arrivee/staff/${id}/`);
+};
+
+export type PreferencesType = { theme: Theme; accent: string };
+
+export const preferencesQueryFn = async (): Promise<PreferencesType> => {
+  const { data } = await API.get<{ theme: Theme | ""; accent: string }>(
+    "/preferences/arrivee/",
+  );
+  return { theme: data.theme || "light", accent: data.accent };
+};
+
+export const updatePreferencesMutationFn = async (data: PreferencesType) => {
+  await API.patch("/preferences/arrivee/", data);
+};
+
+type ProfileValues<TField extends string> = Record<TField, string | null>;
+
+export type ProfileType = {
+  name: string;
+  email: string;
+  role: string;
+  school: string | null;
+  campus: string | null;
+  photo_url: string | null;
+  work: ProfileValues<
+    | "employee_id"
+    | "designation"
+    | "department"
+    | "joining_date"
+    | "reporting_authority"
+  >;
+  personal: ProfileValues<
+    | "salutation"
+    | "gender"
+    | "date_of_birth"
+    | "blood_group"
+    | "marital_status"
+    | "nationality"
+  >;
+  contact: ProfileValues<
+    "mobile_no" | "phone_no" | "address" | "city" | "state" | "country"
+  >;
+  choices: Record<
+    "salutation" | "gender" | "blood_group" | "marital_status",
+    string[]
+  >;
+  editable: boolean;
+};
+
+export type ProfileInput = ProfileType["personal"] & ProfileType["contact"];
+
+export const profileQueryFn = async () => {
+  const response = await API.get<ProfileType>("/arrivee/profile/");
+  return response.data;
+};
+
+export const updateProfileMutationFn = async (data: Partial<ProfileInput>) => {
+  const response = await API.patch<ProfileType>("/arrivee/profile/", data);
+  return response.data;
+};
+
+export const requestPasswordCodeMutationFn = async () => {
+  const response = await API.post<{ email: string }>(
+    "/common/change-password/request-otp/",
+  );
+  return response.data.email;
+};
+
+export const verifyPasswordCodeMutationFn = async (otp: string) => {
+  const response = await API.post<{ verification_token: string }>(
+    "/common/change-password/verify-otp/",
+    { otp },
+  );
+  return response.data.verification_token;
+};
+
+export const changePasswordMutationFn = async (data: {
+  verification_token: string;
+  new_password: string;
+  confirm_password: string;
+}) => {
+  await API.post("/common/change-password/confirm/", data);
 };

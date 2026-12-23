@@ -9,8 +9,19 @@ export default function DashboardLayout({
   nav: NavGroup[];
   children: React.ReactNode;
 }) {
+  // RoleGuard renders this only after sign-in loads in the browser, so document exists.
+  const isOpen = !document.cookie.includes("sidebar_state=false");
+
   return (
-    <SidebarProvider>
+    <SidebarProvider
+      defaultOpen={isOpen}
+      style={
+        {
+          "--sidebar-width": "19rem",
+          "--sidebar-width-icon": "4.75rem",
+        } as React.CSSProperties
+      }
+    >
       <AppSidebar nav={nav} />
       <SidebarInset>
         <Header />

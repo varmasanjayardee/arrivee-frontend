@@ -32,5 +32,6 @@ export const config = {
     "/gate/:path*",
     "/reception/:path*",
     "/finance/:path*",
+    "/settings/:path*",
   ],
 };

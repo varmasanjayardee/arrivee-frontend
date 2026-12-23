@@ -1,9 +1,4 @@
-import {
-  House,
-  QrCode,
-  UserPlus,
-  Users,
-} from "lucide-react";
+import { House, QrCode, UserPlus, Users } from "lucide-react";
 import type { NavGroup } from "../_components/AppSidebar";
 
 export const gateNav: NavGroup[] = [

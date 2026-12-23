@@ -1,6 +1,7 @@
 "use client";
 
 import { redirect } from "next/navigation";
+import { ArriveePageLoader } from "@/components/loader";
 import { useAuthContext } from "@/context/auth-provider";
 import type { Desk } from "@/lib/desk";
 
@@ -21,7 +22,7 @@ export default function RoleGuard({
     );
   }
   if (!data) {
-    return <p className="p-6 text-muted-foreground">Loading...</p>;
+    return <ArriveePageLoader />;
   }
   if (!data.user.desk || !desks.includes(data.user.desk)) {
     redirect("/home");

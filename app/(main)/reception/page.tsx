@@ -1,3 +1,5 @@
+import ReceptionHome from "@/app/(main)/reception/_components/ReceptionHome";
+
 export default function ReceptionPage() {
-  return <h1 className="text-2xl font-semibold">Today</h1>;
+  return <ReceptionHome />;
 }

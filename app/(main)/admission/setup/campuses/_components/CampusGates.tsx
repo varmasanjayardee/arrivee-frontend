@@ -14,7 +14,7 @@ export default function CampusGates({ campusId }: { campusId: number }) {
 
   return (
     <section className="border-t pt-4">
-      <h3 className="font-medium">Gates</h3>
+      <h3 className="text-[0.9375rem] font-bold">Gates</h3>
       <p className="text-muted-foreground">Gate changes save right away.</p>
       {error ? (
         <div role="alert" className="mt-3 flex flex-col items-start gap-2">

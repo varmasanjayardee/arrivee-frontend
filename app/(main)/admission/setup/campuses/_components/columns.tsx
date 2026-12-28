@@ -54,7 +54,7 @@ export const columns: DataTableColumn<CampusType>[] = [
           )}
         </div>
         <div className="max-w-72 min-w-0">
-          <p className="truncate font-medium" title={campus.name}>
+          <p className="truncate text-sm font-semibold" title={campus.name}>
             {campus.name}
           </p>
           <p

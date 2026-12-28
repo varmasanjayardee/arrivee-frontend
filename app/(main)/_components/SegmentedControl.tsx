@@ -30,7 +30,7 @@ export default function SegmentedControl({
           aria-pressed={option.value === value}
           onClick={() => onChange(option.value)}
           className={cn(
-            "h-8 shrink-0 rounded-full px-3 text-sm font-semibold whitespace-nowrap transition-colors outline-none focus-visible:underline",
+            "h-8 shrink-0 rounded-full px-3 text-[0.8125rem] font-semibold whitespace-nowrap transition-colors outline-none focus-visible:underline",
             option.value === value
               ? "bg-primary text-primary-foreground"
               : "text-muted-foreground hover:text-foreground",

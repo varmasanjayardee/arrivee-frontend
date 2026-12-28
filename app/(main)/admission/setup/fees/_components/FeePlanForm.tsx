@@ -202,7 +202,7 @@ export default function FeePlanForm({
         </FormField>
         <GradesField campusId={campusId} value={grades} onChange={setGrades} />
         <section className="flex flex-col gap-3">
-          <h3 className="font-medium">What they pay</h3>
+          <h3 className="text-[0.9375rem] font-bold">What they pay</h3>
           <ul className="flex flex-col gap-3">
             {lines.map((line, index) => (
               <FeeItemFields
@@ -254,7 +254,7 @@ export default function FeePlanForm({
         <FormField id="notes" label="Notes (optional)">
           <Textarea id="notes" name="notes" defaultValue={plan?.notes} />
         </FormField>
-        <p role="status" className="border-t py-3 font-medium">
+        <p role="status" className="border-t py-3 font-semibold">
           The family pays {formatRupees(getTotal(lines, termsPerYear))}
           <span className="block font-normal text-muted-foreground">
             Optional lines are not counted.

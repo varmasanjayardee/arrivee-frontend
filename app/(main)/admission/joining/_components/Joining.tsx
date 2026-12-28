@@ -53,7 +53,9 @@ export default function Joining() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">Joining</h1>
+        <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+          Joining
+        </h1>
         <p className="mt-1 text-sm text-muted-foreground">
           From an offer to the first day: who still has to accept, who is
           getting ready, and who has joined.

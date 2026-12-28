@@ -12,7 +12,7 @@ export default function EmailSheet({ email }: { email: EmailType }) {
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
       <SheetTrigger className="group/email block max-w-80 min-w-0 cursor-pointer text-left outline-none">
-        <span className="block truncate font-medium group-hover/email:underline group-focus-visible/email:underline">
+        <span className="block truncate text-sm font-semibold group-hover/email:underline group-focus-visible/email:underline">
           {subject}
         </span>
         <span className="block truncate text-xs text-muted-foreground">
@@ -20,10 +20,18 @@ export default function EmailSheet({ email }: { email: EmailType }) {
         </span>
       </SheetTrigger>
       <FormSheetContent
-        title={subject}
+        title={
+          email.channel === "whatsapp"
+            ? `WhatsApp to ${email.family_name}`
+            : subject
+        }
         description={`${email.to} · ${getEmailTime(email)}`}
       >
-        <EmailPreview emailId={email.id} onSent={() => setIsOpen(false)} />
+        <EmailPreview
+          channel={email.channel}
+          emailId={email.id}
+          onSent={() => setIsOpen(false)}
+        />
       </FormSheetContent>
     </Sheet>
   );

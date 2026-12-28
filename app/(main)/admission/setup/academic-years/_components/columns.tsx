@@ -17,7 +17,7 @@ export const columns: DataTableColumn<AcademicYearType>[] = [
     header: "Academic year",
     cell: ({ row: { original: year } }) => (
       <div className="max-w-60">
-        <p className="truncate font-medium" title={year.name}>
+        <p className="truncate text-sm font-semibold" title={year.name}>
           {year.name}
         </p>
         <p

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import type { CampusMetricsType, ScoreType } from "@/lib/types";
 import Section from "../Section";
@@ -7,10 +8,12 @@ import { getScoreBand } from "./score";
 
 export default function ScoreCard({
   score,
-  campuses,
+  campuses = [],
+  children,
 }: {
   score: ScoreType;
-  campuses: CampusMetricsType[];
+  campuses?: CampusMetricsType[];
+  children?: ReactNode;
 }) {
   const band = getScoreBand(score);
 
@@ -28,10 +31,13 @@ export default function ScoreCard({
           {score.owners.map((owner) => (
             <li key={owner.label} className="flex justify-between gap-3 py-2">
               <span className="truncate">{owner.label}</span>
-              <span className="font-semibold tabular-nums">{owner.n}</span>
+              <span className="text-sm font-semibold tabular-nums">
+                {owner.n}
+              </span>
             </li>
           ))}
-          {score.owners.length === 0 && (
+          {children}
+          {!children && score.owners.length === 0 && (
             <li className="py-2 text-muted-foreground">
               Nothing is waiting on the school.
             </li>
@@ -44,7 +50,7 @@ export default function ScoreCard({
             <li key={campus.campus_id} className="flex items-center gap-2">
               <ScoreRing score={campus.score} className="size-10 text-xs" />
               <div>
-                <p className="font-medium">{campus.name}</p>
+                <p className="font-semibold">{campus.name}</p>
                 <p className="text-xs text-muted-foreground">
                   {campus.score.calibrating
                     ? "Calibrating"

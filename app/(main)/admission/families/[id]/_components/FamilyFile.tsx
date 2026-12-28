@@ -54,7 +54,7 @@ export default function FamilyFile() {
                 Families
               </Link>
               <span aria-hidden>/</span>
-              <span className="font-medium text-foreground">{name}</span>
+              <span className="font-semibold text-foreground">{name}</span>
             </nav>
             <FamilyHeader file={file} family={family} child={child} />
             <LeadCard family={family} lead={lead} />

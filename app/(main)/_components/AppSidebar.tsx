@@ -148,9 +148,7 @@ export default function AppSidebar({ nav }: { nav: NavGroup[] }) {
           {!isFolded && (
             <>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold">
-                  {name}
-                </span>
+                <span className="block truncate text-sm font-bold">{name}</span>
                 <span className="block truncate text-xs text-sidebar-foreground/70">
                   {data?.user.role}
                 </span>
@@ -203,7 +201,7 @@ export default function AppSidebar({ nav }: { nav: NavGroup[] }) {
                       <SidebarMenuButton
                         isActive={item.url === activeUrl}
                         tooltip={item.title}
-                        className="h-10 gap-3 rounded-full px-3 font-semibold group-data-[collapsible=icon]:h-10! group-data-[collapsible=icon]:w-full! group-data-[collapsible=icon]:justify-center data-active:bg-sidebar-primary data-active:font-semibold data-active:text-sidebar-primary-foreground data-active:hover:bg-sidebar-primary data-active:hover:text-sidebar-primary-foreground"
+                        className="h-10 gap-3 rounded-full px-3 text-[0.9375rem] group-data-[collapsible=icon]:h-10! group-data-[collapsible=icon]:w-full! group-data-[collapsible=icon]:justify-center data-active:bg-sidebar-primary data-active:font-semibold data-active:text-sidebar-primary-foreground data-active:hover:bg-sidebar-primary data-active:hover:text-sidebar-primary-foreground"
                         render={
                           <Link
                             href={getHref(item.url)}
@@ -228,7 +226,7 @@ export default function AppSidebar({ nav }: { nav: NavGroup[] }) {
                           {item.title}
                         </span>
                         {!isFolded && item.count !== undefined && (
-                          <span className="ml-auto text-xs tabular-nums opacity-70">
+                          <span className="ml-auto flex h-5.5 min-w-5.5 shrink-0 items-center justify-center rounded-full bg-current/20 px-1.5 text-xs font-bold tabular-nums">
                             {item.count}
                           </span>
                         )}

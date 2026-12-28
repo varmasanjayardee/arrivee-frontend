@@ -5,6 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --text-lg: 1.0625rem;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-arrivee-sans);
@@ -78,6 +79,7 @@
   --foreground: #0f1b33;
   --card: #ffffff;
   --card-foreground: #0f1b33;
+  --card-label: #8a94a8;
   --popover: #ffffff;
   --popover-foreground: #0f1b33;
   --primary: var(--accent-strong);
@@ -147,26 +149,9 @@
   color-scheme: dark;
 }
 
-/* Each dashboard has its own colour. An accent saved in Preferences replaces it. */
-[data-desk="admin"]:not(.dark) {
-  --accent-base: var(--arv-navy);
+/* An accent saved in Preferences replaces the Arrivee navy. */
+[data-accent=""] {
   --accent-strong: var(--arv-navy);
-}
-[data-desk="counsellor"] {
-  --accent-base: var(--arv-green);
-  --accent-strong: var(--arv-green-700);
-}
-[data-desk="reception"] {
-  --accent-base: var(--arv-teal);
-  --accent-strong: var(--arv-teal-700);
-}
-[data-desk="guard"] {
-  --accent-base: var(--arv-orange);
-  --accent-strong: var(--arv-orange-700);
-}
-[data-desk="finance"] {
-  --accent-base: var(--arv-blue);
-  --accent-strong: var(--arv-blue-700);
 }
 [data-accent="navy"][data-accent] {
   --accent-base: var(--arv-navy);
@@ -218,6 +203,16 @@
 }
 .dark[data-accent="black"][data-accent] {
   --accent-base: #a3adc2;
+}
+
+@utility card-label {
+  padding-right: calc(var(--spacing) * 3.5);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--card-label);
 }
 
 @utility bg-sidebar-blend {

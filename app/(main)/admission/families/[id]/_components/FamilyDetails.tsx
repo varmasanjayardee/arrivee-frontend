@@ -19,7 +19,9 @@ function Detail({
 }) {
   return (
     <div className="min-w-0">
-      <dt className="font-semibold capitalize">{label}</dt>
+      <dt className="text-xs font-semibold text-muted-foreground capitalize">
+        {label}
+      </dt>
       <dd className="break-words">
         {children}
         <span className="block text-muted-foreground">{description}</span>

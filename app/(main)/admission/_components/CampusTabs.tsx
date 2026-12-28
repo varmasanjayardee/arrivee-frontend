@@ -14,7 +14,10 @@ export default function CampusTabs() {
     staleTime: 5 * 60 * 1000,
   });
 
-  if (!data || data.length < 2) return null;
+  if (!data) return null;
+  if (data.length < 2) {
+    return <p className="truncate text-sm font-semibold">{data[0]?.name}</p>;
+  }
   return (
     <SegmentedControl
       label="Campus"

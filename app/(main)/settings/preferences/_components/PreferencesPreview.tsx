@@ -19,9 +19,7 @@ export default function PreferencesPreview({
 }) {
   return (
     <figure className="overflow-hidden rounded-xl border bg-card lg:col-span-7">
-      <figcaption className="border-b px-5 py-3 text-sm font-semibold text-muted-foreground">
-        Preview
-      </figcaption>
+      <figcaption className="border-b card-label px-5 py-3">Preview</figcaption>
       <div inert className="flex min-h-96">
         <div className="flex w-44 shrink-0 flex-col gap-1 bg-sidebar-blend p-3 text-xs text-sidebar-foreground max-sm:hidden">
           <span className="mb-2 flex items-center gap-2 rounded-full bg-sidebar-accent px-2 py-1.5 font-semibold">

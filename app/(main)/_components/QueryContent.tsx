@@ -8,7 +8,9 @@ export default function QueryContent<TData>({
   skeleton = <TableSkeleton />,
   children,
 }: {
-  query: UseQueryResult<TData>;
+  query: Pick<UseQueryResult<TData>, "data" | "error" | "isPlaceholderData"> & {
+    refetch: () => unknown;
+  };
   skeleton?: ReactNode;
   children: (data: TData) => ReactNode;
 }) {

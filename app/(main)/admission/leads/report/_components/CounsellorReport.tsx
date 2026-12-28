@@ -65,7 +65,7 @@ export default function CounsellorReport({
             key: String(counsellor.id),
             cells: [
               <div key="name">
-                <p className="font-medium">{counsellor.name}</p>
+                <p className="text-sm font-semibold">{counsellor.name}</p>
                 <p className="text-xs text-muted-foreground">
                   {counsellor.campus_name}
                 </p>

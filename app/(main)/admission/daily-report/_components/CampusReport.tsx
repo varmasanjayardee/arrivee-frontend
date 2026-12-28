@@ -44,7 +44,7 @@ export default function CampusReport({
       >
         <p className="flex items-center justify-between rounded-lg bg-secondary px-4 py-3">
           New admissions
-          <span className="text-lg font-semibold tabular-nums">
+          <span className="text-lg font-bold tracking-tight tabular-nums">
             {formatNewAdmissions(report)}
           </span>
         </p>
@@ -56,7 +56,7 @@ export default function CampusReport({
               </span>
               <span
                 className={cn(
-                  "text-right font-medium",
+                  "text-right font-semibold",
                   value === "Nil" && "text-muted-foreground",
                 )}
               >

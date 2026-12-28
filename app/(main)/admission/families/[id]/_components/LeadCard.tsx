@@ -63,7 +63,7 @@ export default function LeadCard({
   return (
     <section className="flex flex-col gap-4 rounded-xl border bg-card p-6 text-sm">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-base font-semibold">Lead</h2>
+        <h2 className="card-label">Lead</h2>
         <LeadPoints lead={lead} />
         <LeadStatusBadge lead={lead} />
         <div className="ml-auto flex flex-wrap gap-2">
@@ -149,24 +149,32 @@ export default function LeadCard({
       <div className="grid gap-6 border-t pt-4 md:grid-cols-3">
         <dl className="flex flex-col gap-3">
           <div>
-            <dt className="font-semibold">Counsellor</dt>
+            <dt className="text-xs font-semibold text-muted-foreground">
+              Counsellor
+            </dt>
             <dd>{lead.counsellor_name || "Unassigned"}</dd>
           </div>
           <div>
-            <dt className="font-semibold">Next call</dt>
+            <dt className="text-xs font-semibold text-muted-foreground">
+              Next call
+            </dt>
             <dd>
               <NextCall lead={lead} />
             </dd>
           </div>
           {lead.drop_reason && (
             <div>
-              <dt className="font-semibold">Dropped because</dt>
+              <dt className="text-xs font-semibold text-muted-foreground">
+                Dropped because
+              </dt>
               <dd>{lead.drop_reason}</dd>
             </div>
           )}
         </dl>
         <div>
-          <h3 className="font-semibold">Why {lead.points} points</h3>
+          <h3 className="text-[0.9375rem] font-bold">
+            Why {lead.points} points
+          </h3>
           <ul className="mt-1 flex flex-col gap-1">
             {lead.breakdown.map(({ label, points }) => (
               <li key={label} className="flex justify-between gap-4">
@@ -179,14 +187,14 @@ export default function LeadCard({
           </ul>
         </div>
         <div>
-          <h3 className="font-semibold">Calls</h3>
+          <h3 className="text-[0.9375rem] font-bold">Calls</h3>
           {lead.calls.length === 0 && (
             <p className="mt-1 text-muted-foreground">Not called yet</p>
           )}
           <ul className="mt-1 flex max-h-48 flex-col gap-2 overflow-y-auto">
             {lead.calls.map((call) => (
               <li key={call.id}>
-                <span className="font-medium">{call.label}</span>{" "}
+                <span className="font-semibold">{call.label}</span>{" "}
                 <span className="text-xs text-muted-foreground">
                   {formatAge(call.at)}, {call.by}
                 </span>

@@ -11,7 +11,7 @@ export const columns: DataTableColumn<VisitSlotType>[] = [
     header: "When",
     cell: ({ row: { original: slot } }) => (
       <>
-        <p className="font-medium">{formatDay(slot.date)}</p>
+        <p className="text-sm font-semibold">{formatDay(slot.date)}</p>
         <p className="text-xs text-muted-foreground">
           {formatTime(slot.start_time)} to{" "}
           {formatTime(slot.start_time, slot.duration_minutes)}

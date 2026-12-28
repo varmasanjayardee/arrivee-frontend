@@ -1,3 +1,5 @@
+import VisitorLog from "@/app/(main)/gate/_components/VisitorLog";
+
 export default function ReceptionVisitorsPage() {
-  return <h1 className="text-2xl font-semibold">Visitor log</h1>;
+  return <VisitorLog />;
 }

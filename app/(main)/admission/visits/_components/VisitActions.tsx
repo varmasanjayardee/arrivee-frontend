@@ -20,12 +20,14 @@ const NEXT_ACTIONS: Record<
     { action: "no_show", label: "Didn't come", variant: "outline" },
     { action: "cancel", label: "Cancel", variant: "ghost" },
   ],
-  checked_in: [
-    { action: "check_out", label: "Check out", variant: "outline" },
-  ],
+  checked_in: [{ action: "check_out", label: "Check out", variant: "outline" }],
 };
 
-export default function VisitActions({ visit }: { visit: VisitType }) {
+export default function VisitActions({
+  visit,
+}: {
+  visit: Pick<VisitType, "id" | "status">;
+}) {
   const { mutate, isPending, error } = useAdmissionMutation(
     (action: VisitAction) => visitActionMutationFn(visit.id, action),
   );

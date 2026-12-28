@@ -68,7 +68,7 @@ function StepButton({
       </span>
       <span
         className={cn(
-          "font-medium group-hover/step:underline group-focus-visible/step:underline",
+          "font-semibold group-hover/step:underline group-focus-visible/step:underline",
           isPicked && "font-bold text-highlight",
         )}
       >
@@ -96,7 +96,7 @@ export default function Journey({
   return (
     <section className="rounded-xl border bg-card text-sm">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b px-6 py-4">
-        <h2 className="text-base font-semibold">
+        <h2 className="card-label">
           {application.child_name || "This child"}&apos;s journey
         </h2>
         <ChildControls application={application} />

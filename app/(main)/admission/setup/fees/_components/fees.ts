@@ -3,8 +3,7 @@ import type { FeeItemType } from "@/lib/types";
 type FeeAmount = Pick<FeeItemType, "amount" | "frequency" | "is_optional">;
 
 export function getYearlyAmount(item: FeeAmount, termsPerYear: number) {
-  const timesPerYear =
-    { monthly: 12, term: termsPerYear }[item.frequency] ?? 1;
+  const timesPerYear = { monthly: 12, term: termsPerYear }[item.frequency] ?? 1;
   return (Number(item.amount) || 0) * timesPerYear;
 }
 

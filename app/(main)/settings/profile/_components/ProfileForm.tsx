@@ -133,11 +133,11 @@ export default function ProfileForm({ profile }: { profile: ProfileType }) {
         </p>
       )}
       <fieldset disabled={!profile.editable}>
-        <h3 className="mb-4 font-semibold">Personal details</h3>
+        <h3 className="mb-4 text-[0.9375rem] font-bold">Personal details</h3>
         <div className="grid gap-x-5 gap-y-3 sm:grid-cols-2">
           {PERSONAL_FIELDS.map(renderField)}
         </div>
-        <h3 className="mt-4 mb-4 font-semibold">Contact</h3>
+        <h3 className="mt-4 mb-4 text-[0.9375rem] font-bold">Contact</h3>
         <div className="grid gap-x-5 gap-y-3 sm:grid-cols-2">
           {CONTACT_FIELDS.map(renderField)}
         </div>

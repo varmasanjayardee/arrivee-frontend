@@ -103,7 +103,7 @@ export default function Analytics() {
                     <Link
                       key="name"
                       href={`/admission/analytics?campus=${row.campus_id}`}
-                      className="font-medium underline-offset-4 hover:underline"
+                      className="text-sm font-semibold underline-offset-4 hover:underline"
                     >
                       {row.name}
                     </Link>,

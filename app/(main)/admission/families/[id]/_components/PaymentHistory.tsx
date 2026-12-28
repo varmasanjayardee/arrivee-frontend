@@ -53,13 +53,13 @@ export default function PaymentHistory({
         {plan.map(([source, { amount, lines }]) => (
           <div key={source} className="flex justify-between gap-3">
             <div className="min-w-0">
-              <p className="font-medium">{FEE_LABELS[source] ?? source}</p>
+              <p className="font-semibold">{FEE_LABELS[source] ?? source}</p>
               <p className="text-xs text-muted-foreground">
                 {lines.map(({ label }) => label).join(", ") ||
                   "No plan published"}
               </p>
             </div>
-            <span className="font-semibold tabular-nums">
+            <span className="text-sm font-semibold tabular-nums">
               {formatRupees(Number(amount))}
             </span>
           </div>

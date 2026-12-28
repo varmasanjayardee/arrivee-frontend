@@ -15,7 +15,7 @@ export const columns: DataTableColumn<ApplicationType>[] = [
       <div className="flex max-w-72 min-w-0 items-center gap-3">
         <UserAvatar name={application.child_name} photoUrl={null} />
         <div className="min-w-0">
-          <p className="truncate font-medium">
+          <p className="truncate text-sm font-semibold">
             {application.child_name || "Child not named yet"}
           </p>
           <p className="truncate text-xs text-muted-foreground">
@@ -30,7 +30,7 @@ export const columns: DataTableColumn<ApplicationType>[] = [
     header: "Parent",
     cell: ({ row: { original: application } }) => (
       <div className="max-w-52">
-        <p className="truncate">
+        <p className="truncate text-sm font-semibold">
           {application.family_name || application.family_email}
         </p>
         <p className="truncate text-xs text-muted-foreground">
@@ -70,7 +70,7 @@ export const columns: DataTableColumn<ApplicationType>[] = [
       <>
         <p
           title={`Since ${formatDate(application.step_since)}`}
-          className="font-semibold tabular-nums"
+          className="text-sm font-semibold tabular-nums"
         >
           {getDaysSince(application.step_since)}
         </p>

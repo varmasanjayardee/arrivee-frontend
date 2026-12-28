@@ -9,7 +9,7 @@ export const columns: DataTableColumn<FeePlanType>[] = [
     header: "Plan",
     cell: ({ row: { original: plan } }) => (
       <div className="max-w-60">
-        <p className="truncate font-medium" title={plan.campus_name}>
+        <p className="truncate text-sm font-semibold" title={plan.campus_name}>
           {plan.campus_name}
         </p>
         <p className="text-xs text-muted-foreground">
@@ -41,7 +41,7 @@ export const columns: DataTableColumn<FeePlanType>[] = [
     id: "total",
     header: "Total",
     cell: ({ row: { original: plan } }) => (
-      <span className="font-medium tabular-nums">
+      <span className="text-sm font-semibold tabular-nums">
         {formatRupees(getTotal(plan.items, plan.terms_per_year))}
       </span>
     ),

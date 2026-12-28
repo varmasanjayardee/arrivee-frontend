@@ -48,7 +48,7 @@ export default function FeeItemFields({
   return (
     <li className="flex flex-col gap-3 rounded-xl border p-3">
       <div className="flex items-center justify-between">
-        <p className="font-medium">Line {index + 1}</p>
+        <p className="font-semibold">Line {index + 1}</p>
         {onRemove && (
           <Button
             type="button"
@@ -111,7 +111,9 @@ export default function FeeItemFields({
             defaultValue={item.frequency}
             options={
               isFixed
-                ? options.frequencies.filter(({ value }) => value === "one_time")
+                ? options.frequencies.filter(
+                    ({ value }) => value === "one_time",
+                  )
                 : options.frequencies
             }
             onChange={(frequency) => onChange({ frequency })}

@@ -1,8 +1,22 @@
 "use client";
 
+import { useOnCampusVisits, usePendingVisits } from "@/hooks/use-visitor-desk";
 import DashboardLayout from "../_components/DashboardLayout";
 import RoleGuard from "../_components/RoleGuard";
-import { receptionNav } from "./nav";
+import { getReceptionNavWithCounts } from "./nav";
+
+function ReceptionDashboard({ children }: { children: React.ReactNode }) {
+  const { data: pending } = usePendingVisits();
+  const { data: onCampus } = useOnCampusVisits();
+
+  return (
+    <DashboardLayout
+      nav={getReceptionNavWithCounts(pending?.length, onCampus?.length)}
+    >
+      {children}
+    </DashboardLayout>
+  );
+}
 
 export default function ReceptionLayout({
   children,
@@ -11,7 +25,7 @@ export default function ReceptionLayout({
 }) {
   return (
     <RoleGuard desks={["reception"]}>
-      <DashboardLayout nav={receptionNav}>{children}</DashboardLayout>
+      <ReceptionDashboard>{children}</ReceptionDashboard>
     </RoleGuard>
   );
 }

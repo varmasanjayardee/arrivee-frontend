@@ -25,7 +25,10 @@ const nameColumn: DataTableColumn<StaffType> = {
         )}
       </div>
       <div className="max-w-60 min-w-0">
-        <p className="truncate font-medium" title={getStaffName(staff)}>
+        <p
+          className="truncate text-sm font-semibold"
+          title={getStaffName(staff)}
+        >
           {getStaffName(staff)}
         </p>
         {staff.employee_id && (

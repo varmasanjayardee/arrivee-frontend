@@ -1,4 +1,5 @@
 import {
+  Armchair,
   Building2,
   CalendarClock,
   CalendarDays,
@@ -15,7 +16,9 @@ import {
   GraduationCap,
   Headset,
   House,
+  ListTodo,
   Mail,
+  MessageCircle,
   Palette,
   Receipt,
   Route,
@@ -30,6 +33,7 @@ const sharedNav: NavGroup[] = [
     title: "Overview",
     items: [
       { title: "Home", url: "/admission", icon: House },
+      { title: "Needs you", url: "/admission/needs", icon: ListTodo },
       {
         title: "Daily report",
         url: "/admission/daily-report",
@@ -64,13 +68,16 @@ const sharedNav: NavGroup[] = [
   },
   {
     title: "People",
-    items: [{ title: "Families", url: "/admission/families", icon: Users }],
+    items: [
+      { title: "Families", url: "/admission/families", icon: Users },
+      { title: "Seats", url: "/admission/seats", icon: Armchair },
+    ],
   },
   {
     title: "Insight",
     items: [
       { title: "Analytics", url: "/admission/analytics", icon: ChartColumn },
-      { title: "Emails to families", url: "/admission/emails", icon: Mail },
+      { title: "Messages to families", url: "/admission/emails", icon: Mail },
     ],
   },
 ];
@@ -148,19 +155,26 @@ export const adminNav: NavGroup[] = [
         icon: Palette,
       },
       { title: "Emails", url: "/admission/setup/emails", icon: Mail },
+      {
+        title: "WhatsApp",
+        url: "/admission/setup/whatsapp",
+        icon: MessageCircle,
+      },
     ],
   },
 ];
 
-const COUNT_KEYS: Record<string, keyof NavCountsType> = {
+type Counts = Partial<NavCountsType> & { needs?: number };
+
+const COUNT_KEYS: Record<string, keyof Counts> = {
+  "/admission/needs": "needs",
   "/admission/leads": "leads",
   "/admission/applications": "applications",
   "/admission/visits": "visits",
   "/admission/joining": "joining",
 };
 
-export function getNavWithCounts(nav: NavGroup[], counts?: NavCountsType) {
-  if (!counts) return nav;
+export function getNavWithCounts(nav: NavGroup[], counts: Counts) {
   return nav.map((group) => ({
     ...group,
     items: group.items.map((item) => ({

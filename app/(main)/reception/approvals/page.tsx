@@ -1,3 +1,5 @@
+import Approvals from "@/app/(main)/reception/_components/Approvals";
+
 export default function ReceptionApprovalsPage() {
-  return <h1 className="text-2xl font-semibold">Approvals</h1>;
+  return <Approvals />;
 }

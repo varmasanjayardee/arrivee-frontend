@@ -28,7 +28,7 @@ export default function StepPayments({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-3">
-        <h4 className="font-semibold">Payment</h4>
+        <h4 className="text-[0.9375rem] font-bold">Payment</h4>
         {canTake && !isPaid && amount > 0 && (
           <SheetButton
             title="Take a payment at the desk"
@@ -62,7 +62,7 @@ export default function StepPayments({
             className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
           >
             <div>
-              <p className="font-medium">
+              <p className="font-semibold">
                 {payment.kind_label}, {formatRupees(Number(payment.amount))}
               </p>
               <p className="text-xs text-muted-foreground">

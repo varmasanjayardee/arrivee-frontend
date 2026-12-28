@@ -12,6 +12,7 @@ export default function SwitchField({
   description: string;
   defaultChecked?: boolean;
   checked?: boolean;
+  disabled?: boolean;
   onCheckedChange?: (checked: boolean) => void;
 }) {
   return (

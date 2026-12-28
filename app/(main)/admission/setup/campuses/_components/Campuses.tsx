@@ -17,7 +17,9 @@ export default function Campuses() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold">Campuses and gates</h1>
+        <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+          Campuses and gates
+        </h1>
         <CampusSheet />
       </div>
       {error ? (

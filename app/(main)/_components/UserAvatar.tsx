@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-function getInitials(name: string) {
+export function getInitials(name: string) {
   return name
     .split(/[\s@.]+/)
     .filter(Boolean)

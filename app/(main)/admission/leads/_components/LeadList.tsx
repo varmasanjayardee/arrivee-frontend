@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Upload } from "lucide-react";
 import DataTable, { PAGE_SIZE } from "@/app/(main)/_components/DataTable";
 import DeleteSelected from "@/app/(main)/_components/DeleteSelected";
 import FormSheet from "@/app/(main)/_components/FormSheet";
@@ -6,6 +7,7 @@ import ListPage from "@/app/(main)/_components/ListPage";
 import { TableSkeleton } from "@/app/(main)/_components/Skeletons";
 import OptionSelect from "@/app/(main)/_components/OptionSelect";
 import SegmentedControl from "@/app/(main)/_components/SegmentedControl";
+import SheetButton from "@/app/(main)/_components/SheetButton";
 import { useAuthContext } from "@/context/auth-provider";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useLeadOptions } from "@/hooks/use-lead-options";
@@ -15,6 +17,7 @@ import type { LeadFilters } from "@/lib/types";
 import AssignSelected from "./AssignSelected";
 import LeadForm from "./LeadForm";
 import LeadSummary from "./LeadSummary";
+import LeadUpload from "./LeadUpload";
 import { columns } from "./columns";
 import { ADMIN_VIEWS, COUNSELLOR_VIEWS, HEATS } from "./options";
 
@@ -61,12 +64,27 @@ export default function LeadList({ campus }: { campus: string }) {
       title="Leads"
       description="Every family that has asked about admission, most points first. A lead becomes an application when a child is added."
       action={
-        <FormSheet
-          label="lead"
-          description="A walk-in, a call or a message. You can add their child next."
-        >
-          {(close) => <LeadForm onSaved={close} />}
-        </FormSheet>
+        <div className="flex flex-wrap gap-2">
+          <SheetButton
+            title="Upload leads"
+            description="Add many leads at once from an Excel file."
+            variant="outline"
+            label={
+              <>
+                <Upload />
+                Upload leads
+              </>
+            }
+          >
+            {(close) => <LeadUpload onClose={close} />}
+          </SheetButton>
+          <FormSheet
+            label="lead"
+            description="A walk-in, a call or a message. You can add their child next."
+          >
+            {(close) => <LeadForm onSaved={close} />}
+          </FormSheet>
+        </div>
       }
       query={query}
     >

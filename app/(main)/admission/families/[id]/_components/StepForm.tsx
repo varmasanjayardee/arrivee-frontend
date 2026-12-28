@@ -67,7 +67,9 @@ export default function StepForm({
       >
         {sections.map((section) => (
           <div key={section.id} className="flex flex-col gap-4">
-            {!onlySection && <h3 className="font-semibold">{section.title}</h3>}
+            {!onlySection && (
+              <h3 className="text-[0.9375rem] font-bold">{section.title}</h3>
+            )}
             {section.repeat ? (
               <>
                 <p className="text-muted-foreground">

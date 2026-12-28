@@ -15,16 +15,33 @@ import type {
   ChildInput,
   CurrentUserResponse,
   DailyReportType,
+  DeliveryInput,
+  DeliveryType,
+  DeskAnalyticsType,
+  DeskArea,
+  DeskInfoType,
+  DeskOptionsType,
   DeskPaymentInput,
+  DeskTodayType,
+  DeskVisitFilters,
+  DeskVisitType,
   DownloadedFile,
   EmailDetailType,
   EmailFilters,
   EmailInput,
-  EmailTemplateType,
+  EmailSetupInput,
+  EmailSetupType,
   EmailType,
+  EnquiryInput,
   FamilyCardsType,
+  FamilyMatchType,
   FamilyType,
+  FeeDueType,
   FeeOptionsType,
+  FeePaymentFilters,
+  FeePaymentType,
+  FinanceFilters,
+  FinanceSummaryType,
   FeePlanFilters,
   FeePlanInput,
   FeePlanType,
@@ -32,11 +49,14 @@ import type {
   GradeFilters,
   GradeInput,
   GradeType,
+  JourneyInput,
   JourneyStageType,
+  JourneyType,
   LeadCallInput,
   LeadDropInput,
   LeadFamilyType,
   LeadFilters,
+  LeadImportType,
   LeadInput,
   LeadLaterInput,
   LeadOptionsType,
@@ -46,7 +66,10 @@ import type {
   LeadSummaryType,
   LoginType,
   NavCountsType,
+  NeedsType,
   NoteInput,
+  NotificationPage,
+  OpenSlotType,
   OverviewType,
   Paged,
   PaymentInput,
@@ -54,10 +77,15 @@ import type {
   PreferencesType,
   ProfileInput,
   ProfileType,
+  ReceptionTodayType,
   RemarkInput,
   SchoolBrandInput,
   SchoolBrandType,
   SchoolInput,
+  SeatFiguresInput,
+  SeatFilters,
+  SeatInput,
+  SeatType,
   SetupCodeInput,
   SetupCodeResponse,
   SignedUpload,
@@ -67,11 +95,23 @@ import type {
   StepInput,
   UploadKind,
   VisitAction,
+  VisitEditInput,
+  VisitorInput,
+  VisitPassType,
   VisitSlotBulkInput,
   VisitSlotFilters,
   VisitSlotInput,
   VisitSlotType,
   VisitType,
+  WatchInput,
+  WatchType,
+  MessageChannel,
+  SuggestInput,
+  SuggestionType,
+  WhatsAppInput,
+  WhatsAppTemplateType,
+  TestWhatsAppInput,
+  TestEmailInput,
 } from "./types";
 
 // ---------- Auth API ----------
@@ -112,8 +152,12 @@ export const getCurrentUserQueryFn = async () => {
 
 // ---------- Upload API ----------
 
-export const uploadFileMutationFn = async (kind: UploadKind, file: File) => {
-  const { data } = await API.post<SignedUpload>("/arrivee/uploads/sign/", {
+export const uploadFileMutationFn = async (
+  kind: UploadKind,
+  file: File,
+  signUrl = "/arrivee/uploads/sign/",
+) => {
+  const { data } = await API.post<SignedUpload>(signUrl, {
     kind,
     filename: file.name,
     content_type: file.type,
@@ -220,6 +264,30 @@ export const reorderGradesMutationFn = async (
   await API.post("/arrivee/grades/reorder/", { campus, grade_ids: gradeIds });
 };
 
+// ---------- Seat API ----------
+
+export const seatsQueryFn = async (filters: SeatFilters) => {
+  const response = await API.get<SeatType[]>("/arrivee/seats/", {
+    params: filters,
+  });
+  return response.data;
+};
+
+export const createSeatMutationFn = async (data: SeatInput) => {
+  await API.post("/arrivee/seats/", data);
+};
+
+export const updateSeatMutationFn = async (
+  id: number,
+  data: SeatFiguresInput,
+) => {
+  await API.patch(`/arrivee/seats/${id}/`, data);
+};
+
+export const deleteSeatMutationFn = async (id: number) => {
+  await API.delete(`/arrivee/seats/${id}/`);
+};
+
 // ---------- Staff API ----------
 
 export const staffQueryFn = async (filters: StaffFilters) => {
@@ -255,7 +323,10 @@ export const createVisitSlotsMutationFn = async (data: VisitSlotBulkInput) => {
     created: VisitSlotType[];
     skipped: number;
   }>("/arrivee/visit-slots/bulk/", data);
-  return { created: response.data.created.length, skipped: response.data.skipped };
+  return {
+    created: response.data.created.length,
+    skipped: response.data.skipped,
+  };
 };
 
 export const updateVisitSlotMutationFn = async (
@@ -290,6 +361,23 @@ export const updateCampusBrandMutationFn = async (
 
 export const resetCampusBrandMutationFn = async (campusId: number) => {
   await API.delete(`/arrivee/branding/campuses/${campusId}/`);
+};
+
+// ---------- Journey API ----------
+
+export const journeyQueryFn = async () => {
+  const response = await API.get<JourneyType>("/arrivee/journey/");
+  return response.data;
+};
+
+export const updateJourneyMutationFn = async (data: JourneyInput) => {
+  const response = await API.patch<JourneyType>("/arrivee/journey/", data);
+  return response.data;
+};
+
+export const publishJourneyMutationFn = async () => {
+  const response = await API.post<JourneyType>("/arrivee/journey/publish/");
+  return response.data;
 };
 
 // ---------- Finance API ----------
@@ -339,6 +427,56 @@ export const updatePaymentMutationFn = async (
   return response.data;
 };
 
+export const feePaymentsQueryFn = async (
+  filters: FeePaymentFilters,
+  page: number,
+  pageSize: number,
+) => {
+  const response = await API.get<Paged<FeePaymentType>>(
+    "/arrivee/finance/payments/",
+    { params: { ...filters, page, page_size: pageSize } },
+  );
+  return response.data;
+};
+
+export const feePaymentQueryFn = async (id: number) => {
+  const response = await API.get<FeePaymentType>(
+    `/arrivee/finance/payments/${id}/`,
+  );
+  return response.data;
+};
+
+export const feeDuesQueryFn = async (
+  filters: FinanceFilters,
+  page: number,
+  pageSize: number,
+) => {
+  const response = await API.get<Paged<FeeDueType>>(
+    "/arrivee/finance/payments/dues/",
+    { params: { ...filters, page, page_size: pageSize } },
+  );
+  return response.data;
+};
+
+export const financeSummaryQueryFn = async (filters: FeePaymentFilters) => {
+  const response = await API.get<FinanceSummaryType>(
+    "/arrivee/finance/payments/summary/",
+    { params: filters },
+  );
+  return response.data;
+};
+
+export const feePaymentsExportQueryFn = (filters: FeePaymentFilters) =>
+  downloadFile("/arrivee/finance/payments/export/", filters);
+
+export const reviewFeePaymentMutationFn = async (
+  id: number,
+  decision: "approve" | "reject",
+  note: string,
+) => {
+  await API.post(`/arrivee/finance/payments/${id}/${decision}/`, { note });
+};
+
 // ---------- Overview API ----------
 
 export const navCountsQueryFn = async (campus: string) => {
@@ -361,6 +499,18 @@ export const dailyReportQueryFn = async (campus: string) => {
     "/arrivee/admissions/daily-report/",
     { params: { campus_id: campus || undefined } },
   );
+  return response.data;
+};
+
+// ---------- Needs you API ----------
+
+export const needsQueryFn = async (campus: string, isEveryone: boolean) => {
+  const response = await API.get<NeedsType>("/arrivee/admissions/needs/", {
+    params: {
+      campus_id: campus || undefined,
+      who: isEveryone ? "all" : undefined,
+    },
+  });
   return response.data;
 };
 
@@ -399,6 +549,17 @@ export const createLeadMutationFn = async (data: LeadInput) => {
     data,
   );
   return response.data.id;
+};
+
+export const leadSampleQueryFn = () =>
+  downloadFile("/arrivee/admissions/families/import-sample/");
+
+export const importLeadsMutationFn = async (file: File) => {
+  const response = await API.postForm<LeadImportType>(
+    "/arrivee/admissions/families/import/",
+    { file },
+  );
+  return response.data;
 };
 
 export const updateLeadMutationFn = async (id: number, data: LeadInput) => {
@@ -506,9 +667,7 @@ export const deleteNoteMutationFn = async (
   familyId: number,
   noteId: number,
 ) => {
-  await API.delete(
-    `/arrivee/admissions/families/${familyId}/notes/${noteId}/`,
-  );
+  await API.delete(`/arrivee/admissions/families/${familyId}/notes/${noteId}/`);
 };
 
 // ---------- Application API ----------
@@ -527,7 +686,7 @@ export const applicationsQueryFn = async (
 
 const downloadFile = async (
   url: string,
-  params?: ApplicationFilters,
+  params?: ApplicationFilters | FeePaymentFilters | DeskVisitFilters,
 ): Promise<DownloadedFile> => {
   const { data, headers } = await API.get<Blob>(url, {
     params,
@@ -615,41 +774,107 @@ export const analyticsQueryFn = async (campus: string) => {
 // ---------- Email API ----------
 
 export const emailsQueryFn = async (
+  channel: MessageChannel,
   filters: EmailFilters,
   page: number,
   pageSize: number,
 ) => {
-  const response = await API.get<Paged<EmailType>>("/arrivee/emails/", {
+  const response = await API.get<Paged<EmailType>>(`/arrivee/${channel}/`, {
     params: { ...filters, page, page_size: pageSize },
   });
   return response.data;
 };
 
-export const familyEmailsQueryFn = async (family: number) => {
-  const response = await API.get<EmailType[]>("/arrivee/emails/", {
+export const familyEmailsQueryFn = async (
+  channel: MessageChannel,
+  family: number,
+) => {
+  const response = await API.get<EmailType[]>(`/arrivee/${channel}/`, {
     params: { family },
   });
   return response.data;
 };
 
-export const emailQueryFn = async (id: number) => {
-  const response = await API.get<EmailDetailType>(`/arrivee/emails/${id}/`);
+export const emailQueryFn = async (channel: MessageChannel, id: number) => {
+  const response = await API.get<EmailDetailType>(`/arrivee/${channel}/${id}/`);
   return response.data;
 };
 
-export const emailTemplatesQueryFn = async () => {
-  const response = await API.get<{ templates: EmailTemplateType[] }>(
-    "/arrivee/email-setup/",
+export const emailSetupQueryFn = async () => {
+  const response = await API.get<EmailSetupType>("/arrivee/email-setup/");
+  return response.data;
+};
+
+export const updateEmailSetupMutationFn = async ({
+  templates,
+  brand,
+}: EmailSetupInput) => {
+  const response = await API.put<EmailSetupType>("/arrivee/email-setup/", {
+    templates: templates.map((template, order) => ({ ...template, order })),
+    brand,
+  });
+  return response.data;
+};
+
+export const suggestMessageMutationFn = async (data: SuggestInput) => {
+  const response = await API.post<SuggestionType[]>(
+    "/arrivee/suggest-message/",
+    data,
   );
-  return response.data.templates;
+  return response.data;
 };
 
-export const sendEmailMutationFn = async (data: EmailInput) => {
-  await API.post("/arrivee/emails/", data);
+export const sendTestEmailMutationFn = async (data: TestEmailInput) => {
+  await API.post("/arrivee/email-setup/", data);
 };
 
-export const resendEmailMutationFn = async (id: number) => {
-  await API.post(`/arrivee/emails/${id}/resend/`);
+export const sendEmailMutationFn = async (
+  channel: MessageChannel,
+  data: EmailInput,
+) => {
+  await API.post(`/arrivee/${channel}/`, data);
+};
+
+export const resendEmailMutationFn = async (
+  channel: MessageChannel,
+  id: number,
+) => {
+  await API.post(`/arrivee/${channel}/${id}/resend/`);
+};
+
+// ---------- WhatsApp API ----------
+
+export const whatsAppTemplatesQueryFn = async () => {
+  const response = await API.get<WhatsAppTemplateType[]>(
+    "/arrivee/whatsapp-templates/",
+  );
+  return response.data;
+};
+
+export const createWhatsAppMutationFn = async (data: WhatsAppInput) => {
+  await API.post("/arrivee/whatsapp-templates/", data);
+};
+
+export const updateWhatsAppMutationFn = async (
+  id: number,
+  data: WhatsAppInput,
+) => {
+  await API.patch(`/arrivee/whatsapp-templates/${id}/`, data);
+};
+
+export const deleteWhatsAppMutationFn = async (id: number) => {
+  await API.delete(`/arrivee/whatsapp-templates/${id}/`);
+};
+
+export const withdrawWhatsAppMutationFn = async (id: number) => {
+  await API.post(`/arrivee/whatsapp-templates/${id}/withdraw/`);
+};
+
+export const sendTestWhatsAppMutationFn = async (
+  id: number,
+  data: TestWhatsAppInput,
+) => {
+  await API.post(`/arrivee/whatsapp-templates/${id}/test/`, data);
 };
 
 // ---------- Visit API ----------
@@ -666,6 +891,218 @@ export const visitActionMutationFn = async (
   action: VisitAction,
 ) => {
   await API.post(`/arrivee/visits/${id}/${action}/`);
+};
+
+// ---------- Visitor desk API (gate and reception) ----------
+
+export const deskInfoQueryFn = async (area: DeskArea) => {
+  const response = await API.get<DeskInfoType>(`/arrivee/${area}/desk/`);
+  return response.data;
+};
+
+export const deskTodayQueryFn = async (area: DeskArea) => {
+  const response = await API.get<DeskTodayType>(`/arrivee/${area}/today/`);
+  return response.data;
+};
+
+export const deskOptionsQueryFn = async (area: DeskArea) => {
+  const response = await API.get<DeskOptionsType>(`/arrivee/${area}/options/`);
+  return response.data;
+};
+
+export const deskVisitsQueryFn = async (
+  area: DeskArea,
+  filters: DeskVisitFilters,
+) => {
+  const response = await API.get<DeskVisitType[]>(`/arrivee/${area}/`, {
+    params: filters,
+  });
+  return response.data;
+};
+
+export const deskVisitsPageQueryFn = async (
+  area: DeskArea,
+  filters: DeskVisitFilters,
+  page: number,
+  pageSize: number,
+) => {
+  const response = await API.get<Paged<DeskVisitType>>(`/arrivee/${area}/`, {
+    params: { ...filters, page, page_size: pageSize },
+  });
+  return response.data;
+};
+
+export const visitByCodeQueryFn = async (area: DeskArea, code: string) => {
+  const response = await API.get<DeskVisitType[]>(`/arrivee/${area}/`, {
+    params: { code },
+  });
+  return response.data.at(0);
+};
+
+export const visitPassQueryFn = async (area: DeskArea, id: number) => {
+  const response = await API.get<VisitPassType>(`/arrivee/${area}/${id}/pass/`);
+  return response.data;
+};
+
+export const findFamiliesQueryFn = async (area: DeskArea, phone: string) => {
+  const response = await API.get<FamilyMatchType[]>(
+    `/arrivee/${area}/parents/`,
+    { params: { phone } },
+  );
+  return response.data;
+};
+
+export const createVisitorMutationFn = async (
+  area: DeskArea,
+  data: VisitorInput,
+) => {
+  const response = await API.post<DeskVisitType>(`/arrivee/${area}/`, data);
+  return response.data;
+};
+
+export const deskVisitActionMutationFn = async (
+  area: DeskArea,
+  id: number,
+  action: VisitAction,
+) => {
+  await API.post(`/arrivee/${area}/${id}/${action}/`);
+};
+
+// ---------- Reception API ----------
+
+export const receptionTodayQueryFn = async () => {
+  const response = await API.get<ReceptionTodayType>(
+    "/arrivee/reception/today/",
+  );
+  return response.data;
+};
+
+export const updateVisitorMutationFn = async (
+  id: number,
+  data: VisitEditInput,
+) => {
+  await API.patch(`/arrivee/reception/${id}/`, data);
+};
+
+export const uploadVisitorFileMutationFn = (
+  kind: "visitor_photo" | "visitor_id",
+  file: File,
+) => uploadFileMutationFn(kind, file, "/arrivee/reception/upload/");
+
+export const hostMetMutationFn = async (id: number) => {
+  await API.post(`/arrivee/reception/${id}/met/`);
+};
+
+export const alertHostMutationFn = async (id: number) => {
+  await API.post(`/arrivee/reception/${id}/alert_host/`);
+};
+
+export const openSlotsQueryFn = async () => {
+  const response = await API.get<OpenSlotType[]>("/arrivee/reception/slots/");
+  return response.data;
+};
+
+export const moveVisitMutationFn = async (id: number, slot: number) => {
+  await API.post(`/arrivee/reception/${id}/reschedule/`, { slot });
+};
+
+export const createEnquiryMutationFn = async (data: EnquiryInput) => {
+  await API.post("/arrivee/reception/enquiry/", data);
+};
+
+export const visitorsExportQueryFn = (filters: DeskVisitFilters) =>
+  downloadFile("/arrivee/reception/export/", filters);
+
+export const deskAnalyticsQueryFn = async (from: string, to: string) => {
+  const response = await API.get<DeskAnalyticsType>(
+    "/arrivee/reception/analytics/",
+    { params: { date_from: from, date_to: to } },
+  );
+  return response.data;
+};
+
+export const watchlistQueryFn = async (
+  q: string,
+  page: number,
+  pageSize: number,
+) => {
+  const response = await API.get<Paged<WatchType>>(
+    "/arrivee/reception/watchlist/",
+    { params: { q: q || undefined, page, page_size: pageSize } },
+  );
+  return response.data;
+};
+
+export const createWatchMutationFn = async (data: WatchInput) => {
+  await API.post("/arrivee/reception/watchlist/", data);
+};
+
+export const updateWatchMutationFn = async (id: number, data: WatchInput) => {
+  await API.patch(`/arrivee/reception/watchlist/${id}/`, data);
+};
+
+export const deleteWatchMutationFn = async (id: number) => {
+  await API.delete(`/arrivee/reception/watchlist/${id}/`);
+};
+
+export const deliveriesQueryFn = async (
+  filters: { status?: string; q?: string },
+  page: number,
+  pageSize: number,
+) => {
+  const response = await API.get<Paged<DeliveryType>>(
+    "/arrivee/reception/deliveries/",
+    { params: { ...filters, page, page_size: pageSize } },
+  );
+  return response.data;
+};
+
+export const createDeliveryMutationFn = async (data: DeliveryInput) => {
+  await API.post("/arrivee/reception/deliveries/", data);
+};
+
+export const updateDeliveryMutationFn = async (
+  id: number,
+  data: DeliveryInput,
+) => {
+  await API.patch(`/arrivee/reception/deliveries/${id}/`, data);
+};
+
+export const collectDeliveryMutationFn = async (
+  id: number,
+  collectedBy: string,
+) => {
+  await API.post(`/arrivee/reception/deliveries/${id}/collect/`, {
+    collected_by: collectedBy,
+  });
+};
+
+export const deleteDeliveryMutationFn = async (id: number) => {
+  await API.delete(`/arrivee/reception/deliveries/${id}/`);
+};
+
+// ---------- Notification API ----------
+
+export const unreadCountQueryFn = async () => {
+  const response = await API.get<{ unread_count: number }>(
+    "/notifications/unread-count/",
+  );
+  return response.data.unread_count;
+};
+
+export const notificationsQueryFn = async (cursor: string) => {
+  const response = await API.get<NotificationPage>("/notifications/", {
+    params: { cursor: cursor || undefined },
+  });
+  return response.data;
+};
+
+export const markNotificationReadMutationFn = async (id: number) => {
+  await API.patch(`/notifications/${id}/read/`);
+};
+
+export const markAllNotificationsReadMutationFn = async () => {
+  await API.post("/notifications/mark-all-read/");
 };
 
 // ---------- Preferences API ----------

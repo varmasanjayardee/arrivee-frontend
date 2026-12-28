@@ -4,21 +4,24 @@ import FormFooter from "@/app/(main)/_components/FormFooter";
 import FormLoader from "@/app/(main)/_components/FormLoader";
 import { useAdmissionMutation } from "@/hooks/use-admission-mutation";
 import { emailQueryFn, resendEmailMutationFn } from "@/lib/api";
+import type { MessageChannel } from "@/lib/types";
 import EmailStatus from "./EmailStatus";
 
 export default function EmailPreview({
+  channel,
   emailId,
   onSent,
 }: {
+  channel: MessageChannel;
   emailId: number;
   onSent: () => void;
 }) {
   const query = useQuery({
-    queryKey: ["admissions", "email", emailId],
-    queryFn: () => emailQueryFn(emailId),
+    queryKey: ["admissions", "email", channel, emailId],
+    queryFn: () => emailQueryFn(channel, emailId),
   });
   const { mutate, isPending, error } = useAdmissionMutation(
-    () => resendEmailMutationFn(emailId),
+    () => resendEmailMutationFn(channel, emailId),
     onSent,
   );
 
@@ -53,6 +56,10 @@ export default function EmailPreview({
                 srcDoc={email.html}
                 className="min-h-96 w-full flex-1 rounded-lg border bg-white"
               />
+            ) : channel === "whatsapp" && email.status === "sent" ? (
+              <p className="w-fit max-w-[90%] rounded-2xl rounded-bl-sm bg-muted px-3 py-2 whitespace-pre-wrap wrap-anywhere">
+                {email.subject}
+              </p>
             ) : (
               <p className="text-muted-foreground">
                 Not sent yet, so there is nothing to show. It is written when it

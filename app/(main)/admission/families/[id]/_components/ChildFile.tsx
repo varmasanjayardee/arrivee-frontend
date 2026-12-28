@@ -29,10 +29,10 @@ export default function ChildFile({
   return (
     <>
       {application.remark && (
-        <Section
-          title={`Remark: ${application.remark}`}
-          description="Only staff see it."
-        >
+        <Section title="Remark" description="Only staff see it.">
+          <p className="text-sm font-semibold wrap-anywhere">
+            {application.remark}
+          </p>
           <p className="break-words whitespace-pre-wrap empty:hidden">
             {application.remark_message}
           </p>
@@ -53,7 +53,7 @@ export default function ChildFile({
             count: toCheck.length || undefined,
           },
           { value: "notes", label: "Notes" },
-          { value: "emails", label: "Emails" },
+          { value: "emails", label: "Messages" },
           { value: "activity", label: "Audit" },
         ]}
       />

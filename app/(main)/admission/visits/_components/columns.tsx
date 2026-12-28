@@ -11,7 +11,7 @@ export const columns: DataTableColumn<VisitType>[] = [
     id: "time",
     header: "Time",
     cell: ({ row }) => (
-      <span className="font-medium tabular-nums">
+      <span className="text-sm font-semibold tabular-nums">
         {formatClock(row.original.expected_at)}
       </span>
     ),
@@ -27,13 +27,23 @@ export const columns: DataTableColumn<VisitType>[] = [
           familyId={visit.family}
           childId={visit.application}
           name={visit.child_name || visit.name}
-          description={[visit.name, visit.phone_number]
-            .filter(Boolean)
-            .join(" · ")}
+          description={
+            <>
+              {visit.child_name && visit.name && (
+                <>
+                  <span className="text-sm font-semibold text-foreground">
+                    {visit.name}
+                  </span>
+                  {visit.phone_number && " · "}
+                </>
+              )}
+              {visit.phone_number}
+            </>
+          }
         />
       ) : (
         <>
-          <p className="font-medium">{visit.name}</p>
+          <p className="text-sm font-semibold">{visit.name}</p>
           <p className="text-xs text-muted-foreground">{visit.phone_number}</p>
         </>
       ),
@@ -47,11 +57,7 @@ export const columns: DataTableColumn<VisitType>[] = [
     id: "status",
     header: "Status",
     cell: ({ row: { original: visit } }) => (
-      <Badge
-        variant={
-          VISIT_STATUSES[visit.status]?.variant ?? "secondary"
-        }
-      >
+      <Badge variant={VISIT_STATUSES[visit.status]?.variant ?? "secondary"}>
         {visit.status_label}
       </Badge>
     ),

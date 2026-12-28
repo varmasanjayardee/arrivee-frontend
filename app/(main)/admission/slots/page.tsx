@@ -1,3 +1,5 @@
+import VisitSlots from "../setup/visit-slots/_components/VisitSlots";
+
 export default function AdmissionSlotsPage() {
-  return <h1 className="text-2xl font-semibold">Calendar and slots</h1>;
+  return <VisitSlots title="Calendar and slots" />;
 }

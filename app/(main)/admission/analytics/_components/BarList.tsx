@@ -7,16 +7,21 @@ type Row = { label: string; value: number; share?: string; href?: string };
 
 const ROW_CLASS =
   "grid grid-cols-[6.5rem_minmax(0,1fr)_5rem] items-center gap-3 rounded-lg px-2 py-1.5 sm:grid-cols-[10rem_minmax(0,1fr)_5rem]";
+const FORMATTED_ROW_CLASS =
+  "grid-cols-[6.5rem_minmax(0,1fr)_8.5rem] sm:grid-cols-[10rem_minmax(0,1fr)_8.5rem]";
 
 export default function BarList({
   title,
   description,
   rows,
+  formatValue,
 }: {
   title: string;
   description: string;
   rows: Row[];
+  formatValue?: (value: number) => string;
 }) {
+  const rowClass = cn(ROW_CLASS, formatValue && FORMATTED_ROW_CLASS);
   const max = Math.max(...rows.map(({ value }) => value));
   const total = rows.reduce((sum, { value }) => sum + value, 0);
 
@@ -39,7 +44,9 @@ export default function BarList({
                 />
               </span>
               <span className="text-right whitespace-nowrap tabular-nums">
-                <span className="font-semibold">{value}</span>{" "}
+                <span className="text-sm font-semibold">
+                  {formatValue?.(value) ?? value}
+                </span>{" "}
                 <span className="text-xs text-muted-foreground">
                   {share ?? getPercent(value, total)}
                 </span>
@@ -52,14 +59,14 @@ export default function BarList({
                 <Link
                   href={href}
                   className={cn(
-                    ROW_CLASS,
+                    rowClass,
                     "transition-colors outline-none hover:bg-muted focus-visible:bg-muted",
                   )}
                 >
                   {row}
                 </Link>
               ) : (
-                <div className={ROW_CLASS}>{row}</div>
+                <div className={rowClass}>{row}</div>
               )}
             </li>
           );

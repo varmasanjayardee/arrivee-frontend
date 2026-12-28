@@ -35,7 +35,9 @@ export function LeadStatusBadge({ lead }: { lead: LeadType }) {
 export function LeadPoints({ lead }: { lead: LeadType }) {
   return (
     <span className="flex items-center gap-2">
-      <span className="min-w-8 font-semibold tabular-nums">{lead.points}</span>
+      <span className="min-w-8 text-sm font-semibold tabular-nums">
+        {lead.points}
+      </span>
       {!isClosed(lead) && (
         <Badge variant={HEATS[lead.heat].variant}>
           {HEATS[lead.heat].label}

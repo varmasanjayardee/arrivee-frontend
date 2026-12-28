@@ -21,7 +21,7 @@ export default function ScoreRing({
           : `Score ${value} out of 100, ${label}`
       }
       className={cn(
-        "relative flex shrink-0 items-center justify-center font-semibold tabular-nums",
+        "relative flex shrink-0 items-center justify-center font-bold tabular-nums",
         className,
       )}
     >

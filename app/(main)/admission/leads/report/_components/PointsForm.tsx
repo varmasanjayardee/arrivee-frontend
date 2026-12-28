@@ -34,7 +34,9 @@ export default function PointsForm({
     ({ key, points }) => values[key] !== String(points),
   );
   const hasInvalid = changed.some(({ key }) => !isValid(values[key]));
-  const isCustom = rules.some(({ key, start }) => values[key] !== String(start));
+  const isCustom = rules.some(
+    ({ key, start }) => values[key] !== String(start),
+  );
   const message = hasInvalid
     ? `Use whole numbers from -${MAX_POINTS} to ${MAX_POINTS}`
     : error?.message;
@@ -53,7 +55,9 @@ export default function PointsForm({
       <div className="grid gap-6 md:grid-cols-2">
         {GROUPS.map((group) => (
           <fieldset key={group.value} className="flex flex-col gap-1">
-            <legend className="mb-2 font-medium">{group.label}</legend>
+            <legend className="mb-2 text-[0.8125rem] font-semibold">
+              {group.label}
+            </legend>
             {rules
               .filter((rule) => rule.group === group.value)
               .map(({ key, label, points }) => (
@@ -73,7 +77,9 @@ export default function PointsForm({
                       className="w-24 text-right tabular-nums"
                     />
                   ) : (
-                    <span className="font-semibold tabular-nums">{points}</span>
+                    <span className="text-sm font-semibold tabular-nums">
+                      {points}
+                    </span>
                   )}
                 </label>
               ))}

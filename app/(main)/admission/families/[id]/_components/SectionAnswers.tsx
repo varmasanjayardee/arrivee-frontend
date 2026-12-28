@@ -56,7 +56,7 @@ export default function SectionAnswers({
       {rows.map((row, index) => (
         <div key={index}>
           {section.repeat && (
-            <p className="mb-2 font-medium">
+            <p className="mb-2 font-semibold">
               {section.repeat.one || "Entry"} {index + 1}
             </p>
           )}

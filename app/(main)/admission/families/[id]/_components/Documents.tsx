@@ -31,7 +31,7 @@ export default function Documents({
                 href={url}
                 target="_blank"
                 rel="noopener"
-                className="flex items-center gap-2 font-medium hover:underline"
+                className="flex items-center gap-2 font-semibold hover:underline"
               >
                 <FileText className="size-4 shrink-0" />
                 <span className="truncate">{original_name || field_key}</span>

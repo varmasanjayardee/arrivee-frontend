@@ -20,7 +20,7 @@ export default function CampusBrands({
 
   return (
     <section className="flex flex-col gap-3 text-sm">
-      <h2 className="text-base font-semibold">Campus looks</h2>
+      <h2 className="card-label">Campus looks</h2>
       <FormLoader query={campusesQuery}>
         {(campuses) => (
           <ul className="divide-y rounded-xl border bg-card">
@@ -30,7 +30,7 @@ export default function CampusBrands({
               );
               return (
                 <li key={campus.id} className="flex items-center gap-3 p-3">
-                  <p className="min-w-0 flex-1 truncate font-medium">
+                  <p className="min-w-0 flex-1 truncate font-semibold">
                     {campus.name}
                   </p>
                   <Badge variant={own ? "secondary" : "outline"}>

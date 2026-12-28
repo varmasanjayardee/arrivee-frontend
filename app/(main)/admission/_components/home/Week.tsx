@@ -25,7 +25,7 @@ export default function Week({ metrics }: { metrics: MetricsType }) {
             </span>
             <span
               className={cn(
-                "text-lg font-semibold tabular-nums",
+                "text-lg font-bold tracking-tight tabular-nums",
                 visits ? "text-highlight" : "text-muted-foreground",
               )}
             >
@@ -43,7 +43,7 @@ export default function Week({ metrics }: { metrics: MetricsType }) {
         ].map(([label, value]) => (
           <div key={label} className="flex justify-between py-2">
             <dt>{label}</dt>
-            <dd className="font-semibold tabular-nums">{value}</dd>
+            <dd className="text-sm font-semibold tabular-nums">{value}</dd>
           </div>
         ))}
       </dl>

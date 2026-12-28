@@ -1,7 +1,7 @@
 import { ChevronRight, Lock, type LucideIcon } from "lucide-react";
 
 export const ROW_CLASS =
-  "flex h-15 w-full items-center gap-4.5 px-4.5 text-left text-base transition-colors";
+  "flex h-15 w-full items-center gap-4.5 px-4.5 text-left text-[0.9375rem] transition-colors";
 
 export function IconTile({ icon: Icon }: { icon: LucideIcon }) {
   return (

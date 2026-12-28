@@ -7,7 +7,7 @@ import FamilyLink from "../../_components/FamilyLink";
 export const columns: DataTableColumn<EmailType>[] = [
   {
     id: "email",
-    header: "Email",
+    header: "Message",
     cell: ({ row }) => <EmailSheet email={row.original} />,
   },
   {
@@ -18,7 +18,15 @@ export const columns: DataTableColumn<EmailType>[] = [
         familyId={email.family}
         childId={email.application}
         name={email.family_name}
-        description={email.child_name || email.to}
+        description={
+          email.child_name ? (
+            <span className="text-sm font-semibold text-foreground">
+              {email.child_name}
+            </span>
+          ) : (
+            email.to
+          )
+        }
       />
     ),
   },

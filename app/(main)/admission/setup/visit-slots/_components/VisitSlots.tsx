@@ -11,7 +11,7 @@ import { deleteVisitSlotMutationFn, visitSlotsQueryFn } from "@/lib/api";
 import VisitSlotSheet from "./VisitSlotSheet";
 import { columns } from "./columns";
 
-export default function VisitSlots() {
+export default function VisitSlots({ title = "Visit slots" }) {
   const [search, setSearch] = useState("");
   const [campus, setCampus] = useState("");
   const q = useDebounce(search.trim());
@@ -23,7 +23,7 @@ export default function VisitSlots() {
   });
 
   return (
-    <ListPage title="Visit slots" action={<VisitSlotSheet />} query={query}>
+    <ListPage title={title} action={<VisitSlotSheet />} query={query}>
       {(data) => (
         <div className="flex flex-col gap-3">
           <p className="text-sm text-muted-foreground">

@@ -6,7 +6,7 @@ import { formatCount, getPercent } from "../format";
 function Count({ value, note }: { value: number; note: string }) {
   return (
     <>
-      <p className="font-medium">{value}</p>
+      <p className="font-semibold">{value}</p>
       <p className="text-xs text-muted-foreground">{note}</p>
     </>
   );

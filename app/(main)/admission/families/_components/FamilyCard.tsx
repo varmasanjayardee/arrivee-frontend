@@ -24,7 +24,7 @@ export default function FamilyCard({
       <span className="flex items-center gap-3">
         <UserAvatar name={parent} photoUrl={null} />
         <span className="min-w-0">
-          <span className="block truncate font-semibold">{parent}</span>
+          <span className="block truncate text-sm font-semibold">{parent}</span>
           <span className="block truncate text-xs text-muted-foreground">
             {campuses.join(", ") || "Campus not chosen"}
           </span>
@@ -36,7 +36,7 @@ export default function FamilyCard({
           className="flex items-center justify-between gap-2"
         >
           <span className="truncate">
-            <span className="font-medium">
+            <span className="text-sm font-semibold">
               {child.child || "Child not named yet"}
             </span>{" "}
             <span className="text-muted-foreground">{child.grade}</span>

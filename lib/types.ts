@@ -12,8 +12,7 @@ export type LoginType = { email: string; password: string };
 export type SetupCodeInput = { email: string; code: string };
 
 export type SetupCodeResponse =
-  | { status: "verified"; setup_token: string }
-  | { status: "ready" };
+  { status: "verified"; setup_token: string } | { status: "ready" };
 
 export type SchoolInput = {
   setup_token: string;
@@ -39,9 +38,20 @@ export type CurrentUserResponse = {
 
 // ---------- Upload types ----------
 
-export type UploadKind = "campus_logo" | "campus_photo" | "staff_photo" | "fee_policy" | "brand_image";
+export type UploadKind =
+  | "campus_logo"
+  | "campus_photo"
+  | "staff_photo"
+  | "fee_policy"
+  | "brand_image"
+  | "visitor_photo"
+  | "visitor_id";
 
-export type SignedUpload = { key: string; content_type: string; upload_url: string };
+export type SignedUpload = {
+  key: string;
+  content_type: string;
+  upload_url: string;
+};
 
 // ---------- Campus types ----------
 
@@ -107,6 +117,54 @@ export type GradeType = {
 export type GradeInput = Omit<GradeType, "id" | "campus_name" | "order">;
 
 export type GradeFilters = { q?: string; campus?: string; stage?: string };
+
+// ---------- Seat types ----------
+
+export type SeatFigure =
+  | "seats"
+  | "extra_seats"
+  | "transfer_in"
+  | "carry_forward"
+  | "new_admission"
+  | "withdrawal"
+  | "transfer_out";
+
+export type SeatBucket =
+  | "applying"
+  | "visited"
+  | "offers_open"
+  | "waitlisted"
+  | "rejected"
+  | "accepted"
+  | "paid";
+
+export type SeatChildType = {
+  id: number;
+  family: number;
+  name: string;
+  step: string;
+  bucket: SeatBucket;
+};
+
+export type SeatFiguresInput = Record<SeatFigure, number>;
+
+export type SeatInput = SeatFiguresInput & {
+  campus: number;
+  academic_year: number;
+  grade: number;
+};
+
+export type SeatType = Omit<SeatInput, "seats"> &
+  Record<SeatBucket, number> & {
+    id: number | null;
+    seats: number | null;
+    left: number | null;
+    campus_name: string;
+    grade_name: string;
+    children: SeatChildType[];
+  };
+
+export type SeatFilters = { year: string; campus?: string };
 
 // ---------- Staff types ----------
 
@@ -174,10 +232,10 @@ export type VisitSlotInput = Omit<
   "id" | "campus_name" | "gate_name" | "host_names" | "booked"
 >;
 
-export type VisitSlotBulkInput = Omit<
-  VisitSlotInput,
-  "date" | "start_time"
-> & { dates: string[]; times: string[] };
+export type VisitSlotBulkInput = Omit<VisitSlotInput, "date" | "start_time"> & {
+  dates: string[];
+  times: string[];
+};
 
 export type VisitSlotFilters = { q?: string; campus?: string };
 
@@ -263,6 +321,7 @@ export type FeeOptionsType = {
   fee_types: (Choice & { only_in: string | null })[];
   fee_plan_kinds: Choice[];
   frequencies: Choice[];
+  payment_ways: Choice[];
 };
 
 export type FeePlanFilters = { q?: string; kind?: string; campus?: string };
@@ -294,6 +353,102 @@ export type PaymentType = {
 export type PaymentInput = Partial<
   Omit<PaymentType, "has_secret_key" | "fee_policy_pdf_url">
 > & { secret_key?: string };
+
+export type FinanceFilters = {
+  kind?: string;
+  grade?: string;
+  year?: string;
+  q?: string;
+};
+
+export type FeePaymentFilters = FinanceFilters & {
+  status?: string;
+  gateway?: string;
+  date_from?: string;
+  date_to?: string;
+};
+
+export type FeePaymentType = FamilyPaymentType & {
+  breakdown: { label: string; annual_amount: string }[];
+  application: number;
+  reference: string;
+  child_name: string;
+  family_name: string;
+  family_phone: string;
+  family_email: string;
+  campus_name: string;
+  grade_name: string;
+  academic_year_name: string;
+  step_title: string;
+  received_by_name: string;
+  gateway_label: string;
+  // The form's answers and the child's other payments come only when one payment is loaded.
+  form: {
+    date_of_birth: string | null;
+    gender: string | null;
+    nationality: string | null;
+    current_school: string | null;
+    wants_transport: boolean | null;
+    sibling_name: string | null;
+    address: string;
+    parents: {
+      relationship: string;
+      name: string;
+      mobile: string;
+      email: string;
+      occupation: string;
+      organisation: string;
+      is_primary: boolean | "";
+      is_alumnus: boolean | "";
+    }[];
+    current_step: string;
+    application_status: string;
+  } | null;
+  history:
+    | (Omit<
+        FamilyPaymentType,
+        "kind" | "step_id" | "failure_reason" | "receipt_url"
+      > & { gateway_label: string })[]
+    | null;
+};
+
+export type FeeDueType = {
+  id: number;
+  reference: string;
+  child_name: string;
+  family_name: string;
+  family_phone: string;
+  family_email: string;
+  campus_name: string;
+  grade_name: string;
+  academic_year_name: string;
+  step_id: string;
+  step_title: string;
+  kind: string;
+  kind_label: string;
+  amount: string;
+  lines: { label: string; amount: string }[];
+  since: string;
+  is_rejected: boolean;
+};
+
+export type MoneyType = { count: number; amount: string };
+
+export type FinanceSummaryType = Record<
+  "received" | "to_check" | "rejected" | "to_collect" | "today",
+  MoneyType
+> &
+  Record<"kinds" | "methods" | "heads", (MoneyType & { label: string })[]> & {
+    score: ScoreType;
+    by_month: boolean;
+    days: (MoneyType & { date: string })[];
+    classes: {
+      label: string;
+      received: string;
+      to_check: string;
+      to_collect: string;
+    }[];
+  };
 
 // ---------- Overview types ----------
 
@@ -373,13 +528,7 @@ export type DailyReportType = { date: string; campuses: CampusReportType[] };
 // ---------- Lead types ----------
 
 export type LeadStatus =
-  | "new"
-  | "trying"
-  | "interested"
-  | "applying"
-  | "joined"
-  | "later"
-  | "dropped";
+  "new" | "trying" | "interested" | "applying" | "joined" | "later" | "dropped";
 
 export type LeadType = {
   source: string;
@@ -459,6 +608,11 @@ export type LeadInput = {
   channel: string;
   grade?: null;
   note?: string;
+};
+
+export type LeadImportType = {
+  added: number;
+  failed: { row: number; name: string; message: string }[];
 };
 
 export type ChildInput = {
@@ -567,6 +721,33 @@ export type LeadSettingsInput = {
   away?: number[];
 };
 
+// ---------- Needs you types ----------
+
+export type NeedItemType = {
+  application: number;
+  family: number;
+  child_name: string;
+  parent_name: string;
+  phone: string;
+  grade: string;
+  campus_name: string;
+  detail: string;
+  since: string | null;
+  visit: Pick<VisitType, "id" | "status"> | null;
+};
+
+export type NeedGroupType = {
+  key: string;
+  title: string;
+  items: NeedItemType[];
+};
+
+export type NeedsType = {
+  school: NeedGroupType[];
+  family: NeedGroupType[];
+  calls: LeadFamilyType[];
+};
+
 // ---------- Application types ----------
 
 export type ApplicationType = {
@@ -611,49 +792,6 @@ export type JourneyStageType = {
   id: string;
   label: string;
   steps: { id: string; title: string; owner: string; n: number }[];
-};
-
-export type JourneyField = {
-  id: string;
-  key: string;
-  label: string;
-  type:
-    | "text"
-    | "textarea"
-    | "email"
-    | "tel"
-    | "number"
-    | "date"
-    | "select"
-    | "seg"
-    | "chips"
-    | "tags"
-    | "toggle"
-    | "file"
-    | "note"
-    | "slot"
-    | "payment";
-  required: boolean;
-  options: string[];
-  source?: string;
-  when?: { field: string; op: string; value: string } | null;
-};
-
-export type JourneySection = {
-  id: string;
-  title: string;
-  repeat: { one: string; min: number } | null;
-  fields: JourneyField[];
-};
-
-export type JourneyStep = {
-  id: string;
-  stage: string;
-  title: string;
-  owner: string;
-  enabled?: boolean;
-  skippable?: boolean;
-  sections: JourneySection[];
 };
 
 export type Answers = Record<string, unknown>;
@@ -711,7 +849,7 @@ export type ApplicationDetailType = Omit<
   | "last_activity"
   | "risks"
 > & {
-  journey: { stages: { id: string }[]; steps: JourneyStep[] };
+  journey: JourneyDefinition;
   steps: StepProgressType[];
   documents: FamilyDocumentType[];
   payments: FamilyPaymentType[];
@@ -770,8 +908,23 @@ export type AnalyticsType = {
 
 // ---------- Email types ----------
 
+export type MessageChannel = "emails" | "whatsapp";
+
+export type SuggestInput = {
+  channel: MessageChannel;
+  step_id: string;
+  step: string;
+  trigger: MessageTrigger;
+  body: string;
+  ask: string;
+};
+
+// An email's suggestion also has its subject and heading.
+export type SuggestionType = { body: string; subject?: string; title?: string };
+
 export type EmailType = {
   id: number;
+  channel: MessageChannel;
   family: number;
   family_name: string;
   application: number | null;
@@ -794,10 +947,61 @@ export type EmailDetailType = EmailType & { html: string };
 
 export type EmailFilters = { status?: string; q?: string };
 
-export type EmailTemplateType = {
+export type MessageTrigger = "start" | "done" | "reminder" | "staff";
+
+export type MessageUnit = "minutes" | "hours" | "days";
+
+export type MessageTiming = {
+  step_id: string;
+  on: boolean;
+  trigger: MessageTrigger;
+  after: number;
+  unit: MessageUnit;
+};
+
+export type EmailTemplateType = MessageTiming & {
   id: number;
   subject: string;
-  trigger: string;
+  section: string;
+  title: string;
+  body: string;
+  rows: string[];
+  button: string;
+  signoff: string;
+  team: string;
+};
+
+export type EmailTemplateInput = Omit<EmailTemplateType, "id"> & {
+  id?: number;
+};
+
+export type EmailBrandType = {
+  portal: string;
+  accent: string;
+  button: string;
+  phone: string;
+  website: string;
+  tagline: string;
+  from_name: string;
+  reply_to: string;
+};
+
+export type EmailSetupType = {
+  templates: EmailTemplateType[];
+  brand: EmailBrandType;
+};
+
+// The server takes off every template that is left out.
+export type EmailSetupInput = {
+  templates: EmailTemplateInput[];
+  brand?: EmailBrandType;
+};
+
+export type TestEmailInput = {
+  to: string;
+  template: EmailTemplateInput;
+  brand: EmailBrandType;
+  values: Record<string, string>;
 };
 
 export type EmailInput = {
@@ -805,6 +1009,22 @@ export type EmailInput = {
   application: number;
   template: number;
 };
+
+// ---------- WhatsApp types ----------
+
+export type WhatsAppInput = MessageTiming & { body: string; submit: boolean };
+
+export type WhatsAppTemplateType = MessageTiming & {
+  id: number;
+  body: string;
+  status: "draft" | "pending" | "approved" | "rejected";
+  status_label: string;
+  live_body: string;
+  review_note: string;
+  submitted_at: string | null;
+};
+
+export type TestWhatsAppInput = { to: string; values: Record<string, string> };
 
 // ---------- Visit types ----------
 
@@ -822,11 +1042,187 @@ export type VisitType = {
 };
 
 export type VisitAction =
-  | "approve"
-  | "check_in"
-  | "check_out"
-  | "cancel"
-  | "no_show";
+  "approve" | "reject" | "check_in" | "check_out" | "cancel" | "no_show";
+
+// ---------- Visitor desk types (gate and reception) ----------
+
+export type DeskArea = "gate" | "reception";
+
+export type DeskVisitType = VisitType & {
+  campus_name: string;
+  slot: number | null;
+  purpose_label: string;
+  source_label: string;
+  email: string;
+  company: string;
+  party_size: number;
+  host: number | null;
+  host_name: string;
+  id_type_label: string;
+  id_last4: string;
+  vehicle_number: string;
+  badge_number: string;
+  notes: string;
+  pass_code: string;
+  decision_note: string;
+  created_at: string;
+  checked_in_at: string | null;
+  host_alerted_at: string | null;
+  met_at: string | null;
+  checked_out_at: string | null;
+  photo: string;
+  id_document: string;
+  // Why the watch list says to check this person. Reception only.
+  watch: string;
+};
+
+export type VisitPassType = DeskVisitType & { qr: string };
+
+export type DeskVisitFilters = {
+  when?: string;
+  status?: string;
+  purpose?: string;
+  q?: string;
+};
+
+export type DeskInfoType = {
+  campuses: { id: number; name: string }[];
+  gate: number | null;
+  gate_name: string;
+  gates: { id: number; name: string }[];
+};
+
+export type DeskTodayType = Record<
+  | "expected"
+  | "pending"
+  | "on_site"
+  | "checked_out"
+  | "turned_away"
+  | "admissions"
+  | "total",
+  number
+>;
+
+export type ReceptionTodayType = DeskTodayType & {
+  enquiries: number;
+  score: ScoreType;
+};
+
+export type DeskOptionsType = {
+  purposes: Choice[];
+  all_purposes: Choice[];
+  statuses: Choice[];
+  id_types: Choice[];
+  hosts: { id: number; name: string }[];
+};
+
+export type FamilyMatchType = {
+  id: number;
+  name: string;
+  email: string;
+  phone: string;
+  children: { id: number; name: string; grade: string; status: string }[];
+};
+
+export type VisitEditInput = {
+  host?: number | null;
+  party_size: number;
+  vehicle_number?: string;
+  badge_number?: string;
+  notes?: string;
+  photo_key?: string;
+  id_document_key?: string;
+};
+
+export type VisitorInput = VisitEditInput & {
+  campus?: number;
+  gate?: number | null;
+  purpose: string;
+  name: string;
+  phone_number: string;
+  email?: string;
+  company?: string;
+  id_type?: string;
+  id_last4?: string;
+  expected_at?: string;
+  application?: number;
+};
+
+// ---------- Reception types ----------
+
+export type OpenSlotType = {
+  id: number;
+  date: string;
+  start_time: string;
+  gate: string;
+  left: number;
+};
+
+export type EnquiryInput = {
+  name: string;
+  phone: string;
+  email: string;
+  campus?: number;
+  note: string;
+};
+
+export type WatchInput = { name: string; phone: string; reason: string };
+
+export type WatchType = WatchInput & {
+  id: number;
+  added_by_name: string;
+  created_at: string;
+};
+
+export type DeliveryInput = {
+  campus?: number;
+  courier: string;
+  tracking_number: string;
+  parcels: number;
+  recipient: number | null;
+  recipient_name: string;
+  notes: string;
+};
+
+export type DeliveryType = Omit<DeliveryInput, "campus"> & {
+  id: number;
+  recipient_label: string;
+  received_by_name: string;
+  created_at: string;
+  collected_at: string | null;
+  collected_by: string;
+};
+
+type LabelCount = { label: string; count: number };
+
+export type DeskAnalyticsType = {
+  total: number;
+  came: number;
+  no_show: number;
+  turned_away: number;
+  host_alerts: number;
+  avg_wait: number | null;
+  avg_stay: number | null;
+  by_purpose: LabelCount[];
+  by_gate: LabelCount[];
+  by_hour: { hour: number; count: number }[];
+  by_day: { day: string; count: number }[];
+};
+
+// ---------- Notification types ----------
+
+export type NotificationType = {
+  id: number;
+  title: string;
+  body: string;
+  is_read: boolean;
+  created_at: string;
+};
+
+export type NotificationPage = {
+  results: NotificationType[];
+  next: string | null;
+};
 
 // ---------- Preferences types ----------
 
@@ -869,3 +1265,101 @@ export type ProfileType = {
 };
 
 export type ProfileInput = ProfileType["personal"] & ProfileType["contact"];
+
+// ---------- Journey types ----------
+
+export type JourneyFieldType =
+  | "text"
+  | "textarea"
+  | "email"
+  | "tel"
+  | "number"
+  | "date"
+  | "select"
+  | "seg"
+  | "chips"
+  | "tags"
+  | "toggle"
+  | "file"
+  | "note"
+  | "slot"
+  | "payment";
+
+// Linked fields take their choices from the school's set-up.
+export type JourneySource =
+  | "campus"
+  | "academic_year"
+  | "grade"
+  | "visit_slot"
+  | "registration_fee"
+  | "admission_fee";
+
+export type JourneyCondition = {
+  field: string;
+  op: "on" | "off" | "is" | "not" | "has";
+  value: string;
+};
+
+export type JourneyField = {
+  id: string;
+  source?: JourneySource;
+  key: string;
+  keyLocked: boolean;
+  label: string;
+  type: JourneyFieldType;
+  required: boolean;
+  help: string;
+  placeholder: string;
+  options: string[];
+  width: "half" | "full";
+  when: JourneyCondition | null;
+  accept: string;
+  maxMb: number;
+  min: string;
+  max: string;
+};
+
+export type JourneySection = {
+  id: string;
+  title: string;
+  repeat: { one: string; add: string; min: number } | null;
+  fields: JourneyField[];
+};
+
+export type JourneyOwner = "family" | "admissions" | "auto";
+
+export type JourneyStep = {
+  id: string;
+  stage: string;
+  title: string;
+  desc: string;
+  action: string;
+  cta: string;
+  owner: JourneyOwner;
+  details: string[];
+  ready: string[];
+  sections: JourneySection[];
+  enabled: boolean;
+  skippable: boolean;
+  requires: string[];
+  handledBy: string[];
+  lock?: boolean;
+};
+
+export type JourneyDefinition = {
+  stages: { id: string; label: string }[];
+  steps: JourneyStep[];
+};
+
+export type JourneyType = {
+  name: string;
+  template: string;
+  draft: JourneyDefinition | null;
+  draft_updated_at: string | null;
+  published: { number: number; published_at: string } | null;
+  unpublished_changes: boolean;
+};
+
+export type JourneyInput = Pick<JourneyType, "name" | "template"> & {
+  draft: JourneyDefinition;
+};

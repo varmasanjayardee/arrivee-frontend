@@ -52,7 +52,9 @@ function DrawerContent({
       <SheetHeader className="flex-row flex-wrap items-center gap-3 p-0 pr-8">
         <UserAvatar name={name} photoUrl={null} className="size-12 text-base" />
         <div className="min-w-0 flex-1">
-          <SheetTitle className="text-xl font-semibold">{name}</SheetTitle>
+          <SheetTitle className="text-2xl font-bold tracking-tight">
+            {name}
+          </SheetTitle>
           <SheetDescription>
             {joinText(
               getFamilyName(family),

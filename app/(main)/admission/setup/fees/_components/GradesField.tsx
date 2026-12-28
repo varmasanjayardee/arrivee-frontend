@@ -19,7 +19,7 @@ export default function GradesField({
 
   return (
     <fieldset>
-      <legend className="font-medium">Grades</legend>
+      <legend className="text-[0.8125rem] font-semibold">Grades</legend>
       <p className="mt-1 mb-2 text-muted-foreground">
         With none ticked, the plan covers every grade that has no plan of its
         own.

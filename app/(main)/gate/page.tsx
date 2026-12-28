@@ -1,3 +1,5 @@
+import GateHome from "@/app/(main)/gate/_components/GateHome";
+
 export default function GatePage() {
-  return <h1 className="text-2xl font-semibold">Today</h1>;
+  return <GateHome />;
 }

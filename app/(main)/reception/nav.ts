@@ -17,7 +17,7 @@ export const receptionNav: NavGroup[] = [
   {
     title: "Today",
     items: [
-      { title: "Today", url: "/reception", icon: House },
+      { title: "Home", url: "/reception", icon: House },
       { title: "Approvals", url: "/reception/approvals", icon: CircleCheck },
       { title: "On campus now", url: "/reception/on-campus", icon: Users },
       { title: "Close the day", url: "/reception/close-day", icon: Clock },
@@ -41,3 +41,14 @@ export const receptionNav: NavGroup[] = [
     ],
   },
 ];
+
+export function getReceptionNavWithCounts(pending?: number, onCampus?: number) {
+  const counts: Record<string, number | undefined> = {
+    "/reception/approvals": pending,
+    "/reception/on-campus": onCampus,
+  };
+  return receptionNav.map((group) => ({
+    ...group,
+    items: group.items.map((item) => ({ ...item, count: counts[item.url] })),
+  }));
+}

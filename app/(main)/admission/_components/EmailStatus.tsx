@@ -4,6 +4,11 @@ import { formatDateTime } from "./format";
 
 const MAX_ATTEMPTS = 6;
 
+export const MESSAGE_CHANNELS = [
+  { value: "emails", label: "Emails" },
+  { value: "whatsapp", label: "WhatsApp" },
+];
+
 export const EMAIL_STATUSES = [
   { value: "sent", label: "Sent", variant: "success" },
   { value: "failed", label: "Failed", variant: "destructive" },

@@ -15,6 +15,7 @@ export const columns: DataTableColumn<LeadFamilyType>[] = [
   {
     id: "family",
     header: "Family",
+    accessorFn: ({ name, email, phone }) => `${name} ${email} ${phone}`,
     cell: ({ row: { original: family } }) => (
       <FamilyLink
         familyId={family.id}
@@ -44,7 +45,11 @@ export const columns: DataTableColumn<LeadFamilyType>[] = [
     id: "counsellor",
     header: "Counsellor",
     cell: ({ row }) =>
-      row.original.lead.counsellor_name || (
+      row.original.lead.counsellor_name ? (
+        <span className="text-sm font-semibold">
+          {row.original.lead.counsellor_name}
+        </span>
+      ) : (
         <Badge variant="warning">Unassigned</Badge>
       ),
   },

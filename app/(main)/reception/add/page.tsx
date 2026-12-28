@@ -1,3 +1,5 @@
+import AddVisitor from "@/app/(main)/gate/_components/AddVisitor";
+
 export default function ReceptionAddPage() {
-  return <h1 className="text-2xl font-semibold">Add a visitor</h1>;
+  return <AddVisitor />;
 }

@@ -33,7 +33,7 @@ export default function SecurityOption({
         <Icon className="size-5" />
       </span>
       <span>
-        <span className="block text-base font-semibold">{title}</span>
+        <span className="block text-[0.9375rem] font-semibold">{title}</span>
         <span className="block text-sm text-muted-foreground">
           {description}
         </span>

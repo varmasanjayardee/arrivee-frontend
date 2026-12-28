@@ -14,7 +14,7 @@ export default function Visits({
           className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
         >
           <div>
-            <p className="font-medium">{formatDateTime(expected_at)}</p>
+            <p className="font-semibold">{formatDateTime(expected_at)}</p>
             <p className="text-xs text-muted-foreground">
               {gate || "Any gate"}, pass {pass_code}
             </p>

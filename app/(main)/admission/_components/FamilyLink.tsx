@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import UserAvatar from "@/app/(main)/_components/UserAvatar";
 import { useCampusHref } from "@/hooks/use-campus";
@@ -11,7 +12,7 @@ export default function FamilyLink({
   familyId: number;
   childId?: number | null;
   name: string;
-  description: string;
+  description: ReactNode;
 }) {
   const getHref = useCampusHref();
 
@@ -25,7 +26,7 @@ export default function FamilyLink({
     >
       <UserAvatar name={name} photoUrl={null} />
       <span className="min-w-0">
-        <span className="block truncate font-medium group-hover/family:underline group-focus-visible/family:underline">
+        <span className="block truncate text-sm font-semibold group-hover/family:underline group-focus-visible/family:underline">
           {name}
         </span>
         <span className="block truncate text-xs text-muted-foreground">

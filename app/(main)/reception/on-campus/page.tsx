@@ -1,3 +1,5 @@
+import OnCampus from "@/app/(main)/reception/_components/OnCampus";
+
 export default function ReceptionOnCampusPage() {
-  return <h1 className="text-2xl font-semibold">On campus now</h1>;
+  return <OnCampus />;
 }

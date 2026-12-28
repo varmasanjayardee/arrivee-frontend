@@ -11,7 +11,7 @@ export const columns: DataTableColumn<GradeType>[] = [
     header: "Grade",
     cell: ({ row: { original: grade } }) => (
       <div className="max-w-60">
-        <p className="truncate font-medium" title={grade.name}>
+        <p className="truncate text-sm font-semibold" title={grade.name}>
           {grade.name}
         </p>
         {grade.label && grade.label !== grade.name && (

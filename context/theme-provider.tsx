@@ -11,15 +11,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!auth || !preferences) return;
-    const look = { ...preferences, desk: auth.user.desk };
-    localStorage.setItem(LOOK_STORAGE_KEY, JSON.stringify(look));
-    return followLook(look);
+    localStorage.setItem(LOOK_STORAGE_KEY, JSON.stringify(preferences));
+    return followLook(preferences);
   }, [auth, preferences]);
 
   // The sign-in page always uses the default look.
   useEffect(
     () => () => {
-      applyLook({ theme: "light", accent: "", desk: null });
+      applyLook({ theme: "light", accent: "" });
       localStorage.removeItem(LOOK_STORAGE_KEY);
     },
     [],

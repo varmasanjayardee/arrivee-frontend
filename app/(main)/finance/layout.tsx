@@ -1,8 +1,19 @@
 "use client";
 
+import { useFinanceSummary } from "@/hooks/use-finance-summary";
 import DashboardLayout from "../_components/DashboardLayout";
 import RoleGuard from "../_components/RoleGuard";
-import { financeNav } from "./nav";
+import { getFinanceNavWithCounts } from "./nav";
+
+function FinanceDashboard({ children }: { children: React.ReactNode }) {
+  const { data } = useFinanceSummary();
+
+  return (
+    <DashboardLayout nav={getFinanceNavWithCounts(data)}>
+      {children}
+    </DashboardLayout>
+  );
+}
 
 export default function FinanceLayout({
   children,
@@ -11,7 +22,7 @@ export default function FinanceLayout({
 }) {
   return (
     <RoleGuard desks={["finance"]}>
-      <DashboardLayout nav={financeNav}>{children}</DashboardLayout>
+      <FinanceDashboard>{children}</FinanceDashboard>
     </RoleGuard>
   );
 }

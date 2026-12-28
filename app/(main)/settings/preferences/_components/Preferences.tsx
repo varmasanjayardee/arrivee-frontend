@@ -39,7 +39,6 @@ export default function Preferences() {
     onSuccess: (_, preferences) =>
       queryClient.setQueryData(["preferences"], preferences),
   });
-  const desk = auth?.user.desk ?? null;
   const current = draft ?? saved;
   const isChanged =
     current?.theme !== saved?.theme || current?.accent !== saved?.accent;
@@ -47,15 +46,15 @@ export default function Preferences() {
   // Show the choice on the whole app at once, and put the saved look back on leaving.
   useEffect(() => {
     if (!draft) return;
-    const stopFollowing = followLook({ ...draft, desk });
+    const stopFollowing = followLook(draft);
     return () => {
       stopFollowing();
       const preferences = queryClient.getQueryData<PreferencesType>([
         "preferences",
       ]);
-      if (preferences) applyLook({ ...preferences, desk });
+      if (preferences) applyLook(preferences);
     };
-  }, [draft, desk, queryClient]);
+  }, [draft, queryClient]);
 
   // Next.js keeps a page's state after you leave it, so drop the unsaved choice.
   useEffect(() => () => setDraft(undefined), []);
@@ -91,7 +90,7 @@ export default function Preferences() {
         <div className="grid items-start gap-6 lg:grid-cols-12">
           <div className="flex flex-col gap-8 rounded-xl border bg-card p-6 lg:col-span-5">
             <fieldset disabled={save.isPending}>
-              <legend className="font-semibold">Appearance</legend>
+              <legend className="card-label">Appearance</legend>
               <p className="mt-1 text-sm text-muted-foreground">
                 Light, dark, or whatever your device is set to.
               </p>
@@ -121,10 +120,9 @@ export default function Preferences() {
               </div>
             </fieldset>
             <fieldset disabled={save.isPending}>
-              <legend className="font-semibold">Accent colour</legend>
+              <legend className="card-label">Accent colour</legend>
               <p className="mt-1 text-sm text-muted-foreground">
-                Colours the buttons and what&apos;s selected. Arrivee is your
-                dashboard&apos;s own colour.
+                Colours the buttons, the side menu and what&apos;s selected.
               </p>
               <div className="mt-4 grid grid-cols-4 gap-3 sm:grid-cols-7 lg:grid-cols-4">
                 {ACCENTS.map(({ value, label }) => (
@@ -140,8 +138,7 @@ export default function Preferences() {
                       onChange={() => handleChange({ accent: value })}
                     />
                     <span
-                      data-accent={value || undefined}
-                      data-desk={value ? undefined : desk}
+                      data-accent={value}
                       className="flex size-11 items-center justify-center rounded-full border bg-(--accent-strong) text-white ring-offset-2 ring-offset-card transition-shadow group-hover:ring-2 group-hover:ring-border group-has-checked:ring-2 group-has-checked:ring-highlight"
                     >
                       <Check className="hidden size-5 group-has-checked:block" />

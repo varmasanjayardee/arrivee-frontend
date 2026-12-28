@@ -14,7 +14,9 @@ export const getPaymentSchema = (payment: PaymentType, hasKey: boolean) =>
         .string()
         .transform((value) => value.replace(/\s/g, ""))
         .pipe(
-          z.string().regex(/^(\d{9,18})?$/, "An account number is 9 to 18 digits"),
+          z
+            .string()
+            .regex(/^(\d{9,18})?$/, "An account number is 9 to 18 digits"),
         ),
       confirm_account_number: z
         .string()

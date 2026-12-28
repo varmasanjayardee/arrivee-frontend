@@ -3,6 +3,9 @@ import { z } from "zod";
 export const text = (max: number) =>
   z.string().trim().max(max, `Use ${max} characters or fewer`);
 
+export const required = (max: number, message: string) =>
+  text(max).min(1, message);
+
 export const optionalEmail = z
   .string()
   .trim()

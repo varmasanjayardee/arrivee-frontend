@@ -1,3 +1,5 @@
+import Enquiry from "@/app/(main)/reception/_components/Enquiry";
+
 export default function ReceptionEnquiryPage() {
-  return <h1 className="text-2xl font-semibold">Admission enquiry</h1>;
+  return <Enquiry />;
 }

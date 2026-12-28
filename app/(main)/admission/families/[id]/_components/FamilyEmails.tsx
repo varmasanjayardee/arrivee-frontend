@@ -1,8 +1,14 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import FormLoader from "@/app/(main)/_components/FormLoader";
+import SegmentedControl from "@/app/(main)/_components/SegmentedControl";
 import { familyEmailsQueryFn } from "@/lib/api";
+import type { MessageChannel } from "@/lib/types";
 import EmailSheet from "../../../_components/EmailSheet";
-import EmailStatus, { getEmailTime } from "../../../_components/EmailStatus";
+import EmailStatus, {
+  getEmailTime,
+  MESSAGE_CHANNELS,
+} from "../../../_components/EmailStatus";
 import Section from "../../../_components/Section";
 import SendEmailButton from "./SendEmailButton";
 
@@ -13,9 +19,10 @@ export default function FamilyEmails({
   familyId: number;
   childId: number;
 }) {
+  const [channel, setChannel] = useState<MessageChannel>("emails");
   const query = useQuery({
-    queryKey: ["admissions", "family-emails", familyId],
-    queryFn: () => familyEmailsQueryFn(familyId),
+    queryKey: ["admissions", "family-emails", channel, familyId],
+    queryFn: () => familyEmailsQueryFn(channel, familyId),
     select: (emails) =>
       emails.filter(
         ({ application }) => !application || application === childId,
@@ -25,15 +32,28 @@ export default function FamilyEmails({
 
   return (
     <Section
-      title="Emails"
-      action={<SendEmailButton familyId={familyId} childId={childId} />}
+      title="Messages"
+      action={
+        <SendEmailButton
+          key={channel}
+          channel={channel}
+          familyId={familyId}
+          childId={childId}
+        />
+      }
     >
+      <SegmentedControl
+        label="Emails or WhatsApp"
+        options={MESSAGE_CHANNELS}
+        value={channel}
+        onChange={(value) => setChannel(value as MessageChannel)}
+      />
       <FormLoader query={query}>
         {(emails) => (
           <>
             {emails.length === 0 && (
               <p className="text-muted-foreground">
-                No emails yet. They go out as the family moves through the
+                Nothing yet. Messages go out as the family moves through the
                 journey.
               </p>
             )}

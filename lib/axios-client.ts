@@ -24,7 +24,8 @@ function getMessage(body?: ErrorBody) {
 const API = axios.create({
   baseURL: "/backend",
   withCredentials: true,
-  timeout: 10000,
+  // The server finishes a save even after the browser stops waiting for it.
+  timeout: 60000,
 });
 
 API.interceptors.response.use(
@@ -38,7 +39,11 @@ API.interceptors.response.use(
   (error: AxiosError<ErrorBody>) => {
     if (!error.response) {
       return Promise.reject(
-        new Error("Can't reach the server. Check your connection."),
+        new Error(
+          error.code === "ECONNABORTED"
+            ? "The server is taking too long. Reload to check if it was saved before you try again."
+            : "Can't reach the server. Check your connection.",
+        ),
       );
     }
     if (

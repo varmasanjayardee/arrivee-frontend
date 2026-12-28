@@ -110,7 +110,7 @@ export default function PaymentForm({
         onSubmit={handleSubmit}
         className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4"
       >
-        <h3 className="font-medium">Online payment</h3>
+        <h3 className="text-[0.9375rem] font-bold">Online payment</h3>
         <SwitchField
           name="is_online"
           label="Pay online"
@@ -153,7 +153,9 @@ export default function PaymentForm({
             : "A saved key is never shown again."}
         </p>
 
-        <h3 className="border-t pt-4 font-medium">Bank account</h3>
+        <h3 className="border-t pt-4 text-[0.9375rem] font-bold">
+          Bank account
+        </h3>
         <p className="text-muted-foreground">
           For bank transfers. Fill in all of it, or leave it empty.
         </p>
@@ -178,7 +180,9 @@ export default function PaymentForm({
           {renderField("invoice_bank_branch", "Branch (optional)")}
         </div>
 
-        <h3 className="border-t pt-4 font-medium">Shown to families</h3>
+        <h3 className="border-t pt-4 text-[0.9375rem] font-bold">
+          Shown to families
+        </h3>
         {renderField("invoice_payment_note", "Payment note (optional)", {
           isLong: true,
         })}
@@ -187,7 +191,7 @@ export default function PaymentForm({
           onChange={setPolicy}
         />
 
-        <h3 className="border-t pt-4 font-medium">Receipt</h3>
+        <h3 className="border-t pt-4 text-[0.9375rem] font-bold">Receipt</h3>
         <div className="grid grid-cols-2 gap-3">
           {renderField("invoice_title", "Title")}
           {renderField("invoice_receipt_prefix", "Number prefix (optional)")}

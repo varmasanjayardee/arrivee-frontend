@@ -9,7 +9,7 @@ export default function ProfileDetails({
 }) {
   return (
     <section className="rounded-xl border bg-card p-5">
-      <h2 className="font-semibold">{title}</h2>
+      <h2 className="card-label">{title}</h2>
       {description && (
         <p className="mt-1 text-sm text-muted-foreground">{description}</p>
       )}
@@ -18,7 +18,7 @@ export default function ProfileDetails({
           <div key={label} className="flex justify-between gap-4">
             <dt className="shrink-0 text-muted-foreground">{label}</dt>
             <dd
-              className={`min-w-0 text-right wrap-anywhere ${value ? "font-semibold" : "text-muted-foreground"}`}
+              className={`min-w-0 text-right wrap-anywhere ${value ? "text-sm font-semibold" : "text-muted-foreground"}`}
             >
               {value || "Not set"}
             </dd>

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { UseQueryResult } from "@tanstack/react-query";
+import PageHeader from "./PageHeader";
 import QueryContent from "./QueryContent";
 
 export default function ListPage<TData>({
@@ -19,17 +20,7 @@ export default function ListPage<TData>({
 }) {
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold">{title}</h1>
-          {description && (
-            <p className="mt-1 max-w-prose text-sm text-muted-foreground">
-              {description}
-            </p>
-          )}
-        </div>
-        {action}
-      </div>
+      <PageHeader title={title} description={description} action={action} />
       <QueryContent query={query} skeleton={skeleton}>
         {children}
       </QueryContent>

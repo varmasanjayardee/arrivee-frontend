@@ -23,6 +23,9 @@ const isEmpty = (value: unknown) =>
   value === "" ||
   (Array.isArray(value) && value.length === 0);
 
+// A required switch counts only when it is on.
+export const isMissing = (value: unknown) => isEmpty(value) || value === false;
+
 export const isFormStep = ({ id }: JourneyStep) => id === FORM_STEP;
 
 export const getSteps = ({ journey }: ApplicationDetailType) =>
@@ -50,7 +53,7 @@ export function getStepState(
 }
 
 // The same rules as shown() in keyed-backend's arrivee/serializers.py.
-function isShown({ when }: JourneyField, answers: Answers) {
+export function isShown({ when }: JourneyField, answers: Answers) {
   if (!when?.field) return true;
   const value = answers[when.field];
   switch (when.op) {
@@ -99,7 +102,7 @@ export function getAnswerText(
 export function countMissing(section: JourneySection, answers: Answers) {
   const count = (values: Answers) =>
     getQuestions(section, values).filter(
-      ({ key, required }) => required && isEmpty(values[key]),
+      ({ key, required }) => required && isMissing(values[key]),
     ).length;
   if (!section.repeat) return count(answers);
   const rows = getRows(section, answers);
@@ -122,7 +125,9 @@ export const isFeePaid = (application: ApplicationDetailType, source: string) =>
 
 export const hasVisit = (step: JourneyStep) =>
   step.id === VISIT_STEP ||
-  step.sections.some(({ fields }) => fields.some(({ type }) => type === "slot"));
+  step.sections.some(({ fields }) =>
+    fields.some(({ type }) => type === "slot"),
+  );
 
 export const isWaitingForReview = (
   { documents, payments }: ApplicationDetailType,

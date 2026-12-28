@@ -1,5 +1,12 @@
 import type { BrandType } from "@/lib/types";
 
+// The family portal's own look when a school leaves these blank.
+export const PORTAL = {
+  primary: "#20496A",
+  accent: "#9E292B",
+  paper: "#EEEEEE",
+};
+
 export const BLANK_BRAND: BrandType = {
   logo: "",
   logo_key: "",

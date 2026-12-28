@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Check, ChevronDown, LockKeyhole, School } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { BrandType } from "@/lib/types";
-import { getTextColor, isColor } from "./brand";
+import { getTextColor, isColor, PORTAL } from "./brand";
 
 const inter = Inter({ subsets: ["latin"], preload: false });
 const nunito = Nunito({ subsets: ["latin"], preload: false });
@@ -21,9 +21,6 @@ const FONT_CLASSES: Record<string, string> = {
   poppins: poppins.className,
   lora: lora.className,
 };
-
-// The family portal's own look when a school leaves these blank.
-const PORTAL = { primary: "#20496A", accent: "#9E292B", paper: "#EEEEEE" };
 
 const PAGES = [
   { value: "apply", label: "Start an application" },
@@ -82,9 +79,7 @@ export default function BrandPreview({
   return (
     <figure className="overflow-hidden rounded-xl border bg-card">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3">
-        <figcaption className="text-sm font-semibold">
-          What families see
-        </figcaption>
+        <figcaption className="card-label">What families see</figcaption>
         <div role="group" aria-label="Page to preview" className="flex gap-1">
           {PAGES.map(({ value, label }) => (
             <Button
@@ -100,7 +95,10 @@ export default function BrandPreview({
           ))}
         </div>
       </div>
-      <div inert className={`@container ${FONT_CLASSES[brand.font || "inter"]}`}>
+      <div
+        inert
+        className={`@container ${FONT_CLASSES[brand.font || "inter"]}`}
+      >
         <div className="grid @2xl:grid-cols-2">
           <div
             className="flex flex-col gap-4 p-6"

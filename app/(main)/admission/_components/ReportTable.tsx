@@ -29,7 +29,10 @@ export default function ReportTable({
       <TableHeader>
         <TableRow>
           {head.map((cell, index) => (
-            <TableHead key={index} className={cn(index > 0 && !isText && "text-right")}>
+            <TableHead
+              key={index}
+              className={cn(index > 0 && !isText && "text-right")}
+            >
               {cell}
             </TableHead>
           ))}
@@ -39,13 +42,14 @@ export default function ReportTable({
         {rows.map((row) => (
           <TableRow
             key={row.key}
-            className={cn(row.isHeading && "bg-muted/60 font-semibold")}
+            className={cn(row.isHeading && "bg-muted/60 text-sm font-semibold")}
           >
             {row.cells.map((cell, index) => (
               <TableCell
                 key={index}
                 className={cn(
                   "tabular-nums",
+                  index === 0 && "text-sm font-semibold",
                   index > 0 && !isText && "text-right",
                   cell === 0 && "text-muted-foreground",
                 )}

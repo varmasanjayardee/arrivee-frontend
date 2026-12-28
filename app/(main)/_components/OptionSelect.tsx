@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   Select,
   SelectContent,
@@ -33,10 +34,13 @@ export default function OptionSelect({
   onChange?: (value: string) => void;
   onOpenChange?: (isOpen: boolean) => void;
 }) {
+  // A save refreshes the form's data while its drawer closes; the picked value stays as it is.
+  const [initialValue] = useState(defaultValue);
+
   return (
     <Select
       name={name}
-      defaultValue={defaultValue}
+      defaultValue={initialValue}
       onOpenChange={onOpenChange}
       onValueChange={(value) => onChange?.(value ?? "")}
     >

@@ -39,7 +39,7 @@ export default function FeePolicyInput({
 
   return (
     <div className="relative flex flex-col gap-2">
-      <p className="font-medium">Fee policy (optional)</p>
+      <p className="font-semibold">Fee policy (optional)</p>
       {file.url && (
         <a
           href={file.url}

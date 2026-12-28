@@ -30,7 +30,7 @@ export default function SettingsDialog({
         <DialogHeader className="flex-row items-center gap-3 border-b px-6 py-5 pr-12">
           <IconTile icon={icon} />
           <div>
-            <DialogTitle className="text-lg leading-tight font-semibold">
+            <DialogTitle className="text-lg font-bold tracking-tight">
               {title}
             </DialogTitle>
             <DialogDescription>{description}</DialogDescription>

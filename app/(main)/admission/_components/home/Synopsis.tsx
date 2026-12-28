@@ -75,8 +75,8 @@ export default function Synopsis({
       <dl className="grid flex-1 grid-cols-2 gap-3">
         {items.map(({ label, value, description }) => (
           <div key={label} className="rounded-lg bg-secondary p-4">
-            <dt className="text-xs text-muted-foreground">{label}</dt>
-            <dd className="mt-1 text-2xl font-semibold tabular-nums">
+            <dt className="card-label">{label}</dt>
+            <dd className="mt-1 text-2xl font-bold tracking-tight md:text-3xl tabular-nums">
               {value}
             </dd>
             <dd className="mt-1 text-xs text-muted-foreground">

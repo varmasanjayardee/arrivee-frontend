@@ -7,12 +7,14 @@ export default function FormFooter({
   error,
   isPending,
   label = "Save",
+  pendingLabel = "Saving...",
   children,
 }: {
   formId: string;
   error: Error | null;
   isPending: boolean;
   label?: string;
+  pendingLabel?: string;
   children?: ReactNode;
 }) {
   return (
@@ -23,7 +25,7 @@ export default function FormFooter({
         </p>
       )}
       <Button type="submit" form={formId} disabled={isPending}>
-        {isPending ? "Saving..." : label}
+        {isPending ? pendingLabel : label}
       </Button>
       {children}
     </SheetFooter>

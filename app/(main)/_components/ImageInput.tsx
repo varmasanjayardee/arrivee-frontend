@@ -57,7 +57,7 @@ export default function ImageInput({
 
   return (
     <div className="relative flex flex-col gap-2">
-      <p className="font-medium">{label}</p>
+      <p className="font-semibold">{label}</p>
       <div className="flex items-center gap-3">
         <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-muted text-muted-foreground">
           {preview ? (

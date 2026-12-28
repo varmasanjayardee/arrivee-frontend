@@ -54,7 +54,7 @@ export default function StepPanel({
     <div className="flex flex-col gap-4 border-t px-6 py-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="font-semibold">
+          <h3 className="text-[0.9375rem] font-bold">
             Step {number} · {step.title}
           </h3>
           <p className="text-muted-foreground">
@@ -125,7 +125,7 @@ export default function StepPanel({
       ) : (
         sections.map((section) => (
           <div key={section.id} className="rounded-lg bg-secondary/60 p-4">
-            <h4 className="mb-3 font-semibold">{section.title}</h4>
+            <h4 className="mb-3 text-[0.9375rem] font-bold">{section.title}</h4>
             <SectionAnswers
               application={application}
               section={section}

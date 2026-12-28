@@ -1,3 +1,5 @@
+import DeskAnalytics from "@/app/(main)/reception/_components/DeskAnalytics";
+
 export default function ReceptionAnalyticsPage() {
-  return <h1 className="text-2xl font-semibold">Analytics</h1>;
+  return <DeskAnalytics />;
 }

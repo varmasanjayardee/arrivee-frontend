@@ -50,7 +50,7 @@ export default function FamilyHeader({
         <UserAvatar name={name} photoUrl={null} className="size-12 text-base" />
         <div className="min-w-48 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-semibold">{name}</h1>
+            <h1 className="text-2xl font-bold tracking-tight">{name}</h1>
             {child && <ApplicationStatus application={child} />}
           </div>
           <p className="mt-1 text-muted-foreground">

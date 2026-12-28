@@ -43,7 +43,7 @@ export default function Profile() {
       {!data && !error && <CardsSkeleton count={2} />}
       {data && (
         <div className="grid items-start gap-6 lg:grid-cols-3">
-          <div className="rounded-xl border bg-card lg:col-span-2">
+          <div className="min-w-0 rounded-xl border bg-card lg:col-span-2">
             <div className="flex items-center gap-4 border-b p-6">
               <UserAvatar
                 name={data.name || data.email}
@@ -51,7 +51,7 @@ export default function Profile() {
                 className="size-16 text-xl"
               />
               <div className="min-w-0">
-                <h2 className="truncate text-xl font-bold">
+                <h2 className="truncate text-2xl font-bold tracking-tight">
                   {[data.personal.salutation, data.name || data.email]
                     .filter(Boolean)
                     .join(" ")}

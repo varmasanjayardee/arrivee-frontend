@@ -27,7 +27,7 @@ export default function PortalAddress({
   return (
     <section className="flex flex-col gap-4 rounded-xl border bg-card p-6 text-sm">
       <div>
-        <h2 className="text-base font-semibold">Portal address</h2>
+        <h2 className="card-label">Portal address</h2>
         <p className="mt-1 text-muted-foreground">
           Where families sign in and apply. Share this link on your website and
           in your messages.
@@ -38,7 +38,7 @@ export default function PortalAddress({
           href={saved.portal_url}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-w-0 items-center gap-1 font-medium underline underline-offset-4"
+          className="inline-flex min-w-0 items-center gap-1 font-semibold underline underline-offset-4"
         >
           <span className="truncate">
             {saved.portal_url.replace(/^https?:\/\//, "")}

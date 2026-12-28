@@ -5,7 +5,7 @@ import OptionSelect from "@/app/(main)/_components/OptionSelect";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import type { BrandType, Choice } from "@/lib/types";
-import { isColor } from "./brand";
+import ColorField from "../../_components/ColorField";
 import type { BrandErrors } from "./schema";
 import type { BrandImage } from "./use-brand-draft";
 
@@ -80,35 +80,21 @@ export default function BrandFields({
   }
 
   function renderColor(name: "primary" | "accent", label: string) {
-    const color = [brand[name], school?.[name] ?? ""].find(isColor);
     return (
-      <FormField
-        id={`${formId}-${name}`}
+      <ColorField
+        {...getFieldProps(name, "#1F6FEB")}
         label={label}
+        fallback={school?.[name]}
         error={errors[name]?.[0]}
-      >
-        <div className="flex gap-2">
-          <input
-            type="color"
-            aria-label={`${label} picker`}
-            className="h-9 w-12 shrink-0 cursor-pointer rounded-lg border bg-transparent p-1"
-            value={color ?? "#808080"}
-            onChange={(event) => onChange({ [name]: event.target.value })}
-          />
-          <Input
-            {...getFieldProps(name, "#1F6FEB")}
-            spellCheck={false}
-            onChange={(event) => onChange({ [name]: event.target.value })}
-          />
-        </div>
-      </FormField>
+        onChange={(color) => onChange({ [name]: color })}
+      />
     );
   }
 
   return (
     <div className="flex flex-col gap-6 text-sm">
       <section className="flex flex-col gap-4">
-        <h3 className="text-base font-semibold">Look</h3>
+        <h3 className="card-label">Look</h3>
         <div className="grid gap-4 sm:grid-cols-2">
           <ImageInput
             id={`${formId}-logo`}
@@ -151,7 +137,7 @@ export default function BrandFields({
         </FormField>
       </section>
       <section className="flex flex-col gap-4 border-t pt-6">
-        <h3 className="text-base font-semibold">Login page</h3>
+        <h3 className="card-label">Login page</h3>
         {renderInput("login_title", "Heading", "Apply to Green Valley School")}
         <FormField
           id={`${formId}-login_intro`}
@@ -188,7 +174,7 @@ export default function BrandFields({
         </FormField>
       </section>
       <section className="flex flex-col gap-4 border-t pt-6">
-        <h3 className="text-base font-semibold">Contact and footer</h3>
+        <h3 className="card-label">Contact and footer</h3>
         <div className="grid gap-4 sm:grid-cols-2">
           {renderInput("help_phone", "Help line", "1800 102 7333", "tel")}
           {renderInput(

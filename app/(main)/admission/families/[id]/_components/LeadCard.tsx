@@ -56,7 +56,8 @@ export default function LeadCard({
 
   const isAdmin = auth?.user.desk === "admin";
   const isDropped = lead.status === "dropped";
-  const isOpen = !isDropped && lead.status !== "joined";
+  const isJoined = lead.status === "joined";
+  const isOpen = !isDropped && !isJoined;
   const isLocked = !lead.can_work;
   const error = reopen.error ?? take.error;
 
@@ -76,7 +77,7 @@ export default function LeadCard({
               Reopen the lead
             </Button>
           )}
-          {!isAdmin && !lead.counsellor && (
+          {!isAdmin && !isJoined && !lead.counsellor && (
             <Button
               variant="outline"
               disabled={take.isPending}
@@ -85,11 +86,13 @@ export default function LeadCard({
               Take this lead
             </Button>
           )}
-          {!isDropped && (
-            <LeadSheetButton sheet="call" family={family} disabled={isLocked} />
-          )}
           {isOpen && (
             <>
+              <LeadSheetButton
+                sheet="call"
+                family={family}
+                disabled={isLocked}
+              />
               <LeadSheetButton
                 sheet="later"
                 family={family}
@@ -104,7 +107,7 @@ export default function LeadCard({
               />
             </>
           )}
-          {isAdmin && (
+          {isAdmin && !isJoined && (
             <LeadSheetButton
               sheet="assign"
               family={family}
@@ -119,7 +122,7 @@ export default function LeadCard({
           {error.message}
         </p>
       )}
-      {isLocked && (
+      {isLocked && !isJoined && (
         <p className="text-muted-foreground">
           View only: this is {lead.counsellor_name}&apos;s lead. Ask your admin
           to reassign it to you.

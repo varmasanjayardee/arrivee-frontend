@@ -131,14 +131,15 @@ export const hasVisit = (step: JourneyStep) =>
 
 export const isWaitingForReview = (
   { documents, payments }: ApplicationDetailType,
-  stepId: string,
+  step: JourneyStep,
 ) =>
-  documents.some(
-    ({ step_id, status }) => step_id === stepId && status === "submitted",
-  ) ||
-  payments.some(
-    ({ step_id, status }) => step_id === stepId && status === "pending",
-  );
+  getFeeSource(step)
+    ? payments.some(
+        ({ step_id, status }) => step_id === step.id && status === "pending",
+      )
+    : documents.some(
+        ({ step_id, status }) => step_id === step.id && status === "submitted",
+      );
 
 export function getStepSummary(
   application: ApplicationDetailType,

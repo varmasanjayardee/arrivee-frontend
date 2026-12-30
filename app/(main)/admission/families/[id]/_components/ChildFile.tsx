@@ -10,7 +10,7 @@ import Journey from "./Journey";
 import Notes from "./Notes";
 import PaymentHistory from "./PaymentHistory";
 import Visits from "./Visits";
-import { getSteps } from "./steps";
+import { getFeeSource, getSteps } from "./steps";
 
 export default function ChildFile({
   application,
@@ -21,9 +21,13 @@ export default function ChildFile({
 }) {
   const [tab, setTab] = useState("overview");
   const { documents, visits } = application;
-  const toCheck = documents.filter(({ status }) => status === "submitted");
   const documentSteps = getSteps(application).filter(({ id }) =>
     documents.some(({ step_id }) => step_id === id),
+  );
+  const feeSteps = documentSteps.filter(getFeeSource).map(({ id }) => id);
+  const toCheck = documents.filter(
+    ({ step_id, status }) =>
+      status === "submitted" && !feeSteps.includes(step_id),
   );
 
   return (
@@ -82,8 +86,20 @@ export default function ChildFile({
             </Section>
           )}
           {documentSteps.map(({ id, title }) => (
-            <Section key={id} title={title}>
-              <Documents application={application} stepId={id} />
+            <Section
+              key={id}
+              title={title}
+              description={
+                feeSteps.includes(id)
+                  ? "Checked with the payment, on the fee step above."
+                  : undefined
+              }
+            >
+              <Documents
+                application={application}
+                stepId={id}
+                isFee={feeSteps.includes(id)}
+              />
             </Section>
           ))}
         </>

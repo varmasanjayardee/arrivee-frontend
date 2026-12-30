@@ -37,6 +37,8 @@ export default function LeadActions({ family }: { family: LeadFamilyType }) {
   const name = getFamilyName(family);
   const isAdmin = auth?.user.desk === "admin";
   const isDropped = lead.status === "dropped";
+  const isJoined = lead.status === "joined";
+  const isActive = !isDropped && !isJoined;
   const isLocked = !lead.can_work;
   const error = reopen.error ?? take.error;
   const { title, Form } = SHEETS[sheet];
@@ -68,7 +70,7 @@ export default function LeadActions({ family }: { family: LeadFamilyType }) {
               reassign it.
             </p>
           )}
-          {!isDropped && (
+          {isActive && (
             <DropdownMenuItem
               disabled={isLocked}
               onClick={() => openSheet("call")}
@@ -84,19 +86,19 @@ export default function LeadActions({ family }: { family: LeadFamilyType }) {
             <UserPlus />
             Add a child
           </DropdownMenuItem>
-          {isAdmin && (
+          {isAdmin && !isJoined && (
             <DropdownMenuItem onClick={() => openSheet("assign")}>
               <UserRoundCog />
               {lead.counsellor ? "Reassign" : "Assign"}
             </DropdownMenuItem>
           )}
-          {!isAdmin && !lead.counsellor && (
+          {!isAdmin && !isJoined && !lead.counsellor && (
             <DropdownMenuItem onClick={() => take.mutate()}>
               <Hand />
               Take this lead
             </DropdownMenuItem>
           )}
-          {!isDropped && lead.status !== "joined" && (
+          {isActive && (
             <DropdownMenuItem
               disabled={isLocked}
               onClick={() => openSheet("later")}
@@ -121,7 +123,7 @@ export default function LeadActions({ family }: { family: LeadFamilyType }) {
               Reopen the lead
             </DropdownMenuItem>
           )}
-          {!isDropped && lead.status !== "joined" && (
+          {isActive && (
             <DropdownMenuItem
               variant="destructive"
               disabled={isLocked}

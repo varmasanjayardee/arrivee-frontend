@@ -58,7 +58,7 @@ function StepButton({
         )}
       >
         {state === "done" ? <Check className="size-4" /> : index + 1}
-        {isWaitingForReview(application, step.id) && (
+        {isWaitingForReview(application, step) && (
           <span
             role="img"
             aria-label="Something to check"

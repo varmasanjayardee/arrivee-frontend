@@ -13,9 +13,12 @@ const STATUSES = {
 export default function Documents({
   application: { id: applicationId, documents },
   stepId,
+  isFee = false,
 }: {
   application: ApplicationDetailType;
   stepId: string;
+  // Fee receipts are checked with the payment, so here they are only files.
+  isFee?: boolean;
 }) {
   return (
     <ul className="flex flex-col divide-y empty:hidden">
@@ -36,28 +39,32 @@ export default function Documents({
                 <FileText className="size-4 shrink-0" />
                 <span className="truncate">{original_name || field_key}</span>
               </a>
-              <p className="text-xs text-muted-foreground">{reupload_note}</p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant={STATUSES[status].variant}>
-                {STATUSES[status].label}
-              </Badge>
-              {status !== "approved" && (
-                <ReviewActions
-                  rejectLabel="Ask again"
-                  noteLabel="What's wrong, so they know what to upload"
-                  canReject={status === "submitted"}
-                  mutationFn={({ isApproved, note }) =>
-                    reviewDocumentMutationFn(
-                      applicationId,
-                      id,
-                      isApproved ? "approve" : "reupload",
-                      note,
-                    )
-                  }
-                />
+              {!isFee && (
+                <p className="text-xs text-muted-foreground">{reupload_note}</p>
               )}
             </div>
+            {!isFee && (
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant={STATUSES[status].variant}>
+                  {STATUSES[status].label}
+                </Badge>
+                {status !== "approved" && (
+                  <ReviewActions
+                    rejectLabel="Ask again"
+                    noteLabel="What's wrong, so they know what to upload"
+                    canReject={status === "submitted"}
+                    mutationFn={({ isApproved, note }) =>
+                      reviewDocumentMutationFn(
+                        applicationId,
+                        id,
+                        isApproved ? "approve" : "reupload",
+                        note,
+                      )
+                    }
+                  />
+                )}
+              </div>
+            )}
           </li>
         ))}
     </ul>

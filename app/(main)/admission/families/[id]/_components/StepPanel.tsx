@@ -112,7 +112,7 @@ export default function StepPanel({
             : error.message}
         </p>
       )}
-      {progress?.note && (
+      {progress?.note && progress.status !== "done" && (
         <p className="rounded-lg bg-warning/10 px-4 py-3 text-warning">
           {progress.note}
         </p>
@@ -134,7 +134,9 @@ export default function StepPanel({
           </div>
         ))
       )}
-      {!isForm && <Documents application={application} stepId={step.id} />}
+      {!isForm && !feeSource && (
+        <Documents application={application} stepId={step.id} />
+      )}
       {feeSource && (
         <StepPayments
           application={application}

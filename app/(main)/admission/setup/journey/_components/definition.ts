@@ -282,6 +282,35 @@ export function placeStep(
   ];
 }
 
+// Adds a ready-made step in its usual place in the stage. It waits for, and is
+// waited for by, the usual steps, as long as they are on and in the right order.
+export function insertReadyStep(
+  draft: JourneyDefinition,
+  ready: JourneyStep[],
+  id: string,
+  stageId: string,
+) {
+  const step = findStep({ steps: ready }, id);
+  if (!step || findStep(draft, id)) return;
+  const rankOf = (stepId: string) => ready.findIndex((s) => s.id === stepId);
+  const inStage = draft.steps.filter(({ stage }) => stage === stageId);
+  const next = inStage.findIndex((s) => rankOf(s.id) > rankOf(id));
+  draft.steps.push({ ...structuredClone(step), stage: stageId });
+  placeStep(draft, id, stageId, next < 0 ? inStage.length : next);
+
+  const ordered = getOrderedSteps(draft);
+  const position = ordered.findIndex((s) => s.id === id);
+  const added = ordered[position];
+  added.requires = added.requires.filter((need) =>
+    ordered.slice(0, position).some((s) => s.id === need && s.enabled),
+  );
+  for (const later of ordered.slice(position + 1)) {
+    if (findStep({ steps: ready }, later.id)?.requires.includes(id)) {
+      later.requires = [...new Set([...later.requires, id])];
+    }
+  }
+}
+
 export function removeSteps(draft: JourneyDefinition, ids: string[]) {
   draft.steps = draft.steps.filter(({ id }) => !ids.includes(id));
   for (const step of draft.steps) {

@@ -825,6 +825,7 @@ const entranceTest: Template = {
               },
             }),
             createField("interview_rating", "Panel rating", "seg", {
+              help: "Seen by the admissions team only",
               options: ["Strong", "Good", "Needs a second look"],
             }),
             createField("interview_notes", "Panel notes", "textarea", {
@@ -947,6 +948,319 @@ export const TEMPLATES: Template[] = [
   quick,
   transfer,
 ];
+
+// Steps some schools add to the main ones. Files are only in family steps: the
+// admissions team can't upload into its own.
+function createExtraSteps(): JourneyStep[] {
+  return [
+    createStep({
+      id: "trial",
+      stage: "visit",
+      title: "Trial day",
+      owner: "admissions",
+      skippable: true,
+      requires: ["form"],
+      desc: "Your child spends some time in a class before the school decides",
+      action: "Your child's trial day",
+      cta: "Save trial day",
+      details: [
+        "Your admission counsellor picks the day and the class.",
+        "Your child joins the class with a teacher who looks after them.",
+      ],
+      ready: ["A water bottle and a snack for your child"],
+      sections: [
+        createSection("Trial day", [
+          createField("trial_date", "Date", "date", { required: true }),
+          createField("trial_time", "Time", "text", {
+            required: true,
+            placeholder: "e.g. 9 am to 11 am",
+          }),
+          createField("trial_class", "Class", "text"),
+          createField("trial_notes", "Teacher's notes", "textarea", {
+            help: "Seen by the admissions team only",
+          }),
+        ]),
+      ],
+    }),
+    createStep({
+      id: "documents",
+      stage: "offer",
+      title: "Original documents check",
+      owner: "admissions",
+      requires: ["admfee"],
+      desc: "Bring the original documents so the school can check them against your copies",
+      action: "Bring your original documents",
+      cta: "Save document check",
+      details: [
+        "Bring the originals to the admissions office.",
+        "The school checks them and gives them back the same day.",
+      ],
+      ready: [
+        "Original birth certificate",
+        "Original address proof",
+        "Photo ID of the parents",
+        "Original report card, if your child was at school",
+      ],
+      sections: [
+        createSection("Originals", [
+          createField("originals_seen", "Originals seen", "chips", {
+            required: true,
+            options: [
+              "Birth certificate",
+              "Date of birth proof",
+              "Address proof",
+              "Parents' photo ID",
+              "Report card",
+              "Transfer certificate",
+            ],
+          }),
+          createField("originals_checked_on", "Checked on", "date", {
+            required: true,
+          }),
+          createField("originals_pending", "Still to bring", "textarea", {
+            help: "The family sees this",
+          }),
+        ]),
+      ],
+    }),
+    createStep({
+      id: "transfer",
+      stage: "offer",
+      title: "Transfer certificate",
+      owner: "family",
+      skippable: true,
+      requires: ["admfee"],
+      desc: "Upload the transfer certificate from your child's last school",
+      action: "Upload the transfer certificate",
+      cta: "Send certificate",
+      details: [
+        "Ask the last school for it once your place is confirmed.",
+        "Not needed if this is your child's first school. Your counsellor can skip this step for you.",
+      ],
+      ready: ["The transfer certificate, as a photo or PDF"],
+      sections: [
+        createSection("Transfer certificate", [
+          createField("tc_school", "School that issued it", "text", {
+            required: true,
+          }),
+          createField("tc_number", "Certificate number", "text"),
+          createField("tc_date", "Date of issue", "date", { required: true }),
+          createField("tc_file", "Transfer certificate", "file", {
+            required: true,
+          }),
+        ]),
+      ],
+    }),
+    createStep({
+      id: "medical",
+      stage: "offer",
+      title: "Medical and vaccination record",
+      owner: "family",
+      requires: ["admfee"],
+      desc: "Share your child's vaccination record and what to do in an emergency",
+      action: "Share your child's medical record",
+      cta: "Send medical record",
+      details: [
+        "Upload the vaccination record.",
+        "Tell the school what it may do if your child is unwell.",
+      ],
+      ready: [
+        "Your child's vaccination record",
+        "Fitness certificate from a doctor, if you have one",
+      ],
+      sections: [
+        createSection("Medical record", [
+          createField("vaccination_record", "Vaccination record", "file", {
+            required: true,
+          }),
+          createField(
+            "fitness_certificate",
+            "Fitness certificate from a doctor",
+            "file",
+          ),
+          createField(
+            "consent_first_aid",
+            "The school may give first aid to my child",
+            "toggle",
+            { required: true, width: "full" },
+          ),
+          createField(
+            "consent_hospital",
+            "The school may take my child to a hospital in an emergency",
+            "toggle",
+            { required: true, width: "full" },
+          ),
+        ]),
+      ],
+    }),
+    createStep({
+      id: "pickup",
+      stage: "offer",
+      title: "Authorised pick-up",
+      owner: "family",
+      requires: ["admfee"],
+      desc: "Tell the school who may collect your child",
+      action: "Add who may collect your child",
+      cta: "Save pick-up people",
+      details: [
+        "Add everyone who may collect your child, parents included.",
+        "The school hands your child over only to these people.",
+      ],
+      ready: ["A clear photo and the mobile number of each person"],
+      sections: [
+        createSection(
+          "Pick-up people",
+          [
+            createField("pickup_name", "Name", "text", { required: true }),
+            createField(
+              "pickup_relationship",
+              "Relationship to the child",
+              "text",
+              { required: true },
+            ),
+            createField("pickup_mobile", "Mobile", "tel", { required: true }),
+            createField("pickup_photo", "Photo", "file", {
+              required: true,
+              accept: "JPG or PNG",
+            }),
+          ],
+          { one: "Person", add: "Add another person", min: 1 },
+        ),
+      ],
+    }),
+    createStep({
+      id: "transport",
+      stage: "offer",
+      title: "School transport",
+      owner: "family",
+      requires: ["admfee"],
+      desc: "Tell the school if your child needs the school bus",
+      action: "Choose school transport",
+      cta: "Save transport",
+      details: [
+        "Say if your child needs the bus, and where from.",
+        "The school confirms the route and the timing with you.",
+      ],
+      ready: ["The pick-up address and a nearby landmark"],
+      sections: [
+        createSection("School bus", [
+          createField("bus_needed", "Does your child need the bus?", "seg", {
+            required: true,
+            options: ["Yes", "No"],
+            width: "full",
+          }),
+          ...[
+            createField("bus_trips", "Which trips", "seg", {
+              required: true,
+              options: ["Both ways", "To school", "From school"],
+            }),
+            createField("bus_landmark", "Nearby landmark", "text"),
+            createField("bus_address", "Pick-up and drop address", "textarea", {
+              required: true,
+            }),
+            createField("bus_contact", "Mobile for bus updates", "tel", {
+              required: true,
+            }),
+          ].map((field) => ({
+            ...field,
+            when: { field: "bus_needed", op: "is" as const, value: "Yes" },
+          })),
+        ]),
+      ],
+    }),
+    createStep({
+      id: "uniform",
+      stage: "offer",
+      title: "Uniform sizes",
+      owner: "family",
+      skippable: true,
+      requires: ["admfee"],
+      desc: "Share your child's sizes so the uniform is ready before the first day",
+      action: "Share uniform sizes",
+      cta: "Send sizes",
+      details: ["The school keeps the uniform ready in these sizes."],
+      ready: ["Your child's clothing and shoe size"],
+      sections: [
+        createSection("Sizes", [
+          createField("clothing_size", "Clothing size", "text", {
+            required: true,
+            placeholder: "e.g. 7 to 8 years",
+          }),
+          createField("shoe_size", "Shoe size", "text", { required: true }),
+          createField("uniform_note", "Anything we should know", "textarea"),
+        ]),
+      ],
+    }),
+    createStep({
+      id: "orientation",
+      stage: "offer",
+      title: "Parent orientation",
+      owner: "admissions",
+      skippable: true,
+      requires: ["admfee"],
+      desc: "Meet the teachers and learn how the school day works",
+      action: "Your parent orientation",
+      cta: "Save orientation",
+      details: [
+        "The school shares the date and place here.",
+        "It covers the school day, the calendar and how to reach teachers.",
+      ],
+      ready: ["Any questions for the teachers"],
+      sections: [
+        createSection("Orientation", [
+          createField("orientation_date", "Date", "date", { required: true }),
+          createField("orientation_time", "Time", "text", { required: true }),
+          createField("orientation_place", "Place or video call link", "text", {
+            required: true,
+            width: "full",
+          }),
+        ]),
+      ],
+    }),
+    createStep({
+      id: "joining",
+      stage: "offer",
+      title: "Joining details",
+      owner: "admissions",
+      requires: ["admfee"],
+      desc: "Your child's first day, class and admission number",
+      action: "Your child's first day",
+      cta: "Save joining details",
+      details: ["The school shares your child's class and first day here."],
+      ready: ["Nothing. We will let you know here."],
+      sections: [
+        createSection("First day", [
+          createField("joining_date", "First day at school", "date", {
+            required: true,
+          }),
+          createField("reporting_time", "Reporting time", "text", {
+            placeholder: "e.g. 8 am",
+          }),
+          createField("class_section", "Class and section", "text", {
+            required: true,
+          }),
+          createField("class_teacher", "Class teacher", "text"),
+          createField("admission_number", "Admission number", "text"),
+          createField("first_day_note", "What to bring", "textarea", {
+            help: "The family sees this",
+          }),
+        ]),
+      ],
+    }),
+  ];
+}
+
+// Every step a school can add ready-made, in the usual order.
+export function buildReadySteps(school: School): JourneyStep[] {
+  const test = getStep(standard.build(school), "test");
+  const steps = entranceTest
+    .build(school)
+    .map((step) => (step.id === "test" ? { ...test, enabled: true } : step));
+  const [trial, ...afterOffer] = createExtraSteps();
+  insertAfter(steps, trial, ({ id }) => id === "interview");
+  getStep(steps, "review").requires.push(trial.id);
+  return [...steps, ...afterOffer];
+}
 
 export function buildTemplate(
   id: string,

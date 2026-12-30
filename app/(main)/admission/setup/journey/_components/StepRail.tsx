@@ -8,13 +8,13 @@ import InlineInput from "./InlineInput";
 import {
   countOf,
   createId,
-  createStep,
   FIRST_STEP,
   getFields,
   placeStep,
   removeSteps,
 } from "./definition";
 import { useJourney, useSelectedStep } from "./journey-store";
+import StepMenu from "./StepMenu";
 import { getDragProps, useDropList } from "./use-drop-list";
 
 function StageSteps({
@@ -35,14 +35,6 @@ function StageSteps({
   function pick(stepId: string) {
     select({ stepId });
     onPick?.();
-  }
-
-  function addStep() {
-    const step = createStep({ stage: stage.id });
-    edit((draft) => {
-      draft.steps.push(step);
-    });
-    pick(step.id);
   }
 
   function removeStage() {
@@ -155,14 +147,7 @@ function StageSteps({
           </li>
         )}
       </ol>
-      <Button
-        variant="ghost"
-        size="sm"
-        className="text-muted-foreground"
-        onClick={addStep}
-      >
-        <Plus /> Add step
-      </Button>
+      <StepMenu stageId={stage.id} onPick={pick} />
     </section>
   );
 }

@@ -1,13 +1,13 @@
 import type { LeadFamilyType, LeadFilters } from "@/lib/types";
 
 export const CHANNELS = [
-  { value: "walk_in", label: "Walk-in" },
-  { value: "phone", label: "Phone call" },
-  { value: "website", label: "Website" },
-  { value: "portal", label: "Family portal" },
-  { value: "referral", label: "Referral" },
-  { value: "event", label: "Event" },
-  { value: "social", label: "Social media" },
+  { value: "walk_in", label: "Walk-in", via: "a walk-in" },
+  { value: "phone", label: "Phone call", via: "a phone call" },
+  { value: "website", label: "Website", via: "the website" },
+  { value: "portal", label: "Family portal", via: "the family portal" },
+  { value: "referral", label: "Referral", via: "a referral" },
+  { value: "event", label: "Event", via: "an event" },
+  { value: "social", label: "Social media", via: "social media" },
   { value: "other", label: "Other" },
 ];
 

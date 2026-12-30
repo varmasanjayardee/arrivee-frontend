@@ -32,9 +32,11 @@ type FieldErrors = Partial<Record<keyof LeadCallInput, string[]>>;
 
 export default function CallForm({
   families: [family],
+  preset,
   onSaved,
 }: {
   families: LeadFamilyType[];
+  preset?: string;
   onSaved: () => void;
 }) {
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -70,6 +72,7 @@ export default function CallForm({
               name="outcome"
               label="What happened?"
               options={outcomes}
+              defaultValue={preset}
               error={errors.outcome?.[0]}
             />
           )}

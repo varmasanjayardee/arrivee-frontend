@@ -555,6 +555,8 @@ export type LeadFamilyType = {
   created_at: string;
   campus: number | null;
   campus_name: string;
+  grade_name: string;
+  last_call?: { outcome: string; label: string; at: string } | null;
   children: {
     id: number;
     child_name: string;
@@ -578,6 +580,7 @@ export type LeadFilters = {
 export type LeadSummaryType = {
   to_call: number;
   overdue: number;
+  done_today: number;
   hot: number;
   unassigned: number;
   total: number;

@@ -14,9 +14,9 @@ const STATUS_VARIANTS = {
 } as const;
 
 const HEATS = {
-  hot: { label: "Hot", variant: "warning" },
-  warm: { label: "Warm", variant: "secondary" },
-  cool: { label: "Cool", variant: "outline" },
+  hot: { label: "Hot", variant: "warning", dot: "text-destructive" },
+  warm: { label: "Warm", variant: "secondary", dot: "text-highlight" },
+  cool: { label: "Cool", variant: "outline", dot: "text-muted-foreground" },
 } as const;
 
 const isClosed = ({ status }: LeadType) =>
@@ -29,6 +29,20 @@ export function LeadStatusBadge({ lead }: { lead: LeadType }) {
         ? `Dropped: ${lead.drop_type_label}`
         : lead.status_label}
     </Badge>
+  );
+}
+
+export function LeadHeat({ lead }: { lead: LeadType }) {
+  const { label, dot } = HEATS[lead.heat];
+
+  return (
+    <span
+      title={`${lead.points} points`}
+      className={cn("flex items-center gap-1.5 text-sm font-semibold", dot)}
+    >
+      <span className="size-2 rounded-full bg-current" />
+      {label}
+    </span>
   );
 }
 

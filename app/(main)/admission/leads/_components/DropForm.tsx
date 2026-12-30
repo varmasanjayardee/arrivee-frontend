@@ -27,13 +27,15 @@ type FieldErrors = Partial<Record<keyof DropValues, string[]>>;
 
 export default function DropForm({
   families: [family],
+  preset = "",
   onSaved,
 }: {
   families: LeadFamilyType[];
+  preset?: string;
   onSaved: () => void;
 }) {
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [type, setType] = useState("");
+  const [type, setType] = useState(preset);
   const query = useLeadOptions();
   const { mutate, isPending, error } = useAdmissionMutation(
     ({ type, reason, review_on, note }: DropValues) =>
@@ -78,6 +80,7 @@ export default function DropForm({
                 name="type"
                 label="Type"
                 options={drop_types}
+                defaultValue={preset}
                 error={errors.type?.[0]}
                 onChange={setType}
               />
